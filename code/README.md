@@ -1,0 +1,50 @@
+# Analysis code
+
+Python 3 standard library only. Run from the repository root. Downloaded data goes to `data/`
+(git-ignored); treat it as untrusted input and run Python with `-I`.
+
+## Pipeline
+
+```bash
+code/fetch_data.sh data
+```
+
+```bash
+python3 -I code/01_build_pool.py data
+```
+
+```bash
+python3 -I code/02_ms_classes.py data
+```
+
+```bash
+python3 -I code/03_report.py data --whitehead
+```
+
+| Step | What it does | Output |
+|---|---|---|
+| `fetch_data.sh` | clones the official repo, downloads the public solved/unsolved snapshot | `data/official/`, `data/snap_ac.json`, `data/snap_sac.json` |
+| `01_build_pool.py` | joins problems with the snapshot; tags AK(n), Miller–Schupp MS(n), other | `data/pool.json` |
+| `02_ms_classes.py` | for MS(n,w): cyclic Britton x-length of x^-1 w in BS(n,n+1) and the one-sided class key | adds `ms` to `pool.json`, writes `data/ms_classes.csv` |
+| `03_report.py` | class tables, unsolved k=3 classes as R(n,α,β), Whitehead families | stdout |
+
+The snapshot changes as teams solve problems. To reproduce the numbers in `results/` exactly,
+replace `data/snap_ac.json` with `results/data/snapshot_ac_2026-11-26T0705Z.json`
+(official repo commit `a0fd6e6f52d82c93ccc06ab91d81e8fa3678256e`).
+
+## Other scripts
+
+| Script | Purpose |
+|---|---|
+| `run_twostep.py` | two-step attack over all classes of a given x-length (settings in its docstring) |
+| `ak_link.py` | checks that x -> xy, y -> y maps R(n,1,1) to AK(n) (no data needed) |
+| `whitehead.py` | rank-2 Whitehead/Nielsen search for minimal forms of cyclic words |
+
+## Modules
+
+| Module | Contents |
+|---|---|
+| `common.py` | word utilities, signed permutations, MS / AK recognition |
+| `bs.py` | Britton reduction and cyclic reduction in BS(n, n+1) |
+| `lattice.py` | the y-exponent lattice, Hermite normal form, class keys |
+| `twostep.py` | free-by-cyclic fibre data and the twisted-conjugacy search |

@@ -7,6 +7,8 @@
 | [2026-11-26_two-step-families.md](2026-11-26_two-step-families.md) | Theorems 3–4: classes (1,n) and (⌊n/2⌋,⌈n/2⌉) are AC-trivial for all n; two-step search finds nothing in unsolved classes | unverified |
 | [2026-11-26_Rn11-is-AKn.md](2026-11-26_Rn11-is-AKn.md) | Theorem 5: R(n,1,1) is AK(n); 159 unsolved pool problems are AK(3)–AK(10); AK-like families | unverified |
 
+The Proof Track draft collecting these results is `proof-track/main.pdf`.
+
 Frozen data in `data/`:
 
 - `snapshot_ac_2026-11-26T0705Z.json` — public solved/unsolved snapshot used for all numbers above

@@ -1,14 +1,19 @@
-# Proof Track manuscript
+# Proof Track manuscripts
 
 `submission_description.md`: draft text for the required description field.
 
 `main.tex` / `main.pdf`: *Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the
 Akbulut–Kirby family* (draft).
 
+*An exact divisibility criterion for a Miller–Schupp reduction* is a standalone
+paper on the repeated-height reduction. It proves the infinite AC-trivial
+families and characterises exactly when this reduction reaches a primitive relator.
+[PDF](divisibility.pdf) · [LaTeX](divisibility.tex)
+
 Build (TeX Live with `amsart`, `booktabs`, `enumitem`, `hyperref`):
 
 ```bash
-cd proof-track && latexmk -pdf main.tex
+cd proof-track && latexmk -pdf main.tex divisibility.tex
 ```
 
 ## Contents

@@ -1,0 +1,265 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\BS}{\mathrm{BS}}
+\newcommand{\ncl}[1]{\langle\!\langle #1 \rangle\!\rangle}
+
+\title[An exact divisibility criterion for a Miller--Schupp reduction]{%
+An exact divisibility criterion for a Miller--Schupp reduction}
+\author{SAIR-ACC team}
+\hypersetup{pdftitle={An exact divisibility criterion for a Miller--Schupp reduction},
+pdfauthor={SAIR-ACC team}}
+\thanks{Proof Track draft for the SAIR Andrews--Curtis Conjecture Challenge,
+prepared with the assistance of Claude and Codex.}
+\date{November 27, 2026}
+
+\begin{document}
+\begin{abstract}
+For Miller--Schupp presentations of cyclic $x$-length three, we study the
+reduction that replaces the second relator by $x^{-2}y^dxy^{-d}$ and then
+keeps it fixed. The first relator can be replaced by a primitive word in
+this reduction exactly when $|d|$ divides $n$ or $n+1$. This gives an
+arithmetic criterion on the two residues of the original presentation
+and proves AC-triviality for infinite families. The necessity follows
+from a cyclic syllable test in a free product of copies of $\Z[1/2]$.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+
+Let $F=F(x,y)$. An Andrews--Curtis move inverts one relator, multiplies it on
+the right by the other or its inverse, or conjugates it by a generator or
+its inverse. A pair is \emph{AC-trivial} if such moves take it to $(x,y)$.
+A word is \emph{primitive} if it belongs to a free basis of $F$.
+
+For $n\ge2$ put
+\[
+r_n=x^{-1}y^nxy^{-(n+1)},\qquad
+R(n,\alpha,\beta)=(r_n,x^{-2}y^\alpha xy^\beta),
+\quad 1\le\alpha<n,\quad 1\le\beta\le n .
+\]
+These are Miller--Schupp presentations $(r_n,x^{-1}w)$, where $w$ has
+$x$-exponent sum zero. The quotient by the first relator is
+$B_n=\BS(n,n+1)$. The \emph{cyclic $x$-length} of the second relator is
+its stable-letter length after cyclic Britton reduction in $B_n$.
+Each class of cyclic $x$-length three under moves fixing $r_n$ has one
+representative $R(n,\alpha,\beta)$, as shown in Section~\ref{sec:residues}.
+
+Write $x_j=y^jxy^{-j}$. A cyclically Britton-reduced second relator
+$x^{-1}y^a x^{-1}y^bxy^c$ with $a+b+c=0$ is $x_0^{-1}x_a^{-1}x_{a+b}$
+in $F$. We call $0,a,a+b$ its \emph{heights}. In the reduction below
+we keep $r_n$ fixed while choosing a cyclically Britton-reduced
+representative of $y$-exponent sum zero with a repeated height. We then
+hold that representative fixed while seeking a primitive first relator.
+
+\begin{theorem}[Divisibility criterion]\label{thm:main}
+Let $n,\alpha,\beta$ be in the ranges above and set $s_d=x^{-2}y^dxy^{-d}$
+for $d\in\Z$. The repeated-height representatives of $R(n,\alpha,\beta)$,
+oriented to $x$-exponent sum $-1$ and read from the first of the two
+consecutive negative $x$ letters, are precisely $s_d$ for
+\begin{equation}\label{eq:crt}
+d\equiv\alpha\pmod n,\qquad -d\equiv\beta\pmod{n+1}.
+\end{equation}
+For each such $d$, moves that keep $s_d$ fixed can replace $r_n$ by a
+primitive word if and only if $|d|\mid n$ or $|d|\mid n+1$.
+Consequently the repeated-height reduction succeeds exactly for the pairs
+\[
+(\alpha,\beta)=(t,n+1-t)\quad\text{or}\quad(n-t,t),
+\qquad 1\le t<n,\qquad t\mid n\ \text{or}\ t\mid n+1 .
+\]
+All these presentations are AC-trivial.
+\end{theorem}
+
+For example, the theorem gives AC-triviality of $R(3d,d,2d+1)$ for every
+$d\ge2$. In the quotient by $s_d$, the relation $x_{j+d}=x_j^2$ gives
+$x_{3d}=x^8$. The first relator becomes $x^7y^{-1}$.
+
+The $t=1$ cases agree with the family $\mathrm{MS}(n,y^{-1}xyx^{-1})$
+of Shehper et al., together with inversion of $y$~\cite[Thm.~3]{SMM24}.
+Sneiderman obtains divisibility results by reducing the slices
+$\alpha=n/2$ for even $n$ and $\beta=(n+1)/2$ for odd $n$ to his square
+family~\cite{Sne26}. For $d\ge2$ the displayed example $R(3d,d,2d+1)$
+lies outside these slices, as does its image under inversion of $y$.
+
+\section{The second relator}\label{sec:residues}
+
+\begin{lemma}[Moves with a fixed relator]\label{lem:fixed}
+Keeping $r$ fixed, AC moves take $u$ to $v$ exactly when the image of $v$
+in $F/\ncl{r}$ is conjugate to the image of $u$ or $u^{-1}$.
+\end{lemma}
+\begin{proof}
+The moves preserve this conjugacy class up to inversion. Conversely,
+invert $u$ if necessary and conjugate it to match the image of $v$.
+For the resulting word $u'$ we have $(u')^{-1}v\in\ncl r$. Append each
+conjugate of $r^{\pm1}$ in a product for $(u')^{-1}v$ by conjugating,
+multiplying, and undoing the conjugation. This is the ACM-move of
+Panteleev and Ushakov~\cite[Thm.~2.3]{PU19}.
+\end{proof}
+
+\begin{lemma}[Residues at length three]\label{lem:residues}
+Orient a cyclically Britton-reduced representative of cyclic $x$-length
+three to $x$-exponent sum $-1$ and rotate it to
+$x^{-1}y^a x^{-1}y^bxy^c$. Its class under moves fixing $r_n$ is
+determined exactly by $(b\bmod n,c\bmod(n+1))$.
+\end{lemma}
+\begin{proof}
+There is just one cyclic sign pattern with two negative and one positive
+$x$ letters. The two opposite-sign gaps must satisfy $n\nmid b$ and
+$n+1\nmid c$ by the pinch criterion in $B_n$.
+Sliding multiples of $y^n$ or $y^{n+1}$ through the three stable letters
+changes $(a,b,c)$ by integer multiples of the vectors
+\[
+(n,0,-(n+1)),\qquad (-(n+1),n,0),\qquad (0,-n,n+1).
+\]
+The first slide is conjugation by $y^{n+1}$. The sum of the vectors is
+$(-1,0,0)$, so the slides allow arbitrary changes of $a$ and all changes
+of $b,c$ that preserve the two residues.
+
+For the converse, Collins' lemma compares conjugate cyclically reduced
+words by a cyclic permutation and conjugation by a base-group element.
+The stable-letter sign sequence, after alignment at the two negative
+letters, forces the rotation. Thus for a second vector $(a',b',c')$ the
+comparison can be written
+\[
+x^{-1}y^a x^{-1}y^bxy^c
+ = y^{c'-j} x^{-1}y^{a'}x^{-1}y^{b'}xy^j
+\quad\text{in }B_n
+\]
+for some $j\in\Z$. In HNN normal form, reducing the leading exponent
+modulo $n+1$ forces $c'-j\equiv0\pmod{n+1}$. Slide that leading power
+through the first $x^{-1}$. For both words the remaining normal-form
+slides change the second gap by multiples of $n$ and the last gap by
+multiples of $n+1$. Equality therefore forces the stated congruences.
+Orientation removes the inversion ambiguity in Lemma~\ref{lem:fixed}.
+\cite[\S IV.2]{LS77}
+\end{proof}
+
+If $a+b+c=0$, equality of two of $0,a,a+b$ forces $a=0$, $b=0$ or $c=0$.
+The pinch conditions exclude the last two. With $a=0$ the word is $s_d$
+for $d=b$, and Lemma~\ref{lem:residues} gives~\eqref{eq:crt}. The moduli
+are coprime, so this is one congruence class of integers $d$, all nonzero.
+
+\section{The first relator}
+
+\begin{proposition}[Primitive-target test]\label{prop:test}
+For $d\ne0$ let $H_d=F/\ncl{s_d}$ and let $K$ be the kernel of the
+$y$-exponent map $H_d\to\Z$. Then $K$ is a free product of $|d|$
+copies of $\Z[1/2]$, with the factor of $x_j$ indexed by $j\bmod |d|$.
+For a word $u$ of $y$-exponent sum $\varepsilon=\pm1$, write its image
+as $gy^\varepsilon$ with $g\in K$ in reduced syllables. While there are at least two
+syllables and the last factor is the shift by $\varepsilon$ of the first,
+move the first syllable to the end with that shift and combine.
+Delete a trivial result. The image of $u$ is conjugate in $H_d$ to the
+image of a primitive word of $F$ exactly when at most one syllable remains.
+\end{proposition}
+\begin{proof}
+Reidemeister--Schreier rewriting with the transversal $\{y^j:j\in\Z\}$
+gives the generators $x_j$ of $K$ and the relations $x_{j+d}=x_j^2$.
+For $r$ in a fixed set of residues modulo $|d|$, the generators
+$x_{r+qd}$ form a direct limit of infinite cyclic groups under doubling,
+towards decreasing $q$. This identifies the factor with the additive
+dyadic rationals by $x_{r+qd}\mapsto 2^q$. The relations couple only
+generators of the same residue, giving the free product. Conjugation
+by $y$ gives an automorphism $\theta$ that shifts the factors by one.
+
+If $g=a_1\cdots a_\ell$ is reduced, conjugation by $a_1^{-1}$ replaces
+it by $a_2\cdots a_\ell\theta^\varepsilon(a_1)$. Each indicated
+combination lowers the syllable length. If a single syllable remains,
+conjugation by a power of $y$ moves it into the factor of $x=x_0$.
+Conjugating further by a power of $y^d$ multiplies its dyadic value
+by a power of two, so it can be made integral. Thus zero or one syllable
+gives a conjugate $x^p y^\varepsilon$, which is primitive in $F$.
+
+Any primitive word of $F$ with the same exponent vector as $x^p
+y^\varepsilon$ is conjugate to it in $F$. Indeed, complete both
+primitive words to bases and adjust the second basis vectors to have
+the same exponent sums by inversion and multiplication by powers of the
+first. The resulting change of basis acts trivially on abelianisation
+and is inner by Nielsen's theorem for $F_2$. \cite{Nie17}
+
+Now suppose $\ell\ge2$ syllables remain. The kernel part $g_N$ of the
+$N$th power is a product of $N$ successive $\theta^\varepsilon$-shifts
+of the reduced kernel word. The boundary factors differ, so its
+syllable length is $N\ell$. Conjugating the word by $hy^i$ with $h\in K$
+replaces $g_N$ by $h\theta^i(g_N)\theta^{N\varepsilon}(h^{-1})$.
+This changes its length by at most twice the syllable length of $h$.
+For $(x^p y^\varepsilon)^N$ the corresponding length is at most $N$.
+These bounds rule out conjugacy to any primitive word, since its
+$y$-exponent sum would have to be $\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The residue argument proves the first assertion. In $H_d$ the first
+relator is $x_0^{-1}x_ny^{-1}$. If $n\equiv0\pmod{|d|}$ its two kernel
+factors combine. Otherwise they are distinct, and the cyclic shift of
+the first factor is the residue $-1$. They combine at the cyclic boundary
+exactly when $n\equiv-1\pmod{|d|}$. In all other cases the test stops
+with two syllables. Proposition~\ref{prop:test} and
+Lemma~\ref{lem:fixed} now give the claimed equivalence, since inversion
+preserves primitivity.
+For $d>0$ with $qd=n$ or $n+1$, the primitive word can be chosen to be
+$x^{2^q-1}y^{-1}$. If $qd=n$ this follows from $x_n=x^{2^q}$.
+If $qd=n+1$, use $x_ny^{-1}=y^{-1}x_{n+1}$ and cyclically rotate.
+
+Any successful $d$ has $|d|\le n+1$. The two nonzero residues
+exclude $|d|=n$ and $|d|=n+1$. In~\eqref{eq:crt}, $d=t>0$ then gives
+$(t,n+1-t)$ and $d=-t<0$ gives $(n-t,t)$. Conversely the signed $t$ of
+each such pair gives a successful representative.
+After reaching $(x^p y^{-1},s_d)$, keep the first relator fixed.
+In its quotient $y=x^p$, so $s_d=x^{-1}$. Another use of
+Lemma~\ref{lem:fixed} gives $(x^p y^{-1},x^{-1})$, which is a free
+basis and reduces to $(x,y)$ by Nielsen moves on the relators.
+\end{proof}
+
+\begin{example}
+For $R(6,4,3)$ the lifts satisfy $d\equiv4\pmod{42}$, so every
+repeated-height reduction fails the divisibility test. To prove
+AC-triviality, invert $y$ and use Lemma~\ref{lem:residues} to obtain
+$R(6,2,4)$ up to the common basis change. Its saved path changes both
+relators and reaches $(y^{-1},y^{-1}x^{-2}yx)$. Fixing $y^{-1}$ reduces
+the other relator to $x^{-1}$. Common basis changes preserve
+AC-triviality by transporting the AC moves and reducing the terminal
+free basis~\cite{Paths}.
+\end{example}
+
+\begin{thebibliography}{9}
+
+\bibitem{LS77}
+R.~C.~Lyndon and P.~E.~Schupp, \emph{Combinatorial Group Theory},
+Springer, 1977.
+
+\bibitem{Nie17}
+J.~Nielsen, \emph{Die Isomorphismen der allgemeinen, unendlichen Gruppe
+mit zwei Erzeugenden}, Math. Ann. \textbf{78} (1917), 385--397.
+
+\bibitem{PU19}
+P.~Panteleev and A.~Ushakov, \emph{Conjugacy search problem and the
+Andrews--Curtis conjecture}, arXiv:1609.00325.
+
+\bibitem{Paths}
+SAIR-ACC team, \emph{AC paths modulo automorphisms for canonical
+representatives}, 2026.
+\href{https://github.com/lunarjg/SAIR-ACC/blob/c160361e1a1dee8f652c7f53b7a8d8694e0715fd/proof-track/acsearch-paths.txt}{Path for $R(6,2,4)$}.
+
+\bibitem{SMM24}
+A.~Shehper et al., \emph{What makes math problems hard for reinforcement
+learning: a case study}, arXiv:2408.15332v2.
+
+\bibitem{Sne26}
+R.~Sneiderman, \emph{Explicit Andrews--Curtis constructions for square
+presentations}, SAIR ACC-P000002, 2026.
+\href{https://github.com/Robby955/ac-square-divisibility/blob/1a68927f3af8d60280171c78afe87599ff9521f1/paper/main.tex}{Release candidate v0.2.0-rc1}.
+
+\end{thebibliography}
+\end{document}

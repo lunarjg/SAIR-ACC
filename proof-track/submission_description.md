@@ -39,7 +39,13 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    sign pattern in every odd x-length. A finite primitive-target test applies in torus-knot
    quotients. The exponent-sum matrix gives an exact key modulo common basis changes.
    A cyclic-overlap criterion characterises when one product can preserve or decrease
-   length, including for positive generator weights.
+   length, including for positive generator weights. For two opposed Baumslag–Solitar
+   relators with parameters n,p ≥ 2, every trivialisation allowing common basis
+   changes reaches at least 2 min(n,p) − 1 above the starting cyclic length.
+   The adjacent-powers criterion rules out the two-step reduction through any
+   quotient of the form vᵈuᵖv⁻ᵈ = uᵖ⁺¹ at x-length at least five.
+5. **Stable reduction.** Introducing one generator for the commutator gives
+   MS(2, (x⁻¹yxy⁻¹)ᵇ) stably AC-equivalent to AK(b) for every b ≥ 2.
 
 *Computations on the pool (code and frozen data in the team repository):* on the Miller–Schupp
 problems, the one-sided class separates solved from unsolved problems exactly (1,536 one-sided classes, none mixed, snapshot

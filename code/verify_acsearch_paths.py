@@ -1,6 +1,8 @@
 """Independent checker for paths written by export_acsearch_paths.py (shares no code with acsearch.py).
 
-Usage: python3 -I code/verify_acsearch_paths.py PATHFILE
+Usage: python3 -I code/verify_acsearch_paths.py PATHFILE [n,a,b ...]
+With triples given, the file must contain exactly one path for each of them and no other path.
+Exit status 0 means every path was checked and is valid.
 """
 import re
 import sys
@@ -81,16 +83,45 @@ def reduce_free(w):
     return out
 
 
-def main(path):
+def fail(msg):
+    print('FAILED:', msg)
+    sys.exit(1)
+
+
+def check_block(block, auts):
+    lines = block.strip().splitlines()
+    m = re.fullmatch(r'R\((\d+),(\d+),(\d+)\)', lines[0].strip())
+    if not m or len(lines) < 4:
+        fail(f'malformed block header {lines[0]!r}')
+    n, a, b = map(int, m.groups())
+    if not (n >= 2 and 1 <= a <= n - 1 and 1 <= b <= n):
+        fail(f'parameters out of range in {lines[0]!r}')
+    rel = lines[1].split()
+    if rel != ['Relators:', 'X' + 'y' * n + 'x' + 'Y' * (n + 1), 'XX' + 'y' * a + 'x' + 'y' * b]:
+        fail(f'R({n},{a},{b}): relators line does not match R(n,a,b)')
+    if not lines[2].startswith('Start:') or lines[2].count('|') != 1:
+        fail(f'R({n},{a},{b}): malformed start line')
+    for line in lines[3:]:
+        if line.count('|') != 2 or not re.fullmatch(r'[xXyY]+ [xXyY]+ \|[ WS0-9]*\| [xXyY]+ [xXyY]+', line.strip()):
+            fail(f'R({n},{a},{b}): malformed step line {line!r}')
+        if any(op not in auts for op in line.split('|')[1].split()):
+            fail(f'R({n},{a},{b}): unknown automorphism in {line!r}')
+    return (n, a, b), lines, rel[1:]
+
+
+def main(path, expected):
     text = open(path).read()
     auts = dict(parse_aut(l) for l in text.splitlines() if re.match(r'\s*[WS]\d+: x ->', l))
-    assert all(is_automorphism(img) for img in auts.values()), 'a listed map is not an automorphism'
+    if not auts or not all(is_automorphism(img) for img in auts.values()):
+        fail('missing automorphism list, or a listed map is not an automorphism')
+    blocks = re.split(r'\n(?=R\()', text)[1:]
+    if not blocks:
+        fail('no paths found')
+    seen = []
     ok_all = True
-    for block in re.split(r'\n(?=R\(\d+,\d+,\d+\)\n)', text)[1:]:
-        lines = block.strip().splitlines()
-        n, a, b = map(int, re.match(r'R\((\d+),(\d+),(\d+)\)', lines[0]).groups())
-        rel = lines[1].split()[1:]
-        assert rel == ['X' + 'y' * n + 'x' + 'Y' * (n + 1), 'XX' + 'y' * a + 'x' + 'y' * b], 'wrong relators'
+    for block in blocks:
+        (n, a, b), lines, rel = check_block(block, auts)
+        seen.append((n, a, b))
         ops, st = lines[2].split(':', 1)[1].split('|')
         pair = [word(rel[0]), word(rel[1])]
         for op in ops.split():
@@ -115,8 +146,13 @@ def main(path):
         ok &= min(len(reduce(w)) for w in state) == 1
         print(f'R({n},{a},{b}): {len(lines) - 3} steps, {"OK" if ok else "FAILED"}')
         ok_all &= ok
+    if expected is not None and sorted(seen) != sorted(expected):
+        fail(f'expected exactly the paths {sorted(expected)}, found {sorted(seen)}')
+    if len(set(seen)) != len(seen):
+        fail('duplicate path')
     sys.exit(0 if ok_all else 1)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    exp = [tuple(map(int, t.split(','))) for t in sys.argv[2:]] or None
+    main(sys.argv[1], exp)

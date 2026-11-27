@@ -37,9 +37,9 @@ computations are reproducible from the team repository. Awaiting independent tea
 \begin{abstract}
 For the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$ of the trivial
 group, fixing the first relator makes Andrews--Curtis moves on the second act by conjugacy up to
-inversion in $\BS(n,n+1)$. We classify the resulting one-sided classes: a cyclically reduced
-representative with $k$ letters $x^{\pm1}$ is determined, up to rotation, by its sign pattern and its
-exponent vector modulo a lattice of index $(n(n+1))^{(k-1)/2}$. All classes with $k=1$ are
+inversion in $\BS(n,n+1)$. We classify the resulting one-sided classes: read off from a cyclically
+reduced representative with $k$ letters $x^{\pm1}$, the sign pattern up to rotation and the exponent
+vector modulo a lattice of index $(n(n+1))^{(k-1)/2}$ determine the class. All classes with $k=1$ are
 AC-trivial. For $k=3$ we prove three divisibility criteria for AC-triviality, based on the relation
 $y^{\pm d}xy^{\mp d}=x^2$, and an obstruction to the last step of this method. For $n\ge2$ the
 automorphism $x\mapsto xy$ carries $R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\ x^{-2}yxy}$ to a
@@ -130,7 +130,8 @@ Lemma~\ref{lem:onesided} are the ACM-moves of Panteleev and Ushakov~\cite{PU16},
 that $\theta(\AK(n))\sim\AK(n)$. Fagan et al.~\cite[App.~F]{FTS26} group $550$ unsolved
 Miller--Schupp presentations with $n\le7$ into $261$ classes, without an invariant. As far as we
 know, Theorem~\ref{thm:classification}, Theorem~\ref{thm:k1} for $n\ge2$, Theorem~\ref{thm:half},
-Theorem~\ref{thm:power-families} apart from its case $d=1$ of part~(i), and the results of
+Theorem~\ref{thm:power-families} wherever it goes beyond Theorem~\ref{thm:onen} and its image
+under $\sigma$, and the results of
 Section~\ref{sec:data} are new.
 
 \section{Moves that keep one relator fixed}\label{sec:moves}
@@ -468,8 +469,9 @@ $a=0$, since $b\not\equiv0\pmod n$ and $c\not\equiv0\pmod{n+1}$. It is then $x^{
 $d\equiv\alpha\pmod n$ and $-d\equiv\beta\pmod{n+1}$, and $x_{j+d}=x_j^2$ in its quotient. For $|d|\ge2$,
 the argument of Proposition~\ref{prop:local-obstruction}, applied to the powers of
 $r_0=x_0^{-1}x_ny^{-1}$, whose syllables have indices $0,n,-1,n-1,-2,\dots$, shows that $r_0$ is
-conjugate to some $x^my^{-1}$ only if $d\mid n$ or $d\mid n+1$. So for words of $x$-length three,
-two-step reductions with a repeated height give exactly part~(i) and its image under $\sigma$.
+conjugate to some $x^my^{-1}$ only if $d\mid n$ or $d\mid n+1$. So for words of $x$-length three, a
+two-step reduction with a repeated height reaches some $x^my^{-1}$ exactly in the cases of part~(i)
+and their images under $\sigma$.
 \end{remark}
 
 The reductions for $R(8,4,3)$ and $R(9,3,5)$ reach this obstruction with $d=3$ and

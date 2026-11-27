@@ -38,36 +38,46 @@ from a cyclic syllable test in a free product of copies of $\Z[1/2]$.
 
 \section{Statement}
 
-Let $F=F(x,y)$. An Andrews--Curtis move inverts one relator, multiplies it on
-the right by the other or its inverse, or conjugates it by a generator or
-its inverse. A pair is \emph{AC-trivial} if such moves take it to $(x,y)$.
+Let $F=F(x,y)$. An Andrews--Curtis move replaces one relator by its inverse, by its
+product on the right with the other relator or its inverse, or by its
+conjugate by a generator or its inverse, and then freely reduces the result.
+A pair is \emph{AC-trivial} if such moves take it to $(x,y)$.
 A word is \emph{primitive} if it belongs to a free basis of $F$.
 
-For $n\ge2$ put
+Let $r_n=x^{-1}y^nxy^{-(n+1)}$. For every word $w$ of $x$-exponent sum zero,
+the Miller--Schupp presentation $\mathrm{MS}(n,w)=(r_n,x^{-1}w)$ presents the
+trivial group~\cite{MS99}. For $n\ge2$ put
 \[
-r_n=x^{-1}y^nxy^{-(n+1)},\qquad
 R(n,\alpha,\beta)=(r_n,x^{-2}y^\alpha xy^\beta),
-\quad 1\le\alpha<n,\quad 1\le\beta\le n .
+\qquad 1\le\alpha<n,\quad 1\le\beta\le n,
 \]
-These are Miller--Schupp presentations $(r_n,x^{-1}w)$, where $w$ has
-$x$-exponent sum zero. The quotient by the first relator is
-$B_n=\BS(n,n+1)$. The \emph{cyclic $x$-length} of the second relator is
-its stable-letter length after cyclic Britton reduction in $B_n$.
-Each class of cyclic $x$-length three under moves fixing $r_n$ has one
-representative $R(n,\alpha,\beta)$, as shown in Section~\ref{sec:residues}.
+which is $\mathrm{MS}(n,x^{-1}y^\alpha xy^\beta)$. The quotient by the first
+relator is $B_n=\BS(n,n+1)$, an HNN extension of $\langle y\rangle$ with stable
+letter $x$. The \emph{cyclic $x$-length} of a second relator is its
+stable-letter length after cyclic Britton reduction in $B_n$. Call two second
+relators equivalent if moves fixing $r_n$ take one to the other. By
+Lemma~\ref{lem:residues}, each equivalence class of second relators with
+$x$-exponent sum $\pm1$ and cyclic $x$-length three contains exactly one of the
+words $x^{-2}y^\alpha xy^\beta$ above.
 
 Write $x_j=y^jxy^{-j}$. A cyclically Britton-reduced second relator
 $x^{-1}y^a x^{-1}y^bxy^c$ with $a+b+c=0$ is $x_0^{-1}x_a^{-1}x_{a+b}$
-in $F$. We call $0,a,a+b$ its \emph{heights}. In the reduction below
-we keep $r_n$ fixed while choosing a cyclically Britton-reduced
-representative of $y$-exponent sum zero with a repeated height. We then
-hold that representative fixed while seeking a primitive first relator.
+in $F$. We call $0,a,a+b$ its \emph{heights}; they are defined only for
+$y$-exponent sum zero. In the reduction below we keep $r_n$ fixed while
+choosing a cyclically Britton-reduced representative of $y$-exponent sum zero
+with a repeated height. We then hold that representative fixed while seeking a
+primitive first relator.
+
+The criterion and the test below appear with shorter proofs as
+Theorem~4.6(i), Proposition~4.7 and Remark~4.8 of the companion
+manuscript~\cite{Main}. This paper gives a self-contained account.
 
 \begin{theorem}[Divisibility criterion]\label{thm:main}
 Let $n,\alpha,\beta$ be in the ranges above and set $s_d=x^{-2}y^dxy^{-d}$
-for $d\in\Z$. The repeated-height representatives of $R(n,\alpha,\beta)$,
-oriented to $x$-exponent sum $-1$ and read from the first of the two
-consecutive negative $x$ letters, are precisely $s_d$ for
+for $d\in\Z$. Consider the cyclically Britton-reduced second relators of
+$y$-exponent sum zero equivalent to $x^{-2}y^\alpha xy^\beta$, oriented to
+$x$-exponent sum $-1$ and read from the first of the two consecutive negative
+$x$ letters. Those with a repeated height are precisely $s_d$ for
 \begin{equation}\label{eq:crt}
 d\equiv\alpha\pmod n,\qquad -d\equiv\beta\pmod{n+1}.
 \end{equation}
@@ -85,12 +95,15 @@ For example, the theorem gives AC-triviality of $R(3d,d,2d+1)$ for every
 $d\ge2$. In the quotient by $s_d$, the relation $x_{j+d}=x_j^2$ gives
 $x_{3d}=x^8$. The first relator becomes $x^7y^{-1}$.
 
-The $t=1$ cases agree with the family $\mathrm{MS}(n,y^{-1}xyx^{-1})$
-of Shehper et al., together with inversion of $y$~\cite[Thm.~3]{SMM24}.
-Sneiderman obtains divisibility results by reducing the slices
-$\alpha=n/2$ for even $n$ and $\beta=(n+1)/2$ for odd $n$ to his square
-family~\cite{Sne26}. For $d\ge2$ the displayed example $R(3d,d,2d+1)$
-lies outside these slices, as does its image under inversion of $y$.
+The $t=1$ cases are known. The second relator $x^{-1}y^{-1}xyx^{-1}$ of
+$\mathrm{MS}(n,y^{-1}xyx^{-1})$ is a cyclic permutation of $x^{-2}y^{-1}xy$,
+which is equivalent to $x^{-2}y^{n-1}xy$ by Lemma~\ref{lem:residues}; so this
+family, AC-trivial by~\cite[Thm.~3]{SMM24}, is $R(n,n-1,1)$, and inverting $y$
+gives $R(n,1,n)$. Sneiderman's divisibility theorem~\cite{Sne26} concerns his
+square family, which contains the slices $\alpha=n/2$ for even $n$ and
+$\beta=(n+1)/2$ for odd $n$. For $d\ge2$ the example $R(3d,d,2d+1)$ lies
+outside these slices, and so does its image $R(3d,2d,d)$ under inversion of
+$y$ (computed as in Example~\ref{ex:643}).
 
 \section{The second relator}\label{sec:residues}
 
@@ -99,18 +112,21 @@ Keeping $r$ fixed, AC moves take $u$ to $v$ exactly when the image of $v$
 in $F/\ncl{r}$ is conjugate to the image of $u$ or $u^{-1}$.
 \end{lemma}
 \begin{proof}
-The moves preserve this conjugacy class up to inversion. Conversely,
-invert $u$ if necessary and conjugate it to match the image of $v$.
-For the resulting word $u'$ we have $(u')^{-1}v\in\ncl r$. Append each
-conjugate of $r^{\pm1}$ in a product for $(u')^{-1}v$ by conjugating,
-multiplying, and undoing the conjugation. This is the ACM-move of
-Panteleev and Ushakov~\cite[Thm.~2.3]{PU19}.
+Each move changes the image of $u$ only by inversion or conjugation.
+Conversely, after inverting $u$ if necessary, conjugate it letter by letter
+to a word $u'$ whose image equals that of $v$. Then
+$(u')^{-1}v=\prod_i g_ir^{\epsilon_i}g_i^{-1}$ in $F$ with $\epsilon_i=\pm1$.
+Append the factors one at a time by the moves
+$w\mapsto g^{-1}wg\mapsto g^{-1}wgr^{\pm1}\mapsto wgr^{\pm1}g^{-1}$,
+expanding conjugation by $g$ into conjugations by letters. Every move outputs
+a freely reduced word, so the last word is the reduced word $v$. These are the
+ACM-moves of Panteleev and Ushakov~\cite{PU19}.
 \end{proof}
 
 \begin{lemma}[Residues at length three]\label{lem:residues}
-Orient a cyclically Britton-reduced representative of cyclic $x$-length
-three to $x$-exponent sum $-1$ and rotate it to
-$x^{-1}y^a x^{-1}y^bxy^c$. Its class under moves fixing $r_n$ is
+Let $u$ be a cyclically Britton-reduced second relator of cyclic
+$x$-length three and $x$-exponent sum $\pm1$. Orient it to $x$-exponent sum
+$-1$ and rotate it to $x^{-1}y^a x^{-1}y^bxy^c$. Its equivalence class is
 determined exactly by $(b\bmod n,c\bmod(n+1))$.
 \end{lemma}
 \begin{proof}
@@ -126,23 +142,31 @@ The first slide is conjugation by $y^{n+1}$. The sum of the vectors is
 $(-1,0,0)$, so the slides allow arbitrary changes of $a$ and all changes
 of $b,c$ that preserve the two residues.
 
-For the converse, Collins' lemma compares conjugate cyclically reduced
-words by a cyclic permutation and conjugation by a base-group element.
-The stable-letter sign sequence, after alignment at the two negative
-letters, forces the rotation. Thus for a second vector $(a',b',c')$ the
-comparison can be written
+For the converse, let $u=x^{-1}y^a x^{-1}y^bxy^c$ and
+$u'=x^{-1}y^{a'}x^{-1}y^{b'}xy^{c'}$ be such words and suppose they are
+equivalent. Both have $x$-exponent sum $-1$, so by Lemma~\ref{lem:fixed} they
+are conjugate in $B_n$; inversion is excluded because it changes the
+$x$-exponent sum. By Collins' lemma~\cite[Thm.~IV.2.5]{LS77},
+$u=y^{-j}v^*y^j$ for some $j\in\Z$ and some cyclic permutation $v^*$ of $u'$
+ending in a stable letter. The words $u$ and $y^{-j}v^*y^j$ are pinch-free,
+and reduction of a pinch-free word to HNN normal form~\cite[\S IV.2]{LS77}
+keeps its sequence of stable letters. Equal elements have equal normal forms,
+so $u$ and $v^*$ have the same sign sequence. The sequence $(-1,-1,1)$ has no
+nontrivial rotation symmetry, hence $v^*=y^{c'}x^{-1}y^{a'}x^{-1}y^{b'}x$ and
 \[
 x^{-1}y^a x^{-1}y^bxy^c
  = y^{c'-j} x^{-1}y^{a'}x^{-1}y^{b'}xy^j
-\quad\text{in }B_n
+\quad\text{in }B_n .
 \]
-for some $j\in\Z$. In HNN normal form, reducing the leading exponent
-modulo $n+1$ forces $c'-j\equiv0\pmod{n+1}$. Slide that leading power
-through the first $x^{-1}$. For both words the remaining normal-form
-slides change the second gap by multiples of $n$ and the last gap by
-multiples of $n+1$. Equality therefore forces the stated congruences.
-Orientation removes the inversion ambiguity in Lemma~\ref{lem:fixed}.
-\cite[\S IV.2]{LS77}
+Normalise both sides from the left, taking exponents in $[0,n+1)$ before
+$x^{-1}$ (cosets of $\langle y^{n+1}\rangle$) and in $[0,n)$ before $x$
+(cosets of $\langle y^{n}\rangle$). The left side begins with $x^{-1}$, so
+$c'-j\equiv0\pmod{n+1}$. Moving a multiple of $y^{n+1}$ through an $x^{-1}$
+adds a multiple of $n$ to the next gap, and moving a multiple of $y^n$ through
+$x$ adds a multiple of $n+1$ to the final exponent. So the second gaps of the
+two normal forms are $b\bmod n$ and $b'\bmod n$, and their final exponents
+are congruent to $c$ and $j$ modulo $n+1$. Equality gives $b\equiv b'\pmod n$
+and $c\equiv j\equiv c'\pmod{n+1}$.
 \end{proof}
 
 If $a+b+c=0$, equality of two of $0,a,a+b$ forces $a=0$, $b=0$ or $c=0$.
@@ -157,10 +181,13 @@ For $d\ne0$ let $H_d=F/\ncl{s_d}$ and let $K$ be the kernel of the
 $y$-exponent map $H_d\to\Z$. Then $K$ is a free product of $|d|$
 copies of $\Z[1/2]$, with the factor of $x_j$ indexed by $j\bmod |d|$.
 For a word $u$ of $y$-exponent sum $\varepsilon=\pm1$, write its image
-as $gy^\varepsilon$ with $g\in K$ in reduced syllables. While there are at least two
-syllables and the last factor is the shift by $\varepsilon$ of the first,
-move the first syllable to the end with that shift and combine.
-Delete a trivial result. The image of $u$ is conjugate in $H_d$ to the
+as $gy^\varepsilon$ with $g\in K$, and write $g=a_1\cdots a_\ell$ in free-product
+normal form: each \emph{syllable} $a_i$ is a nontrivial element of one factor,
+and adjacent syllables lie in different factors. Conjugation by $y$ maps the
+factor of $x_j$ onto that of $x_{j+1}$. While $\ell\ge2$ and $a_\ell$ lies in
+the factor indexed by $j+\varepsilon$, where $a_1$ lies in that indexed by $j$,
+replace $g$ by $a_2\cdots a_{\ell-1}\bigl(a_\ell\, y^\varepsilon a_1y^{-\varepsilon}\bigr)$,
+deleting the last syllable if it is trivial. The image of $u$ is conjugate in $H_d$ to the
 image of a primitive word of $F$ exactly when at most one syllable remains.
 \end{proposition}
 \begin{proof}
@@ -222,11 +249,14 @@ Lemma~\ref{lem:fixed} gives $(x^p y^{-1},x^{-1})$, which is a free
 basis and reduces to $(x,y)$ by Nielsen moves on the relators.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{ex:643}
 For $R(6,4,3)$ the lifts satisfy $d\equiv4\pmod{42}$, so every
 repeated-height reduction fails the divisibility test. To prove
-AC-triviality, invert $y$ and use Lemma~\ref{lem:residues} to obtain
-$R(6,2,4)$ up to the common basis change. Its saved path changes both
+AC-triviality, apply the automorphism $\sigma\colon x\mapsto x$,
+$y\mapsto y^{-1}$. It maps $r_n$ to $y^{-(n+1)}r_n^{-1}y^{n+1}$, which an
+inversion and a conjugation return to $r_n$, and it maps $x^{-2}y^4xy^3$ to
+$x^{-2}y^{-4}xy^{-3}$, whose residues $(-4,-3)\equiv(2,4)$ give $R(6,2,4)$ by
+Lemma~\ref{lem:residues}. Its saved path changes both
 relators and reaches $(y^{-1},y^{-1}x^{-2}yx)$. Fixing $y^{-1}$ reduces
 the other relator to $x^{-1}$. Common basis changes preserve
 AC-triviality by transporting the AC moves and reducing the terminal
@@ -243,8 +273,18 @@ Springer, 1977.
 J.~Nielsen, \emph{Die Isomorphismen der allgemeinen, unendlichen Gruppe
 mit zwei Erzeugenden}, Math. Ann. \textbf{78} (1917), 385--397.
 
+\bibitem{MS99}
+C.~F.~Miller~III and P.~E.~Schupp, \emph{Some presentations of the trivial
+group}, in: Groups, Languages and Geometry, Contemp. Math. \textbf{250},
+Amer. Math. Soc., 1999, 113--115.
+
+\bibitem{Main}
+SAIR-ACC team, \emph{Miller--Schupp presentations, Baumslag--Solitar
+conjugacy, and the Akbulut--Kirby family}, 2026, \texttt{proof-track/main.tex}
+in the team repository.
+
 \bibitem{PU19}
-P.~Panteleev and A.~Ushakov, \emph{Conjugacy search problem and the
+D.~Panteleev and A.~Ushakov, \emph{Conjugacy search problem and the
 Andrews--Curtis conjecture}, arXiv:1609.00325.
 
 \bibitem{Paths}
@@ -257,8 +297,9 @@ A.~Shehper et al., \emph{What makes math problems hard for reinforcement
 learning: a case study}, arXiv:2408.15332v2.
 
 \bibitem{Sne26}
-R.~Sneiderman, \emph{Explicit Andrews--Curtis constructions for square
-presentations}, SAIR ACC-P000002, 2026.
+R.~Sneiderman, \emph{Explicit AC constructions for divisibility subfamilies
+of square presentations}, SAIR Andrews--Curtis Challenge, Proof Track entry
+ACC-P000002, September 2026; Lean code and manuscript:
 \href{https://github.com/Robby955/ac-square-divisibility/blob/1a68927f3af8d60280171c78afe87599ff9521f1/paper/main.tex}{Release candidate v0.2.0-rc1}.
 
 \end{thebibliography}

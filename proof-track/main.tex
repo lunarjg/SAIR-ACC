@@ -43,10 +43,11 @@ relator through conjugacy in the Baumslag--Solitar group $\BS(n,n+1)$. We classi
 one-sided classes by an explicit invariant: the cyclic Britton length $k$, a sign pattern, and an
 exponent vector modulo a lattice of index $(n(n+1))^{(k-1)/2}$. We show that every class with
 $k=1$ is AC-trivial (extending the case $n=1$ due to Shehper et al.), that two infinite families
-of classes with $k=3$ are AC-trivial for all $n\ge2$, and that the class of $R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\
-x^{-2}yxy}$ is carried by the automorphism $x\mapsto xy$ to a presentation AC-equivalent to the
-Akbulut--Kirby presentation $\AK(n)$ (by a result of Myasnikov, Myasnikov and Shpilrain, the two are
-in fact AC-equivalent). On the challenge pool the
+of classes with $k=3$ are AC-trivial for all $n\ge2$, and that for $n\ge2$ the automorphism
+$x\mapsto xy$ carries the canonical representative $R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\
+x^{-2}yxy}$ to a presentation AC-equivalent to the Akbulut--Kirby presentation $\AK(n)$. Combined with
+a result of Myasnikov, Myasnikov and Shpilrain, this shows that $R(n,1,1)$ itself is AC-equivalent to
+$\AK(n)$ and that the AC-class of $\AK(n)$ is invariant under $\Aut(F)$. On the challenge pool the
 invariant separates solved from unsolved problems exactly ($1{,}536$ classes, none mixed), and
 $159$ unsolved problems turn out to be $\AK(3),\dots,\AK(10)$.
 \end{abstract}
@@ -106,8 +107,8 @@ $k=1$, $\MS(n,w)$ is AC-trivial; for $n=1$ this says that every $\MS(1,w)$ is, w
 Shehper et al.~\cite[Thm.~2]{SMM24}. For every $n\ge2$, $R(n,1,n)$ and
 $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial; the first is equivalent to a theorem of
 Shehper et al., the second is new as far as we know.
-\item \textbf{$R(n,1,1)$ and $\AK(n)$} (Theorem~\ref{thm:ak}, Corollary~\ref{cor:akinv}). The
-automorphism $x\mapsto xy$, $y\mapsto y$ carries $R(n,1,1)$ to a presentation AC-equivalent to
+\item \textbf{$R(n,1,1)$ and $\AK(n)$} (Theorem~\ref{thm:ak}, Corollary~\ref{cor:akinv}). Let
+$n\ge2$. The automorphism $x\mapsto xy$, $y\mapsto y$ carries $R(n,1,1)$ to a presentation AC-equivalent to
 $\AK(n)$, by a short explicit calculation; so the two have the same AC-triviality status. That
 $R(n,1,1)$ is AC-equivalent to $\AK(n)$ itself follows from (A) and the known equivalence
 $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02}. Together these show that the AC-class of $\AK(n)$ is
@@ -173,9 +174,12 @@ presentation is AC-trivial.
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{lem:aut} we may assume $r_1=x$. Since the group is trivial, the image of $r_0$
-generates $F/\ncl{x}\cong\Z=\langle y\rangle$, so $r_0\in y^{\pm1}\ncl{x}$. By
-Lemma~\ref{lem:onesided}, $r_0$ can be replaced by $y^{\pm1}$, and inversions finish.
+Swapping the relators by the sequence in the proof of Lemma~\ref{lem:aut} if necessary, we may
+assume that $r_1$ is primitive. Choose $\psi\in\Aut(F)$ with $\psi(r_1)=x$; by Lemma~\ref{lem:aut}
+applied to $\psi^{-1}$ it suffices to show that $(\psi(r_0),x)$ is AC-trivial, and $\psi(r_0)$ and $x$
+again present the trivial group. So we may assume $r_1=x$. The image of $r_0$ then generates
+$F/\ncl{x}\cong\Z=\langle y\rangle$, so $r_0\in y^{\pm1}\ncl{x}$. By Lemma~\ref{lem:onesided}, $r_0$ can
+be replaced by $y^{\pm1}$; an inversion if needed gives $(y,x)$, and the swap gives $(x,y)$.
 \end{proof}
 
 \section{One-sided classes in \texorpdfstring{$\BS(n,n+1)$}{BS(n,n+1)}}
@@ -386,25 +390,39 @@ In both cases $r_0$ is conjugate in $G_1$ to $x^3y^{-1}$; apply Lemma~\ref{lem:t
 \begin{remark}
 In the proof of Theorem~\ref{thm:onen}, rewriting $y^nxy^{-n}$ as $x^{2^n}$ by the substitution
 $yxy^{-1}\to x^2$ uses $2^n-1$ substitutions, that is $2^n-1$ multiplications of $r_0$ by conjugates
-of $r_1^{\pm1}$, so the AC-sequence this proof produces has length at least $2^n-1$. The best-known
-path lengths $206,358,604,1084$ for $n=7,8,9,10$ in the challenge (Section~\ref{sec:data}) are of
-the same order; we have no lower bound valid for all AC-sequences. For $n=2$, Theorem~\ref{thm:half} concerns $R(2,1,1)$, which is AC-equivalent
+of $r_1^{\pm1}$, so the AC-sequence this proof produces has length at least $2^n-1$. For comparison, the shortest
+solutions recorded in the snapshot of Section~\ref{sec:data} for problems in the $\sigma$-orbit of
+$R(n,1,n)$ have lengths $206,358,604,1084$ for $n=7,8,9,10$, while $2^n-1=127,255,511,1023$. Four
+values do not determine a growth rate, and we have no lower bound valid for all AC-sequences. For $n=2$, Theorem~\ref{thm:half} concerns $R(2,1,1)$, which is AC-equivalent
 to $\AK(2)$ up to the automorphism $\varphi$ (Theorem~\ref{thm:ak}); this gives a short proof that $\AK(2)$ is AC-trivial, which was first
 found by computer search~\cite{Mya99}.
 \end{remark}
 
 \begin{remark}
-When $a+b+c=0$ and the smallest and largest of the heights $0,a,a+b$ each occur once, $G_1$ is
-free-by-cyclic, and the hypothesis of Lemma~\ref{lem:twostep} becomes a twisted-conjugacy problem
-in a free group. A bounded search over small representatives (Section~\ref{sec:data}) finds the
+Let $r_1=x^{-1}y^{a}x^{-1}y^{b}xy^{c}$ with $a+b+c=0$, and suppose that the heights $0,a,a+b$ are
+distinct; let $m$ and $M$ be the smallest and largest of them. Then $G_1$ is free-by-cyclic: the kernel
+$K$ of $G_1\to\Z$, $x\mapsto0$, $y\mapsto1$, is free on $x_m,\dots,x_{M-1}$. Indeed, by
+Reidemeister--Schreier $K$ is generated by the $x_j$, $j\in\Z$, subject to the relators
+$x_j^{-1}x_{j+a}^{-1}x_{j+a+b}$, $j\in\Z$. The $j$-th relator contains $x_{j+M}$ and $x_{j+m}$ once each
+and its third letter has an index strictly between. For $N\ge0$ the generators $x_i$ with
+$m-N\le i<M+N$ and the relators with $-N\le j<N$ present a group that finitely many Tietze moves
+show to be free on $x_m,\dots,x_{M-1}$: the relators with $j=0,1,\dots,N-1$ eliminate
+$x_M,\dots,x_{M+N-1}$ in turn, and those with $j=-1,\dots,-N$ eliminate $x_{m-1},\dots,x_{m-N}$. The
+inclusions between these groups are the identity on $x_m,\dots,x_{M-1}$, and $K$ is their direct
+limit. Conjugation by $y$ induces the automorphism $\psi$ of $K$ with $\psi(x_j)=x_{j+1}$, and every
+conjugate of $uy^{-1}$ ($u\in K$) in $G_1$ is $y^{t}\bigl(h\,u\,\psi^{-1}(h)^{-1}\bigr)y^{-1-t}$ for some
+$h\in K$, $t\in\Z$. So the hypothesis of Lemma~\ref{lem:twostep} becomes a twisted-conjugacy problem
+in the free group $K$. The same argument applies to any $r_1=x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ with
+$a_1+\dots+a_k=0$ in which the smallest and the largest of the heights $a_1+\dots+a_{i-1}$
+($1\le i\le k$) each occur once. A bounded search over small representatives (Section~\ref{sec:data}) finds the
 family of Theorem~\ref{thm:half} and nothing in any class that is unsolved in the challenge pool.
 \end{remark}
 
-\section{\texorpdfstring{$R(n,1,1)$}{R(n,1,1)} is the Akbulut--Kirby presentation}
+\section{\texorpdfstring{$R(n,1,1)$}{R(n,1,1)} and the Akbulut--Kirby presentation}
 
 \begin{theorem}\label{thm:ak}
-Let $\varphi\in\Aut(F)$ be $x\mapsto xy$, $y\mapsto y$. Then $\varphi(R(n,1,1))$ is AC-equivalent to
-$\AK(n)$. Consequently $R(n,1,1)$, and every $\MS(n,w)$ of $x$-length $3$ in its class, is
+Let $n\ge2$ and let $\varphi\in\Aut(F)$ be $x\mapsto xy$, $y\mapsto y$. Then $\varphi(R(n,1,1))$ is
+AC-equivalent to $\AK(n)$. Consequently $R(n,1,1)$, and every $\MS(n,w)$ of $x$-length $3$ in its class, is
 AC-trivial if and only if $\AK(n)$ is.
 \end{theorem}
 
@@ -571,8 +589,8 @@ Finally, we tried the two-step method of Lemma~\ref{lem:twostep} on small repres
 $x$-length $3$ we took one class from each $\sigma$-orbit and the representatives
 $x^{-1}y^ax^{-1}y^bxy^c$ with $b=\alpha+nt$, $c=\beta+(n+1)u$, $a=-b-c$, $|t|,|u|\le2$ (at most $25$); for
 $x$-length $5$, up to ten vectors with entries in $[-8,8]$ and sum $0$ in each class, ordered by their
-largest absolute entry and then by the sum of absolute entries. Representatives for which $G_1$ is
-not free-by-cyclic in the sense of the remark above were skipped, as were those whose seed
+largest absolute entry and then by the sum of absolute entries. Representatives to which the remark above does not apply (the smallest or the largest height occurs
+more than once) were skipped, as were those whose seed
 $x_0^{-1}x_n$ has length more than $400$ (resp.\ $300$) in the fibre basis. For each remaining
 representative, a best-first search over twisted conjugates of the seed removed at most $4000$
 (resp.\ $2500$) fibre words from its queue; new words were admitted only up to length $60$, the seed

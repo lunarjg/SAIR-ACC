@@ -17,7 +17,7 @@ cd proof-track && latexmk -pdf main.tex
 2. One-sided moves, automorphisms, primitive relators (Lemmas 2.1–2.3)
 3. Classification of one-sided classes via BS(n, n+1) (Theorem 3.3); x-length 1 (Theorem 3.5)
 4. Two-step reductions: the families (1, n) and (⌊n/2⌋, ⌈n/2⌉) (Theorems 4.2, 4.4)
-5. R(n,1,1) is AK(n) (Theorem 5.1); AK-like families
+5. R(n,1,1) and AK(n) (Theorem 5.1, Corollary 5.2); AK-like families
 6. Data from the challenge pool
 7. Questions
 

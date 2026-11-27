@@ -45,4 +45,4 @@ least 4 values of n. Typically n = 1 is solved and n ≥ 2 is unsolved, for exam
 | 7 | ac-03247, ac-04302 | unsolved |
 
 See [2026-11-26_Rn11-is-AKn.md](2026-11-26_Rn11-is-AKn.md): 159 more unsolved problems are
-AK(3)–AK(10) in disguise.
+AC-equivalent to AK(3)–AK(10).

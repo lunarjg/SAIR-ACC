@@ -33,5 +33,5 @@ Add a line for the new file to the index in `results/README.md`.
 ## Current results (2026-11-26)
 See `results/README.md`. In short: on the Miller–Schupp part of the pool, a computable
 invariant (the one-sided class of the second relator in BS(n, n+1)) separates solved from
-unsolved problems exactly, and the largest unsolved block (159 problems) is AK(3)–AK(10) in
-disguise.
+unsolved problems exactly, and the largest unsolved block (159 problems) is AC-equivalent to
+AK(3)–AK(10).

@@ -9,7 +9,10 @@ OFFICIAL_COMMIT="${OFFICIAL_COMMIT:-a0fd6e6f52d82c93ccc06ab91d81e8fa3678256e}"
 if [ ! -d "$DATA/official" ]; then
   git clone --depth 1 https://github.com/SAIRcompetition/Andrews-Curtis.git "$DATA/official"
 fi
-if [ "$OFFICIAL_COMMIT" != HEAD ]; then
+if [ "$OFFICIAL_COMMIT" = HEAD ]; then
+  git -C "$DATA/official" fetch -q --depth 1 origin HEAD          # the remote's default branch
+  git -C "$DATA/official" checkout -q FETCH_HEAD
+else
   git -C "$DATA/official" fetch -q --depth 1 origin "$OFFICIAL_COMMIT"
   git -C "$DATA/official" checkout -q "$OFFICIAL_COMMIT"
 fi

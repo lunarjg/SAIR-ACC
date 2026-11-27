@@ -1,8 +1,9 @@
 """Step 3: summary tables used in results/.
 
   - solved/unsolved classes per x-length k
-  - unsolved k=3 classes as canonical R(n, alpha, beta) = <x,y | x^-1 y^n x y^-(n+1), x^-2 y^alpha x y^beta>
-  - k=3 classes grouped by the Whitehead-minimal form of x^-2 y^alpha x y^beta (Aut(F2)-type of r1)
+  - unsolved k=3 sigma-orbits, each named by a canonical R(n, alpha, beta) = <x,y | x^-1 y^n x y^-(n+1), x^-2 y^alpha x y^beta>
+  - k=3 sigma-orbits grouped by the shortest form of x^-2 y^alpha x y^beta found by a bounded Whitehead
+    search (depends on the representative; not a class invariant)
 
 Usage: python3 -I code/03_report.py DATA_DIR [--whitehead]
 """
@@ -50,7 +51,7 @@ def main(data, whitehead=False):
             print(f"  {k}: {g['solved']}/{g['unsolved']}/{g['mixed']} | {p['solved']}/{p['unsolved']}")
 
     k3 = k3_classes(rows)
-    print('\nunsolved k=3 classes (alpha,beta):problems, per n')
+    print('\nunsolved k=3 sigma-orbits, canonical (alpha,beta) of the orbit:problems, per n')
     for n in sorted({key[0] for key in k3}):
         items = [f'({a},{b}):{c[0]}' for (nn, a, b), c in sorted(k3.items())
                  if nn == n and 'solved' not in c[1]]
@@ -62,9 +63,10 @@ def main(data, whitehead=False):
         fam = collections.defaultdict(list)
         for (n, al, be), (cnt, st) in sorted(k3.items()):
             mins = W.orbit_min('XX' + 'y' * al + 'x' + 'y' * be, maxlen_slack=3, budget=20000)
-            fam[min(mins)].append(f"n{n}({al},{be}){'S' if 'solved' in st else 'U'}{cnt}")
+            tag = 'M' if len(st) > 1 else ('S' if 'solved' in st else 'U')
+            fam[min(mins)].append(f"n{n}({al},{be}){tag}{cnt}")
         print('\nk=3 sigma-orbits, one canonical representative x^-2 y^a x y^b each, grouped by the shortest\n'
-              'form found by a bounded Whitehead search (S/U = solved/unsolved, then #problems).\n'
+              'form found by a bounded Whitehead search (S/U/M = solved/unsolved/mixed, then #problems).\n'
               'Representatives of the same class can have different Aut-types; this is not a class invariant.')
         for key, v in sorted(fam.items(), key=lambda t: (len(t[0]), t[0])):
             print(f'  {key:<16}', ' '.join(v))

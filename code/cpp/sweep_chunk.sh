@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run acs2 on lines FIRST..LAST of targets_unsolved.txt (data lines, 1-based), 4 in parallel.
-# Usage: code/cpp/sweep_chunk.sh FIRST LAST OUTDIR [SECONDS]
+# Usage: [MACRO=1] code/cpp/sweep_chunk.sh FIRST LAST OUTDIR [SECONDS]   (MACRO=1 enables macro moves)
 set -e
 D=$(cd "$(dirname "$0")" && pwd)
 FIRST=$1; LAST=$2; OUT=$3; SECS=${4:-30}

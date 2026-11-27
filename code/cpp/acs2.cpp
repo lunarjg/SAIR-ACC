@@ -87,6 +87,7 @@ static int yexp(const W &w);
 static W pw(char c, int k) { return k >= 0 ? W(k, c) : W(-k, inv(c)); }
 static int quot(int a, int b) { return abs(a) / abs(b) * ((a > 0) == (b > 0) ? 1 : -1); }
 static bool USE_BASIS_KEY = false;
+static bool USE_MACRO = false;
 // Exact key modulo common automorphisms (Proposition 6.1): normalise the exponent matrix to I.
 static W basis_key(W a, W b) {
     int p = xexp(a), c = yexp(a);
@@ -218,18 +219,20 @@ static string ms_win(const W &other0, int n) {
     return "";
 }
 // exact local test in <x,y | y^d x y^-d = x^2> (Proposition 4.7); exponents in Z[1/2] scaled globally
-static bool power_win(const W &w, int d) {
-    int eps = yexp(w);
+// Twisted cyclic reduction in H_d = <x,y | y^d x y^-d = x^2> (Proposition 4.7).  Syllables are
+// (factor r in [0,d), value v / 2^sc) with x_r^(value); the result is conjugate in H_d to w.
+static bool power_reduce(const W &w, int d, deque<pair<int, i128>> &f, int &sc, int &eps) {
+    eps = yexp(w);
     if (eps != 1 && eps != -1) return false;
-    const int S = 40;  // global scale 2^S; heights are bounded by the word length
-    deque<pair<int, i128>> f;
+    sc = 40;
+    f.clear();
     int h = 0;
     for (char c : w) {
         if (c == 'y') { h++; continue; }
         if (c == 'Y') { h--; continue; }
         int q = fdiv(h, d), r = h - q * d;
-        if (q + S < 0 || q + S > 100) return false;
-        i128 v = ((i128)1) << (q + S);
+        if (q + sc < 0 || q + sc > 90) return false;
+        i128 v = ((i128)1) << (q + sc);
         if (c == 'X') v = -v;
         if (!f.empty() && f.back().first == r) { v += f.back().second; f.pop_back(); }
         if (v != 0) f.push_back({r, v});
@@ -240,9 +243,10 @@ static bool power_win(const W &w, int d) {
         int q = fdiv(r + eps, d);  // x_d = x_0^2 and x_{-1} = x_{d-1}^(1/2)
         if (q == 1) v *= 2;
         else if (q == -1) {
-            if (v % 2 != 0) {  // rescale every exponent by 2: an automorphism of each factor commuting with the shift
+            if (v % 2 != 0) {  // refine the scale: same values, one more binary digit
                 for (auto &p : f) p.second *= 2;
-                v *= 2;
+                v *= 2; sc++;
+                if (sc > 110) return false;
             }
             v /= 2;
         }
@@ -251,7 +255,118 @@ static bool power_win(const W &w, int d) {
         if (t != 0) f.push_back({fr, t});
         if (++guard > 1000) return false;
     }
+    return true;
+}
+static bool power_win(const W &w, int d) {
+    deque<pair<int, i128>> f; int sc, eps;
+    if (!power_reduce(w, d, f, sc, eps)) return false;
     return f.size() <= 1;
+}
+// Shortest word (over a few height choices per syllable) for the reduced element; "" if none.
+static W power_normal_word(const deque<pair<int, i128>> &f, int sc, int d, int eps) {
+    int L = f.size();
+    if (L < 2) return "";
+    vector<vector<pair<long long, long long>>> ch(L);  // (height, exponent)
+    for (int i = 0; i < L; i++) {
+        i128 v = f[i].second; int z = 0;
+        while (v % 2 == 0) { v /= 2; z++; }
+        if (v > 64 || v < -64) return "";
+        long long m = (long long)v; int k = z - sc;
+        for (int j = k; j >= k - 6; j--) {
+            long long t = m * (1LL << (k - j));
+            if (llabs(t) > 64) break;
+            ch[i].push_back({(long long)f[i].first + (long long)j * d, t});
+        }
+    }
+    long long best = LLONG_MAX; vector<int> bestc;
+    for (size_t c0 = 0; c0 < ch[0].size(); c0++) {
+        vector<vector<long long>> dp(L); vector<vector<int>> from(L);
+        dp[0].assign(ch[0].size(), LLONG_MAX / 4); dp[0][c0] = llabs(ch[0][c0].second);
+        for (int i = 1; i < L; i++) {
+            dp[i].assign(ch[i].size(), LLONG_MAX / 4); from[i].assign(ch[i].size(), -1);
+            for (size_t j = 0; j < ch[i].size(); j++)
+                for (size_t jp = 0; jp < ch[i - 1].size(); jp++) {
+                    long long c = dp[i - 1][jp] + llabs(ch[i][j].first - ch[i - 1][jp].first) + llabs(ch[i][j].second);
+                    if (c < dp[i][j]) { dp[i][j] = c; from[i][j] = jp; }
+                }
+        }
+        for (size_t j = 0; j < ch[L - 1].size(); j++) {
+            long long c = dp[L - 1][j] + llabs(eps + ch[0][c0].first - ch[L - 1][j].first);
+            if (c < best) {
+                best = c; bestc.assign(L, 0); bestc[L - 1] = j;
+                for (int i = L - 1; i > 0; i--) bestc[i - 1] = from[i][bestc[i]];
+                bestc[0] = c0;
+            }
+        }
+    }
+    if (best > 200) return "";
+    W out;
+    for (int i = 0; i < L; i++) {
+        auto [hh, t] = ch[i][bestc[i]];
+        out += pw('x', (int)t);
+        long long nh = i + 1 < L ? ch[i + 1][bestc[i + 1]].first : ch[0][bestc[0]].first + eps;
+        out += pw('y', (int)(nh - hh));
+    }
+    return cyc(out);
+}
+// Britton normal form in BS(n,n+1) with the exponent vector greedily shortened modulo the lattice L.
+static W bs_normal_word(const W &o0, int n) {
+    W o = o0;
+    int xe = xexp(o);
+    if (xe == 1) o = winv(o); else if (xe != -1) return "";
+    vector<int> e; vector<long long> a;
+    if (!britton(o, n, e, a)) return "";
+    int k = e.size();
+    if (k < 3) return "";
+    auto cost = [&](const vector<long long> &v) { long long c = 0; for (auto t : v) c += llabs(t); return c; };
+    for (bool imp = true; imp;) {
+        imp = false;
+        for (int i = 0; i < k && !imp; i++) {
+            long long p = e[i] == -1 ? n + 1 : n, q = e[i] == -1 ? n : n + 1;
+            for (int sgn = -1; sgn <= 1 && !imp; sgn += 2) {
+                vector<long long> b = a;
+                b[(i + k - 1) % k] -= sgn * p; b[i] += sgn * q;
+                if (cost(b) < cost(a)) { a = b; imp = true; }
+            }
+        }
+    }
+    W out;
+    for (int i = 0; i < k; i++) {
+        if (llabs(a[i]) > 200) return "";
+        out += e[i] == 1 ? "x" : "X"; out += pw('y', (int)a[i]);
+    }
+    return cyc(out);
+}
+// Macro moves: with one relator fixed in a standard form, replace the other by a normal form of its
+// class in the quotient (Lemma 2.1).  Returns candidate pairs.
+static vector<pair<W, W>> macro_moves(const W &a, const W &b) {
+    vector<pair<W, W>> out;
+    for (int i = 0; i < 2; i++) {
+        const W &w = i ? b : a; const W &o = i ? a : b;
+        vector<int> used;
+        W m = wh_single(w, used);
+        auto it = STD.find(canon(m));
+        if (it == STD.end()) continue;
+        char kind = it->second.first; int par = it->second.second;
+        if (par < 2) continue;
+        W target = kind == 'B' ? "X" + W(par, 'y') + "x" + W(par + 1, 'Y') : "XX" + W(par, 'y') + "x" + W(par, 'Y');
+        W tc = canon(target);
+        W oo = o;
+        for (int t : used) oo = app(TR[t], oo);
+        for (auto &sg : SG) {
+            W v = app(sg, m);
+            if (canon(v) != tc) continue;
+            W o2 = app(sg, oo), nw;
+            if (kind == 'B') nw = bs_normal_word(o2, par);
+            else {
+                deque<pair<int, i128>> f; int sc, eps;
+                if (power_reduce(o2, par, f, sc, eps)) nw = power_normal_word(f, sc, par, eps);
+            }
+            if (!nw.empty()) out.push_back({cyc(v), nw});
+            break;
+        }
+    }
+    return out;
 }
 
 static string terminal(const W &a, const W &b, string &detail) {
@@ -291,6 +406,15 @@ int main(int argc, char **argv) {
             while (getline(cf, line)) { if (line.empty() || line[0] == '#') continue; istringstream ss(line); ss >> tag;
                 if (tag == "k3") { int n, a, b; ss >> n >> a >> b; K3.insert({n, a, b}); }
                 if (tag == "k5") { int n, a, b, c, d; ss >> n >> a >> b >> c >> d; K5.insert({n, a, b, c, d}); } } }
+        if (getenv("MACRO_TEST")) {  // print the macro normal word for "P d w" / "B n w"
+            while (in >> kind >> par >> w) {
+                W nw;
+                if (kind == 'B') nw = bs_normal_word(w, par);
+                else { deque<pair<int, i128>> f; int sc, eps; if (power_reduce(w, par, f, sc, eps)) nw = power_normal_word(f, sc, par, eps); }
+                printf("%s\n", nw.empty() ? "-" : nw.c_str());
+            }
+            return 0;
+        }
         while (in >> kind >> par >> w) {
             if (kind == 'B') { string r = ms_win(w, par); printf("%s\n", r.empty() ? "-" : r.c_str()); }
             else printf("%s\n", power_win(w, par) ? "power" : "-");
@@ -313,17 +437,18 @@ int main(int argc, char **argv) {
     }
     double maxsec = argc > 7 ? atof(argv[7]) : 1e18;
     auto t0 = chrono::steady_clock::now();
-    vector<pair<W, W>> st; vector<int> par; vector<int> lenv;
+    vector<pair<W, W>> st; vector<int> par; vector<int> lenv; vector<char> how;
+    if (getenv("MACRO")) USE_MACRO = true;
     unordered_map<W, int> seen;
     auto s0 = wh_pair(r0, r1);
-    st.push_back(s0); par.push_back(-1);
+    st.push_back(s0); par.push_back(-1); how.push_back('S');
     if (getenv("BASIS_KEY")) USE_BASIS_KEY = true;
     seen[USE_BASIS_KEY ? basis_key(s0.first, s0.second) : key_of(s0.first, s0.second)] = 0;
     auto report = [&](int id, const string &why, const string &det) {
         vector<int> path; for (int i = id; i >= 0; i = par[i]) path.push_back(i);
         reverse(path.begin(), path.end());
         printf("TERMINAL %s %s\n", why.c_str(), det.c_str());
-        for (int i : path) printf("  %s %s\n", st[i].first.c_str(), st[i].second.c_str());
+        for (int i : path) printf("  %c %s %s\n", how[i], st[i].first.c_str(), st[i].second.c_str());
         fflush(stdout);
     };
     {
@@ -355,17 +480,25 @@ int main(int argc, char **argv) {
                 }
             }
         }
-        for (const W &w : prods) {
+        vector<pair<W, W>> cands;
+        for (const W &w : prods)
             for (int side = 0; side < 2; side++) {
                 const W &kept = side ? a : b;
                 if ((int)(w.size() + kept.size()) > maxlen + slack) continue;
+                cands.push_back({w, kept});
+            }
+        size_t nprod = cands.size();
+        if (USE_MACRO) for (auto &c : macro_moves(a, b)) cands.push_back(c);
+        for (size_t ci = 0; ci < cands.size(); ci++) {
+            {
+                const W &w = cands[ci].first; const W &kept = cands[ci].second;
                 auto q = wh_pair(w, kept);
                 int Lq = q.first.size() + q.second.size();
                 if (Lq > maxlen) continue;
                 W k = USE_BASIS_KEY ? basis_key(q.first, q.second) : key_of(q.first, q.second);
                 if (seen.count(k)) continue;
                 int nid = st.size();
-                seen[k] = nid; st.push_back(q); par.push_back(id);
+                seen[k] = nid; st.push_back(q); par.push_back(id); how.push_back(ci < nprod ? 'P' : 'M');
                 string det; string why = terminal(q.first, q.second, det);
                 if (!why.empty()) {
                     printf("pops %lld seen %zu\n", pops, seen.size());

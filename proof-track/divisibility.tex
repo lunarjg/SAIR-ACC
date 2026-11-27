@@ -30,9 +30,10 @@ whose second relator has cyclic $x$-length three is AC-equivalent to one
 $R(n,\alpha,\beta)=\langle x,y\mid x^{-1}y^nx=y^{n+1},\ x^2=y^\alpha xy^\beta\rangle$
 with $1\le\alpha<n$ and $1\le\beta\le n$. We study one reduction: replace the
 second relator by an equivalent word $x^{-2}y^dxy^{-d}$, keep it fixed, and try
-to make the first relator primitive. This works exactly when $|d|$ divides $n$
-or $n+1$, that is, exactly for $(\alpha,\beta)=(t,n+1-t)$ or $(n-t,t)$ with $t$
-dividing $n$ or $n+1$, and all these presentations are AC-trivial. The proof of
+to make the first relator primitive. For each admissible $d$ this works exactly
+when $|d|$ divides $n$ or $n+1$, and such a $d$ exists exactly for
+$(\alpha,\beta)=(t,n+1-t)$ or $(n-t,t)$ with $1\le t<n$ dividing $n$ or $n+1$; all
+these presentations are AC-trivial. The proof of
 necessity is a cyclic syllable test in a free product of copies of $\Z[1/2]$.
 \end{abstract}
 
@@ -61,8 +62,10 @@ with stable letter $x$. A \emph{pinch} is a subword $x^{-1}y^kx$ with $n\mid k$,
 or $xy^kx^{-1}$ with $(n+1)\mid k$; in $B_n$ it equals $y^{k(n+1)/n}$, respectively
 $y^{kn/(n+1)}$. A word is \emph{cyclically Britton-reduced} if it has no pinch,
 even when read cyclically. Every element of $B_n$ that is not conjugate into
-$\langle y\rangle$ is conjugate to such a word~\cite[\S IV.2]{LS77}, and the
-number of its letters $x^{\pm1}$ is its \emph{cyclic $x$-length}.
+$\langle y\rangle$ is conjugate to such a word, and the number of its letters
+$x^{\pm1}$ depends only on the conjugacy class~\cite[\S IV.2]{LS77}; it is the
+\emph{cyclic $x$-length}. Elements conjugate into $\langle y\rangle$ have cyclic
+$x$-length zero.
 
 \paragraph{Equivalent second relators.}
 Two second relators are \emph{equivalent} if AC-moves that keep $r_n$ fixed take
@@ -74,12 +77,15 @@ $R(n,\alpha,\beta)$ represent all Miller--Schupp presentations whose second
 relator has cyclic $x$-length three.
 
 \paragraph{The reduction.}
-Write $x_j=y^jxy^{-j}$. If $a+b+c=0$, then
+A cyclically Britton-reduced word of cyclic $x$-length three and $x$-exponent
+sum $-1$ has two letters $x^{-1}$ that are adjacent in its cyclic sequence of
+letters $x^{\pm1}$; read from the first of them, it is
+$x^{-1}y^ax^{-1}y^bxy^c$. Write $x_j=y^jxy^{-j}$. If $a+b+c=0$, then
 \[
 x^{-1}y^ax^{-1}y^bxy^c=x_0^{-1}x_a^{-1}x_{a+b}\quad\text{in }F,
 \]
-and we call $0,a,a+b$ the \emph{heights} of this word; heights are defined only
-for $y$-exponent sum zero. Put $s_d=x^{-2}y^dxy^{-d}$, whose heights are
+and we call $0,a,a+b$ the \emph{heights} of the word; heights are defined only
+for $y$-exponent sum zero, after this orientation and rotation. Put $s_d=x^{-2}y^dxy^{-d}$, whose heights are
 $0,0,d$. The \emph{repeated-height reduction} of $R(n,\alpha,\beta)$ first
 replaces the second relator, keeping $r_n$ fixed, by an equivalent cyclically
 Britton-reduced word of $y$-exponent sum zero with two equal heights. It then
@@ -90,7 +96,8 @@ reduction \emph{succeeds} if this is possible for some such word.
 Let $n\ge2$, $1\le\alpha<n$ and $1\le\beta\le n$. Consider the cyclically
 Britton-reduced second relators of $y$-exponent sum zero that are equivalent to
 $x^{-2}y^\alpha xy^\beta$, oriented to $x$-exponent sum $-1$ and read from the
-first of the two consecutive letters $x^{-1}$. Those with a repeated height
+first of the two letters $x^{-1}$ that are adjacent in the cyclic sequence of
+letters $x^{\pm1}$. Those with a repeated height
 are precisely the $s_d$ with
 \begin{equation}\label{eq:crt}
 d\equiv\alpha\pmod n,\qquad -d\equiv\beta\pmod{n+1}.
@@ -255,9 +262,9 @@ conjugate to $x^py^\varepsilon$.
 \begin{proof}[Proof of the rest of Theorem~\ref{thm:main}]
 \emph{The criterion.} In $H_d$ the first relator is
 $r_n=x^{-1}\cdot y^nxy^{-n}\cdot y^{-1}=x_0^{-1}x_ny^{-1}$, with $\varepsilon=-1$
-and the two syllables $x_0^{-1}$ and $x_n$. If $|d|\mid n$, they lie in the same
-factor and combine, so at most one syllable remains. Otherwise they lie in
-different factors, and the step of Proposition~\ref{prop:test} applies exactly
+and kernel part the product of the two terms $x_0^{-1}$ and $x_n$. If $|d|\mid n$,
+they lie in the same factor, so the kernel part has at most one syllable.
+Otherwise they are two syllables in different factors, and the step of Proposition~\ref{prop:test} applies exactly
 when $x_n$ lies in the factor indexed by $0+\varepsilon=-1$, that is, when
 $|d|\mid n+1$; then one syllable remains. In all other cases the process stops
 with two syllables. By Lemma~\ref{lem:fixed}, moves keeping $s_d$ fixed can

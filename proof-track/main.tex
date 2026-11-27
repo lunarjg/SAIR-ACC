@@ -36,14 +36,14 @@ computations are reproducible from the team repository. Not yet independently ch
 
 \begin{abstract}
 For the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$ of the trivial
-group, Andrews--Curtis moves that fix the first relator act on the second through conjugacy in
-$\BS(n,n+1)$. We classify the resulting one-sided classes by an explicit invariant: a sign pattern
-and an exponent vector modulo a lattice of index $(n(n+1))^{(k-1)/2}$, where $k$ is the number of
-stable letters. All classes with $k=1$ and two infinite families with $k=3$ are AC-trivial. For
-$n\ge2$, the automorphism $x\mapsto xy$ carries a canonical representative $R(n,1,1)$ to a
-presentation AC-equivalent to the Akbulut--Kirby presentation $\AK(n)$. On the $3{,}363$
-Miller--Schupp problems of the SAIR Andrews--Curtis Challenge, each one-sided class is entirely
-solved or entirely unsolved, and, using a theorem of Myasnikov, Myasnikov and Shpilrain, $159$
+group, Andrews--Curtis moves that fix the first relator act on the second through conjugacy, up to
+inversion, in $\BS(n,n+1)$. We classify the resulting one-sided classes by an explicit invariant of a
+cyclically reduced conjugate: a sign pattern and an exponent vector modulo a lattice of index
+$(n(n+1))^{(k-1)/2}$, where $k$ is the number of letters $x^{\pm1}$. All classes with $k=1$ and two
+infinite families with $k=3$ are AC-trivial. For $n\ge2$, the automorphism $x\mapsto xy$ carries
+$R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\ x^{-2}yxy}$ to a presentation AC-equivalent to the
+Akbulut--Kirby presentation $\AK(n)$. In a snapshot of the SAIR Andrews--Curtis Challenge, each
+one-sided class of its $3{,}363$ Miller--Schupp problems is entirely solved or entirely unsolved, and, using a theorem of Myasnikov, Myasnikov and Shpilrain, $159$
 unsolved problems are AC-equivalent to $\AK(3),\dots,\AK(10)$.
 \end{abstract}
 
@@ -63,15 +63,16 @@ A relation $u=v$ stands for the relator $u^{-1}v$ or $uv^{-1}$; these differ by 
 conjugation, which are compositions of AC-moves.
 
 The open core of the conjecture is rank two. Presentations of the trivial group of rank two with
-total relator length at most $12$ are AC-trivial~\cite{MM03}, and at length $13$ the only
-exception up to AC-equivalence is $\AK(3)$~\cite{HR03}, where
+total relator length at most $12$ are AC-trivial~\cite{MM03}, and at length $13$ each is AC-trivial
+or AC-equivalent to $\AK(3)$~\cite{HR03}, where
 \[
 \AK(n)=\pres{x,y}{xyx=yxy,\ x^n=y^{n+1}}
 \]
 are the Akbulut--Kirby presentations~\cite{AK85}; $\AK(2)$ is AC-trivial~\cite{Mya99}, and $\AK(n)$
-is open for $n\ge3$. Bridson~\cite{Bri15} (rank at least four) and Lishak~\cite{Lis17} (rank two)
-construct presentations of the trivial group whose proofs of triviality must be extremely long, so
-bounded search alone cannot settle the question.
+is open for $n\ge3$. Bridson~\cite{Bri15} constructs AC-trivial presentations of rank at least four
+whose AC-trivialisations must be extremely long, and Lishak~\cite{Lis17} presentations of rank two in
+which showing that a generator is trivial needs extremely many applications of relators; so bounded
+search alone cannot settle the question.
 
 Miller and Schupp~\cite{MS99} showed that
 \[
@@ -80,8 +81,8 @@ Miller and Schupp~\cite{MS99} showed that
 presents the trivial group for every $n\ge1$ and every word $w$ whose exponent sum in $x$ is $0$.
 These presentations are a main source of benchmarks~\cite{SMM24,FTS26,Car26}. In the SAIR
 Andrews--Curtis Challenge~\cite{SAIR}, $3{,}363$ of the $10{,}115$ \emph{problems} (presentations of
-the trivial group of rank two) have this form up to renaming generators and rotating relators
-(Section~\ref{sec:data}); a problem is \emph{solved} once an AC-trivialisation of it has been
+the trivial group of rank two) have this form up to signed permutations of the generators and
+cyclic reduction, inversion and reordering of relators (Section~\ref{sec:data}); a problem is \emph{solved} once an AC-trivialisation of it has been
 accepted by the official verifier.
 
 Throughout, $F=F(x,y)$, a presentation of rank two is written $(r_0,r_1)$, $\theta(P)$ is the result
@@ -119,7 +120,8 @@ $\AK(3),\dots,\AK(10)$.
 Shehper et al.~\cite[Thm.~B]{SMM24} prove that every $\MS(1,w)$ and every $\MS(n,y^{-1}xyx^{-1})$ is
 AC-trivial, and, using~\cite{MMS02}, that the $\MS(n,y^{-k}x^{-1}yxy)$, $k\in\Z$, are AC-equivalent to
 $\AK(n)$. In our terms these are Theorem~\ref{thm:k1} for $n=1$, the image of the class of
-Theorem~\ref{thm:onen} under $y\mapsto y^{-1}$, and the class of Theorem~\ref{thm:ak}. The moves of
+Theorem~\ref{thm:onen} under $y\mapsto y^{-1}$, and the class of Theorem~\ref{thm:ak} (the last two
+for $n\ge2$). The moves of
 Lemma~\ref{lem:onesided} are the ACM-moves of Panteleev and Ushakov~\cite{PU16}, who also showed
 that $\theta(\AK(n))\sim\AK(n)$. Fagan et al.~\cite[App.~F]{FTS26} group $550$ unsolved
 Miller--Schupp presentations with $n\le7$ into $261$ classes, without an invariant. As far as we
@@ -275,8 +277,10 @@ We call $R(n,\alpha,\beta)$ the \emph{canonical representative} of its class, an
 the \emph{class $(\alpha,\beta)$}.
 
 \begin{remark}\label{rem:sigma}
-The automorphism $\sigma\colon x\mapsto x$, $y\mapsto y^{-1}$ maps $r_0$ to a conjugate of $r_0^{-1}$
-and $x^{-2}y^{\alpha}xy^{\beta}$ to $x^{-2}y^{-\alpha}xy^{-\beta}$, so
+The automorphism $\sigma\colon x\mapsto x$, $y\mapsto y^{-1}$ maps $r_0$ to a conjugate of $r_0^{-1}$,
+so it induces an automorphism of $G_0$ and permutes the one-sided classes; $\sigma(\MS(n,w))$ is
+AC-equivalent to $\MS(n,\sigma(w))$, which lies in the image class. For $k=3$, $\sigma$ maps
+$x^{-2}y^{\alpha}xy^{\beta}$ to $x^{-2}y^{-\alpha}xy^{-\beta}$, so
 $\sigma(R(n,\alpha,\beta))\sim R(n,n-\alpha,n+1-\beta)$. By Lemma~\ref{lem:aut}, $P$ and $\sigma(P)$ are
 both AC-trivial or both not; we do not claim $P\sim\sigma(P)$. A class together with its image under
 $\sigma$ is a \emph{$\sigma$-orbit}.
@@ -354,8 +358,9 @@ In both cases $r_0$ is conjugate in $G_1$ to $x^3y^{-1}$; apply Lemma~\ref{lem:t
 Let $r_1=x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ with $k\ge2$, $e_i=\pm1$ and $\sum a_i=0$. With the
 \emph{heights} $h_i=a_1+\dots+a_{i-1}$ we have $r_1=x_{h_1}^{e_1}\cdots x_{h_k}^{e_k}$. Suppose the least
 height $h_{\min}$ and the greatest $h_{\max}$ each occur once. Then the kernel $K$ of $G_1\to\Z$
-($x\mapsto0$, $y\mapsto1$) is free on the \emph{fibre basis} $x_{h_{\min}},\dots,x_{h_{\max}-1}$, so
-$G_1$ is free-by-cyclic. Indeed, by Reidemeister--Schreier
+($x\mapsto0$, $y\mapsto1$), the \emph{fibre}, is free on the \emph{fibre basis}
+$x_{h_{\min}},\dots,x_{h_{\max}-1}$; so $G_1$ is free-by-cyclic (it has a free normal subgroup with
+quotient $\Z$). Indeed, by Reidemeister--Schreier
 $K=\pres{x_j\ (j\in\Z)}{\rho_j\ (j\in\Z)}$ with $\rho_j=x_{j+h_1}^{e_1}\cdots x_{j+h_k}^{e_k}$, in which
 $x_{j+h_{\max}}$ and $x_{j+h_{\min}}$ occur once and all other indices lie strictly between. For
 $N\ge0$, in the subpresentation on the $x_i$ with $h_{\min}-N\le i<h_{\max}+N$ and the $\rho_j$ with
@@ -417,7 +422,7 @@ $P\sim\theta(R)\sim\theta(A)\sim A$.
 
 For $n=3$, Carreras~\cite{Car26} certified that $(x^{-1}y^3xy^{-4},\ x^{-1}yx^2y)$ and
 $(x^{-1}y^3xy^{-4},\ x^{-1}y^{-1}x^2y^{-1})$ (denoted $\MS(3,yx^2y)$ and $\MS(3,y^{-1}x^2y^{-1})$
-there) are AC-equivalent to $\AK(3)$. Up to inverting and cyclically permuting relators, these are
+there; the second relators are $x^{-1}w$ for these $w$, of $x$-exponent sum $2$) are AC-equivalent to $\AK(3)$. Up to inverting and cyclically permuting relators, these are
 $\sigma(R(3,1,1))$ and $R(3,1,1)$; for example, $(x^{-1}y^{-1}x^2y^{-1})^{-1}=yx^{-2}yx$ is a cyclic
 permutation of $x^{-2}yxy$. For $n=2$, Theorem~\ref{thm:half} concerns $R(2,1,1)$, so with
 Theorem~\ref{thm:ak} it gives a short proof that $\AK(2)$ is AC-trivial, first found by computer
@@ -444,7 +449,8 @@ AC-trivialisation). Code, frozen data, search logs and checksums are in the team
 A script tests each problem, under the eight \emph{signed permutations} of the generators
 (permuting $x,y$ and inverting either) and both orders of the relators, for being, up to cyclic
 permutation and inversion of relators, some $\AK(n)$ or a Miller--Schupp presentation
-$(r_0,x^{-1}w)$; the precise order is in \texttt{code/common.py}. The presentation found is the
+$(r_0,x^{-1}w)$, after free and cyclic reduction; $\AK(n)$ is tried first, and the first match is
+used (see \texttt{code/common.py}, \texttt{code/01\_build\_pool.py}). The presentation found is the
 \emph{normalised} problem; it is AC-equivalent to the problem after a signed permutation. Classes
 below refer to normalised problems. A class or $\sigma$-orbit is \emph{solved} if all its problems
 are solved and \emph{unsolved} if none is.
@@ -529,8 +535,9 @@ entries in $[-8,8]$ and sum $0$. For each representative to which Remark~\ref{re
 whose seed has length at most $400$ ($k=3$) or $300$ ($k=5$) in the fibre basis, a best-first search
 over twisted conjugates of the seed (steps $v\mapsto\psi^{\pm1}(v)$ and $v\mapsto zv\psi^{-1}(z)^{-1}$
 for $z$ a fibre basis letter or its inverse; new words of length at most $60$; at most $4000$ resp.\
-$2500$ words expanded) looks for a power of one basis element. Such a \emph{hit} proves the class
-AC-trivial by Remark~\ref{rem:fibre}; the exact orderings are in \texttt{code/twostep.py}. There were
+$2500$ words removed) looks for the empty word or a power of one basis element. Such a \emph{hit} proves the class
+AC-trivial by Remark~\ref{rem:fibre}. The budget counts words removed from the queue, and the length
+cap applies only to new words; the exact orderings are in \texttt{code/twostep.py}. There were
 hits in $7$ of the $42$ solved $\sigma$-orbits with $k=3$ (all covered by Theorem~\ref{thm:half}), in
 none of the $83$ unsolved ones, and in none of the $666$ classes with $k=5$. As the search also
 missed $35$ solved $\sigma$-orbits with $k=3$ and all four solved classes with $k=5$, this says

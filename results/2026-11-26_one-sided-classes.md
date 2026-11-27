@@ -62,8 +62,9 @@ n^((k+1)/2)(n+1)^((k−1)/2) − (n+1)^((k+1)/2)n^((k−1)/2) = −(n(n+1))^((k�
 of order n(n+1) = |ℤ³/L|, so it is an isomorphism. A pinch x⁻¹y^a₂x needs n | a₂, and
 x y^a₃ x⁻¹ needs (n+1) | a₃. ∎
 
-Only part 2 (same key ⇒ AC-equivalent) is used for the equivalences below; part 1 is what
-makes the key an invariant.
+The manuscript (`proof-track/main.tex`, Theorem 3.3) also proves the converse of part 2
+(conjugate ⇒ vectors congruent modulo L after a rotation), using HNN normal forms and Collins'
+lemma; this was added after Codex's review (2026-11-27).
 
 ## Theorem 2 (x-length 1)
 
@@ -89,7 +90,10 @@ Classes are keyed by (n, k, e-pattern, vector mod L), merged with the key of σ(
 | 7 | 0 | 458 (606) |
 | 9, 11, 13, 15 | 0 | 21 (45) |
 
-**993 classes; none contains both a solved and an unsolved problem.** Since problems in a class
+**993 σ-orbits; none contains both a solved and an unsolved problem.** Without merging under σ there
+are 1,536 one-sided classes (k = 3: 84 solved / 149 unsolved; k = 5: 4 / 662; k = 7: 0 / 586;
+k ≥ 9: 0 / 41), again none mixed. Only problems in the same one-sided class are proved
+AC-equivalent; the two classes of a σ-orbit only share their AC-triviality status. Since problems in a class
 are AC-equivalent, solved status in the pool is constant on these classes, and x-length predicts
 difficulty: all k = 1 solved, k = 3 mostly solved, k ≥ 5 almost all unsolved.
 

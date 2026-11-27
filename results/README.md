@@ -12,8 +12,11 @@ The Proof Track draft collecting these results is `proof-track/main.pdf`.
 Frozen data in `data/`:
 
 - `snapshot_ac_2026-11-26T0705Z.json` — public solved/unsolved snapshot used for all numbers above
-- `ms_classes_2026-11-26.csv` — every MS problem with n, w, x-length k and one-sided class key
-  (words are written with `X` = x⁻¹ and `Y` = y⁻¹)
+- `ms_classes_2026-11-26.csv` — every MS problem with n, w, x-length k and class key (merged with
+  its σ-image; words are written with `X` = x⁻¹ and `Y` = y⁻¹)
+- `twostep_k3_2026-11-26.txt`, `twostep_k5_2026-11-26.txt` — output of the two-step searches
+  (hits and totals; settings in `code/run_twostep.py`)
+- `SHA256SUMS` — checksums of the files above (`sha256sum -c SHA256SUMS` inside `results/data/`)
 
 Status "unverified" here means: proofs written with Claude and numbers reproduced with `code/`,
 but no team member has checked the proofs yet.

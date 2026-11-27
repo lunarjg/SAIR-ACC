@@ -1,0 +1,2 @@
+K=5 classes=666 with_reps=666
+{('unsolved', False): 662, ('solved', False): 4}

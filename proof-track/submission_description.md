@@ -1,8 +1,8 @@
 # Proof Track submission — draft description
 
 Fields: **Conjecture:** AC. **Direction:** proof (partial results). **Paper:** `proof-track/main.pdf`
-(link to be added). Status of this draft: written with Claude; not yet checked by a team member or
-by the planned Codex adversarial review.
+(link to be added). Status of this draft: written with Claude; not yet checked by a team member; one Codex
+adversarial review done (2026-11-27), its findings addressed in the paper.
 
 ---
 
@@ -30,9 +30,11 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    a two-line proof, and item 1 extends it to the whole class.
 
 *Computations on the pool (code and frozen data in the team repository):* the one-sided class
-separates solved from unsolved problems exactly (993 classes, none mixed, snapshot 2026-11-26).
-The 524 unsolved problems with k = 3 reduce to 83 presentations R(n,α,β); 159 of them, the classes
-(n,1,1) for n = 3,…,10, are AK(3),…,AK(10) up to an automorphism. A bounded search for further
+separates solved from unsolved problems exactly (1,536 one-sided classes, none mixed, snapshot
+2026-11-26). The 524 unsolved problems with k = 3 fall into 149 classes (83 orbits under the
+automorphism y ↦ y⁻¹), each AC-equivalent to a short R(n,α,β); the 159 problems in the orbits
+(n,1,1), n = 3,…,10, are AC-equivalent to AK(3),…,AK(10) (using Panteleev–Ushakov's result on
+automorphism moves for AK(n)). A bounded search for further
 two-step trivialisations found none in any unsolved class.
 
 *What remains open:* AC-triviality of AK(n) for n ≥ 3 and of the other unsolved classes
@@ -43,5 +45,6 @@ the second relator) are generalised Akbulut–Kirby families.
 and Britton's lemma (Lyndon–Schupp); Myasnikov–Myasnikov–Shpilrain 2002 (AK(n) ~ MS(n,y⁻¹x⁻¹yxy));
 Shehper et al., arXiv:2408.15332 (MS(1,w) and MS(n,y⁻¹xyx⁻¹) AC-trivial; MS(n,y⁻ᵏx⁻¹yxy) all
 equivalent); Carreras, arXiv:2607.23611 (n = 3 certificates); Fagan et al., arXiv:2606.21611
-(benchmark and class counts); the SAIR snapshot and official problem files. AI assistance: the
+(benchmark and class counts); Panteleev–Ushakov, arXiv:1609.00325 (ACM-moves; automorphism moves
+for AK(n)); the SAIR snapshot and official problem files. AI assistance: the
 analysis, proofs and paper were prepared with Claude.

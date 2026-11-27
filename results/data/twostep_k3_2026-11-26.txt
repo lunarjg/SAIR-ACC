@@ -1,0 +1,8 @@
+HIT solved   n=2 (1,1) problems=58 rep(a,b,c)=(1, 1, -2) s=2 |g|=3
+HIT solved   n=3 (1,2) problems=18 rep(a,b,c)=(1, 1, -2) s=2 |g|=4
+HIT solved   n=4 (2,2) problems=15 rep(a,b,c)=(1, 2, -3) s=3 |g|=3
+HIT solved   n=5 (2,3) problems=12 rep(a,b,c)=(1, 2, -3) s=3 |g|=4
+HIT solved   n=6 (3,3) problems=12 rep(a,b,c)=(1, 3, -4) s=4 |g|=3
+HIT solved   n=7 (3,4) problems=9 rep(a,b,c)=(1, 3, -4) s=4 |g|=4
+HIT solved   n=8 (4,4) problems=4 rep(a,b,c)=(1, 4, -5) s=5 |g|=3
+{('solved', True): 7, ('solved', False): 35, ('unsolved', False): 83}

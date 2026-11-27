@@ -27,7 +27,8 @@ cd proof-track && latexmk -pdf main.tex
 - [ ] Codex adversarial review (pending: Codex not yet connected through Reason Network).
 - [x] Overlap with Shehper et al. v2 and Fagan et al. checked on 2026-11-27 and credited in the
       "Relation to prior work" paragraph: Thm. 3.5 for n = 1, Thm. 4.2 and Thm. 5.1 are known results.
-- [ ] Still unchecked for overlap: Panteleev–Ushakov (arXiv:1609.00325).
+- [x] Panteleev–Ushakov (arXiv:1609.00325) checked 2026-11-27: Lemma 2.1 is their ACM-move (credited);
+      their result on automorphism moves for AK(n) upgrades Thm. 5.1 to a genuine AC-equivalence.
 - [ ] Fill in author names (`\author`) and check the bibliography entries.
 - [ ] Decide on Proof Track fields: conjecture **AC**, direction **proof** (partial results).
 

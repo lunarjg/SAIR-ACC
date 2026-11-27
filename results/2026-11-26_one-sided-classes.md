@@ -20,6 +20,7 @@ the image of r₁ or of r₁⁻¹.
 *Proof.* Conjugate r₀ by a word g letter by letter, multiply r₁ by r₀^±1, and undo the
 conjugation; this is r₁ ↦ r₁ · g r₀^±1 g⁻¹. Repeating gives r₁ ↦ r₁c for every c ∈ ⟨⟨r₀⟩⟩.
 Conjugating and inverting r₁ are moves. ∎ The same holds with the roles of r₀ and r₁ swapped.
+These are the "ACM-moves" of Panteleev–Ushakov (arXiv:1609.00325, §1.2).
 
 ## Lemma B (primitive relator)
 

@@ -42,6 +42,8 @@ replace `data/snap_ac.json` with `results/data/snapshot_ac_2026-11-26T0705Z.json
 | `run_twostep.py` | two-step attack over all classes of a given x-length (settings in its docstring) |
 | `ak_link.py` | checks that x -> xy, y -> y maps R(n,1,1) to AK(n) (no data needed) |
 | `whitehead.py` | rank-2 Whitehead/Nielsen search for minimal forms of cyclic words |
+| `acsearch.py` | best-first AC search modulo Aut(F2) (Whitehead reduction); reaching a primitive relator proves AC-triviality (no explicit move list yet) |
+| `run_acsearch_k3.py` | runs `acsearch.py` on the canonical representative of every k=3 sigma-orbit |
 
 ## Modules
 

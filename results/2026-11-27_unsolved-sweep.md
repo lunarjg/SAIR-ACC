@@ -14,6 +14,7 @@ implementations on 6,000 random cases.
 | Solved problems, random sample (seed 20261127) | 400 | L+10 | 10 s | 400 |
 | Unsolved targets (`code/cpp/targets_unsolved.txt`) | 1,403 | L+10 | 30 s | 0 |
 | Unsolved targets 1–400 exhausted at L+10 | 285 | L+16 | 60 s | 0 |
+| Unsolved targets with macro moves (`MACRO=1`) | 1,403 | L+10 | 30 s | 0 |
 
 L is the starting total cyclic length. The unsolved targets are a shortest problem in each unsolved
 σ-orbit of Miller–Schupp problems, excluding the eight AK(n) orbits, and every unsolved problem
@@ -21,8 +22,13 @@ labelled other. The search ran out of queued states (under the deduplication and
 551–700 and 118 of 1171–1403 (counts for the other ranges were not collected), and for 33 targets
 also below L+16. Targets 401–1403 ran in separate cloud sessions with `code/cpp/sweep_chunk.sh`;
 the summaries for targets 1–400, the L+16 run and the calibration are in
-`data/sweep_2026-11-27/`. Only products of rotations are used, so the runs do not exclude longer
-paths or products with other conjugates.
+`data/sweep_2026-11-27/`. With `MACRO=1` the search also replaces one relator by a normal form of its class in the quotient by
+the other, when that one is a power relator (d ≥ 2) or a BS(m,m+1) relator (m ≥ 2) after a basis
+change; `code/cpp/test_macro.py` checks these normal forms against an independent implementation.
+With macro moves the queue ran empty for 919 of the 1,403 targets (213, 164, 144, 157, 126, 115 in
+the ranges 1–303, 304–523, 524–743, 744–963, 964–1183, 1184–1403). Apart from macro moves only
+products of rotations are used, so the runs do not exclude longer paths or products with other
+conjugates.
 
 ## Length barriers
 

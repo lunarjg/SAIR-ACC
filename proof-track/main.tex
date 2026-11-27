@@ -956,8 +956,12 @@ starting length. Under these rules it reached a terminal state for each of $400$
 problems ($10$ seconds each). It reached none for $1{,}403$ unsolved targets ($30$ seconds each):
 a shortest problem in each unsolved $\sigma$-orbit of Miller--Schupp problems other than those of
 $\AK(n)$, and every unsolved problem labelled \emph{other}. For at least $507$ targets the queue ran empty ($285$ of them with logs in
-\path{results/data/sweep_2026-11-27/}), and for $33$ of these also when the caps are raised to $L+22$ before and $L+16$ after reduction. The search uses only
-products of rotations, so this does not exclude longer or differently shaped paths.
+\path{results/data/sweep_2026-11-27/}), and for $33$ of these also when the caps are raised to $L+22$ before and $L+16$ after reduction. Adding \emph{macro moves}, which replace one relator by a
+normal form of its class in the quotient by the other when that one is $x^{-2}y^dxy^{-d}$ ($d\ge2$) or
+$x^{-1}y^mxy^{-(m+1)}$ ($m\ge2$) after a basis change (Lemma~\ref{lem:onesided}), changes nothing:
+again no target reaches a terminal state, and the queue runs empty for $919$ of them. Apart from
+these macro moves the search uses only products of rotations, so this does not exclude longer or
+differently shaped paths.
 
 Theorem~\ref{thm:power-families}(i) marks a boundary among the classes with $k=3$. For $n\le10$ the
 classes $(d,n+1-d)$ with $d\nmid n$ and $d\nmid n+1$ that occur are solved for

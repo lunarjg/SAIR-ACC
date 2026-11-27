@@ -49,6 +49,7 @@ replace `data/snap_ac.json` with `results/data/snapshot_ac_2026-11-26T0705Z.json
 | `inspect_solved.py` | direct and one-product reductions for solved problems labelled other |
 | `inspect_length_barriers.py` | two-product audit, weighted overlaps, and blocked Whitehead minima |
 | `verify_solved_coverage.py` | replays the paths and checks that they cover the remaining solved other problems |
+| `cpp/acs2.cpp` | C++ best-first AC search modulo Aut(F2); terminal states: short pair, primitive, MS(1,w), or a BS(m,m+1) relator with the other relator in a proved class (`cpp/solved_classes.txt`), or the exact power-quotient test. Build: `g++ -O2 -std=c++17 -o code/cpp/acs2 code/cpp/acs2.cpp` |
 
 ## Modules
 

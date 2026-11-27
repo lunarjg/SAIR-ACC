@@ -40,8 +40,8 @@ $\BS(n,n+1)$. We classify the resulting one-sided classes by an exponent lattice
 All classes of cyclic $x$-length one are AC-trivial, and three divisibility criteria
 give AC-trivial families of $x$-length three. We give exact tests for reaching a
 primitive relator in power-conjugacy and torus-knot quotients, and an overlap
-criterion for a product to preserve or decrease cyclic length. The
-reductions and explicit paths prove AC-triviality for all $7{,}443$
+criterion for a product to preserve or decrease cyclic length. With these
+reductions and machine-checked paths we reprove AC-triviality of all $7{,}443$
 solved presentations in the November 26, 2026 snapshot of the SAIR challenge.
 Another $159$ presentations in that snapshot are unsolved and AC-equivalent to
 Akbulut--Kirby presentations $\AK(3),\dots,\AK(10)$.
@@ -115,8 +115,8 @@ $\theta(\AK(n))\sim\AK(n)$ for every $\theta\in\Aut(F)$.
 \item \emph{Reduction tests} (Sections~\ref{sec:other-quotients} and~\ref{sec:length}).
 We give a primitive-target test in torus-knot quotients, an exact key modulo common
 basis changes, and criteria for when the first product must increase cyclic length.
-\item \emph{The challenge} (Section~\ref{sec:data}). The reductions and saved paths cover all
-$7{,}443$ solved problems in the frozen snapshot. Every one-sided Miller--Schupp
+\item \emph{The challenge} (Section~\ref{sec:data}). The reductions, together with saved paths checked by an independent
+verifier, reprove AC-triviality of all $7{,}443$ solved problems in the frozen snapshot. Every one-sided Miller--Schupp
 class is entirely solved or entirely unsolved, and $159$ unsolved problems are
 AC-equivalent to $\AK(3),\dots,\AK(10)$.
 \end{enumerate}
@@ -446,8 +446,9 @@ Lemmas~\ref{lem:onesided}, \ref{lem:primitive}, and \ref{lem:aut} finish the pro
 Let $d\ge2$, $\delta=\pm1$ and $H=\pres{x,y}{y^{\delta d}xy^{-\delta d}=x^2}$.
 For $w$ of $y$-exponent sum $\varepsilon=\pm1$, write $w=g y^\varepsilon$, with $g$ in the
 kernel of the $y$-exponent map. Reduce $g$ in the free product of its $d$ dyadic factors, indexed
-by $x_j$ with $j\bmod d$. Whenever the last factor is the shift by $\varepsilon$ of the first,
-move the first syllable to the end with that shift and combine. Then $w$ is conjugate in $H$
+by $x_j$ with $j\bmod d$. While at least two syllables remain and the last factor is the shift by $\varepsilon$ of
+the first, move the first syllable to the end with that shift and combine, deleting the result
+if it is trivial. Then $w$ is conjugate in $H$
 to the image of a primitive word exactly when at most one syllable remains.
 \end{proposition}
 
@@ -593,7 +594,8 @@ the second fixed. The $n=b=2$ example is solved by changing the fixed relator.
 \paragraph{A common quotient for $R(3a,a,2a)$.}
 Write $X=x^{-1}$ and $Y=y^{-1}$. In the $\sigma$-partner, take $r_1=x^{-2}y^{2a}xy^{-2a}$.
 Then $x_{3a}=x_a^2$ in the quotient and we may replace $r_0$ by $x^{-1}x_a^2Y$.
-In each row, choose the displayed signed cyclic forms, replace the left one by their
+In each row, choose the displayed signed cyclic forms, replace the relator represented by the
+left word by their
 product, and apply the indicated generator inversions to both relators.
 \[
 \begin{array}{c|c|c}
@@ -628,9 +630,11 @@ cyclic conjugacy test in the free product of cyclic groups.
 For a primitive exponent vector $(a,b)$ of degree one the signs are opposite, $b\ne0$,
 and $1\le |a|/|b|\le p-1$, since $q|a|=p|b|\pm1$. The positive primitive word of
 counts $(|a|,|b|)$ can be chosen with one $y$ per block and with $x$ runs of lengths
-$\lfloor |a|/|b|\rfloor$ or $\lceil |a|/|b|\rceil$. Indeed, writing $|a|=k|b|+r$, first
-use the Euclidean Nielsen construction of a positive primitive word of counts $(r,|b|)$:
-its $x$ letters are isolated since $r<|b|$. Then send $y\mapsto yx^k$ and apply the
+$\lfloor |a|/|b|\rfloor$ or $\lceil |a|/|b|\rceil$. Indeed, write $|a|=k|b|+r$ with $0\le r<|b|$.
+If $r=0$, coprimality gives $|b|=1$; start from $y$. If $r>0$, write $|b|=hr+s$ with
+$0\le s<r$ and apply $x\mapsto xy^h$ to a positive primitive word of the coprime counts
+$(r,s)$; this gives a positive primitive word of counts $(r,|b|)$ in which every $x$ is
+followed by $y^h$, $h\ge1$. Then send $y\mapsto yx^k$ and apply the
 required signs. The primitive-word fact makes this choice sufficient.
 No block disappears modulo $p$ or $q$, so the cyclic syllable length is $2|b|$.
 This proves the test.
@@ -674,7 +678,8 @@ Peak reduction then implies that any minimal representative in these orbits is a
 cyclic form of the standard relator. This allows exact recognition after basis change.
 
 \begin{proposition}[Overlap test]\label{prop:overlap}
-Assign positive weights to generators and their inverses. For a pair of nontrivial cyclic
+Give each generator $a$ a weight $w(a)=w(a^{-1})>0$, and give a word the sum of the weights
+of its letters. For a pair of nontrivial cyclic
 relators of weights $m,n$, let $\lambda$ be the greatest weight of a shared contiguous
 cyclic segment, in either orientation and traversing at most one turn of each word.
 A product can preserve or decrease total weight exactly when $2\lambda\ge\min(m,n)$.
@@ -703,15 +708,15 @@ products have bridge weight at most $(B-L-|r_j|)/2$, where $L$ is the current tu
 weight. The weights are strictly positive, so these bridges can be enumerated.
 
 \begin{proposition}[Constant-weight paths]\label{prop:parity}
-For integer weights in a fixed basis, let $N$ be the normal closure of the even-weight
+For integer weights $w(a)=w(a^{-1})>0$ in a fixed basis, let $N$ be the normal closure of the even-weight
 relators. On a constant-weight AC path, $N$ and the conjugacy classes up to inversion
 of the odd relators in $F/N$ are preserved. In rank two with unimodular exponent matrix,
 if the weight character modulo two is nonzero and the total weight is even, no product
-preserves total weight, even after common basis changes on that level.
+preserves total weight, even after common basis changes preserving the total weight.
 \end{proposition}
 \begin{proof}
 Cyclic cancellation preserves weight modulo two. A product changes total parity by
-the multiplier's parity, hence permits only even multipliers on the level. An even
+the multiplier's parity, hence permits only even multipliers at constant total weight. An even
 relator changing by another even relator preserves $N$, and the image of an odd
 relator is unchanged by an even multiplier. Inversion and conjugation preserve the
 same data. In rank two the parity character on the two relators is a nonzero vector,
@@ -721,7 +726,7 @@ to be $(1,1)$, regardless of a common basis change preserving that total.
 
 These data need not determine constant-weight connectivity. In ordinary length take
 $e=x^{11}y$ and $o_\pm=x^2 y^{\pm1}x^{-1}y^{\mp1}$. The two odd words have length five,
-are distinct as signed cyclic words and both map to $x$ in $F/\ncl{e}$. A level product
+are distinct as signed cyclic words and both map to $x$ in $F/\ncl{e}$. A weight-preserving product
 must use $e$ as the multiplier. Even full cancellation of the odd factor leaves at
 least seven letters of the constant-sign even factor, so there is no such product.
 
@@ -850,7 +855,14 @@ solved classes with $k=5$.
 \subsection{Reduction of the remaining solved presentations}
 
 For the $6{,}268$ solved presentations labelled \emph{other}, the four rows below
-give disjoint coverage. The short-pair theorem is applied after common basis reduction.
+give disjoint coverage. The \emph{short-pair test} succeeds if a common basis change brings the
+total cyclic length to at most $12$; such pairs are AC-trivial by~\cite{MM03} and
+Lemma~\ref{lem:aut}. A \emph{fixed-relator test} succeeds if, after a basis change, one
+relator is a signed cyclic form of $x^{-1}y^mxy^{-(m+1)}$ and the $\sigma$-orbit of the other
+has $x$-length one, is covered by Theorems~\ref{thm:onen}, \ref{thm:half}
+or~\ref{thm:power-families}, or is one of the $54$ solved $\sigma$-orbits accounted for above
+(the latter by a lookup in the frozen class table), or one relator is $x^{-2}y^dxy^{-d}$ ($d\ge2$) and the other passes
+Proposition~\ref{prop:local-obstruction}.
 All products in the second and third rows are non-increasing in cyclic length.
 \begin{table}[ht]
 \centering
@@ -871,27 +883,33 @@ Total & 6{,}268\\
 
 The direct tests include $875$ Miller--Schupp reductions after a basis change and
 two power-conjugacy reductions by Proposition~\ref{prop:local-obstruction}.
-Of the additional $285$, one uses a single product and the short-pair theorem.
+Of the additional $285$, one uses a single product and the short-pair test.
 The other $284$ use two products. The pass identifies $k=1$ endpoints in $251$ of them.
 The archive \path{results/2026-11-27_solved-coverage-paths.json.gz} gives paths
 from representatives covering the remaining $4{,}390$ IDs.
-Of these, $3{,}047$ reach a $\BS(1,2)$ quotient, $1{,}331$ reach a primitive
+Of these, $3{,}047$ reach a pair which, after a basis change, is some $\MS(1,w)$ up to inversion
+of a relator (AC-trivial by Theorem~\ref{thm:k1}), $1{,}331$ reach a primitive
 relator, and $12$ join verified paths using the key in Proposition~\ref{prop:basis-key}.
 The verifier \path{code/verify_solved_coverage.py} checks these paths and their
 coverage on the frozen input. The $1{,}172$ Miller--Schupp cases and the three
 $\AK(2)$ cases give the total of $7{,}443$ solved problems.
 
+Call a pair minimising the total cyclic length over common basis changes a
+\emph{simultaneous Whitehead minimum}, and the least increase of total cyclic length under a
+product at a given pair (Proposition~\ref{prop:overlap}) its \emph{first-product gap}.
 For $119$ of the $4{,}390$ presentations, every simultaneous Whitehead minimum
-has a positive first-product length gap. At least one of these minima allows a
+has a positive first-product gap. At least one of these minima allows a
 decreasing product under some positive generator weights for $76$ of the $119$.
 The other $43$ are blocked for every such weighting at every unweighted minimum.
 Among the $119$, $53$ have even total length and hence admit no length-preserving
 product by Proposition~\ref{prop:parity}. For example, the normalised
-\texttt{ac-01359} has length $14$. Its reachable graph at cap $16$ has five states
-up to signed cyclic forms and signed generator permutations. Whitehead peak reduction
-keeps the basis changes within the cap. A path at cap $17$
-reaches a generator, so $17$ is the least peak in the move model allowing common
-basis changes. The enumeration and paths are in \path{results/2026-11-27_length-barriers.md}
+\texttt{ac-01359} has length $14$. Consider the graph whose vertices are pairs of total cyclic length at most a cap $B$, up to
+signed cyclic forms and signed generator permutations, and whose edges are products and common
+basis changes; the two relators are unordered. For $B=16$ the component of its normalised pair has five vertices and no
+primitive relator; Whitehead peak reduction keeps the basis changes within the cap, and by the
+proof of Proposition~\ref{prop:overlap} products with disjoint axes exceed it. For $B=17$ a path
+reaches a generator. So $17$ is the least possible peak of total cyclic length along such a
+path. The enumeration and paths are in \path{results/2026-11-27_length-barriers.md}
 and its companion path file.
 
 \section{Questions}

@@ -24,11 +24,14 @@ cd proof-track && latexmk -pdf main.tex
 ## Before submitting
 
 - [ ] A team member checks every proof (start with Theorem 5.1, then 4.2 and 4.4, then 3.3).
-- [ ] Codex adversarial review (pending: Codex not yet connected through Reason Network).
+- [x] Codex adversarial review via the Codex CLI: five rounds on 2026-11-27, all findings addressed
+      (rounds 4 and 5 found no fatal or serious issues). Repeat for any new proof text.
 - [x] Overlap with Shehper et al. v2 and Fagan et al. checked on 2026-11-27 and credited in the
-      "Relation to prior work" paragraph: Thm. 3.5 for n = 1, Thm. 4.2 and Thm. 5.1 are known results.
+      "Relation to prior work" paragraph: Thm. 3.5 for n = 1, Thm. 4.2 and Cor. 5.2 (R(n,1,1) ~ AK(n))
+      are known results.
 - [x] Panteleev–Ushakov (arXiv:1609.00325) checked 2026-11-27: Lemma 2.1 is their ACM-move (credited);
-      their result on automorphism moves for AK(n) upgrades Thm. 5.1 to a genuine AC-equivalence.
+      their result on automorphism moves for AK(n) is prior art for the Aut(F)-invariance in Cor. 5.2,
+      which the paper derives from Myasnikov–Myasnikov–Shpilrain and Thm. 5.1.
 - [ ] Fill in author names (`\author`) and check the bibliography entries.
 - [ ] Decide on Proof Track fields: conjecture **AC**, direction **proof** (partial results).
 

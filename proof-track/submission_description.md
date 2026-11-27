@@ -1,8 +1,9 @@
 # Proof Track submission — draft description
 
 Fields: **Conjecture:** AC. **Direction:** proof (partial results). **Paper:** `proof-track/main.pdf`
-(link to be added). Status of this draft: written with Claude; not yet checked by a team member; three rounds of Codex
-adversarial review (2026-11-27), their findings addressed in the paper.
+(link to be added). Status of this draft: written with Claude; not yet checked by a team member; five rounds of Codex
+adversarial review (2026-11-27), their findings addressed in the paper (the last two rounds found
+only minor issues).
 
 ---
 
@@ -25,23 +26,24 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    item 1, to Shehper et al.'s theorem on MS(n, y⁻¹xyx⁻¹)), and R(n,⌊n/2⌋,⌈n/2⌉) is AC-trivial
    (new as far as we know), by a two-step argument that makes F/⟨⟨r₁⟩⟩ a group where r₀ becomes
    primitive.
-3. **AK(n).** The automorphism x ↦ xy, y ↦ y maps R(n,1,1) to a presentation AC-equivalent to
+3. **AK(n).** For n ≥ 2, the automorphism x ↦ xy, y ↦ y maps R(n,1,1) to a presentation AC-equivalent to
    AK(n) (an explicit calculation), so the two have the same AC-triviality status. The genuine
    AC-equivalence comes from Myasnikov–Myasnikov–Shpilrain's AK(n) ~ MS(n, y⁻¹x⁻¹yxy) and item 1;
    together they show that the AC-class of AK(n) is invariant under Aut(F₂), as Panteleev–Ushakov
    proved.
 
-*Computations on the pool (code and frozen data in the team repository):* the one-sided class
-separates solved from unsolved problems exactly (1,536 one-sided classes, none mixed, snapshot
+*Computations on the pool (code and frozen data in the team repository):* on the Miller–Schupp
+problems, the one-sided class separates solved from unsolved problems exactly (1,536 one-sided classes, none mixed, snapshot
 2026-11-26). The 524 unsolved problems with k = 3 fall into 149 classes (83 orbits under the
 automorphism y ↦ y⁻¹), each AC-equivalent to a short R(n,α,β); the 159 problems in the orbits
-(n,1,1), n = 3,…,10, are AC-equivalent to AK(3),…,AK(10) (using Panteleev–Ushakov's result on
-automorphism moves for AK(n)). A bounded search for further
-two-step trivialisations found none in any unsolved class.
+(n,1,1), n = 3,…,10, are AC-equivalent to AK(3),…,AK(10) (by item 3; this also follows from Panteleev–Ushakov's
+result on automorphism moves for AK(n)). A bounded search for further two-step trivialisations
+found none in any unsolved class, but it also missed 35 of the 42 solved y ↦ y⁻¹ orbits with k = 3
+and all solved classes with k = 5, so this says little about difficulty.
 
 *What remains open:* AC-triviality of AK(n) for n ≥ 3 and of the other unsolved classes
-R(n,α,β); classes with k ≥ 5; whether the AK-like families (classes grouped by the Aut(F₂)-type of
-the second relator) are generalised Akbulut–Kirby families.
+R(n,α,β); classes with k ≥ 5; whether other families of representatives admit a closed form like
+the one for R(n,1,1), which would give generalised Akbulut–Kirby families.
 
 *Work by others that we use:* Miller–Schupp (the family; triviality of the group); Collins' lemma
 and Britton's lemma (Lyndon–Schupp); Myasnikov–Myasnikov–Shpilrain 2002 (AK(n) ~ MS(n,y⁻¹x⁻¹yxy));

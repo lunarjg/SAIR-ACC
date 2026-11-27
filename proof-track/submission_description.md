@@ -18,10 +18,15 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    the cyclic x-length k, a sign pattern, and an exponent vector modulo an explicit lattice of index
    (n(n+1))^((k−1)/2). For k = 3 the complete invariant is (a₂ mod n, a₃ mod n+1), so every such
    problem is AC-equivalent to one of the short presentations
-   R(n,α,β) = ⟨x,y | x⁻¹yⁿxy^−(n+1), x⁻²y^α x y^β⟩.
+   R(n,α,β) = ⟨x,y | x⁻¹yⁿxy^−(n+1), x⁻²y^α x y^β⟩. For AC-triviality alone, the reduction of
+   x-length three to these residues is due to Sneiderman (ACC-P000002); the classification for
+   k ≥ 5 and the converse (distinct residues give distinct classes) are new.
 2. **AC-trivial families.** All classes with k = 1 are AC-trivial, including the n = 1 case
    due to Shehper et al. For k = 3 we prove divisibility criteria for R(n,d,n+1−d),
    R(2m,m,d), and R(2m−1,d,m); they contain R(n,1,n) and R(n,⌊n/2⌋,⌈n/2⌉) as special cases.
+   The criteria for R(2m,m,d) and R(2m−1,d,m), and hence R(n,⌊n/2⌋,⌈n/2⌉), were proved first by
+   Sneiderman (ACC-P000002, square family G(p,s) with p | s or p | s+1); the criterion for
+   R(n,d,n+1−d) is new.
    Two proofs change which relator is fixed to obtain a power-conjugacy relation. An exact
    primitive-target test in that quotient also shows that for words of x-length three,
    two-step reductions with a repeated height give exactly the first criterion.
@@ -55,6 +60,13 @@ cases that go beyond the direct and non-increasing two-product tests. At 119 of 
 Whitehead minima every first product increases cyclic length. One of these cases
 has least peak 17 from length 14 in the move model allowing common basis changes.
 
+*The unsolved problems:* 80% of them (2,146 of 2,672) are blocked: after basis reduction every
+first product increases cyclic length, against 4% of the solved problems. A best-first search
+modulo Aut(F₂) with all the endpoints above reaches an endpoint for 400 of 400 sampled solved
+problems and for none of 1,403 unsolved targets within length cap L+10. Every solved k = 3 orbit
+not covered by the general theorems lies on the boundary of the criterion for R(n,d,n+1−d)
+(d ∤ n, d ∤ n+1), where the unsolved family R(n,1,n−1), n ≠ 5, also lies.
+
 *What remains open:* AC-triviality of the unsolved classes, including AK(n) for n ≥ 3,
 and whether additional families admit uniform reductions.
 
@@ -63,5 +75,8 @@ and Britton's lemma (Lyndon–Schupp); Myasnikov–Myasnikov–Shpilrain 2002 (A
 Shehper et al., arXiv:2408.15332 (MS(1,w) and MS(n,y⁻¹xyx⁻¹) AC-trivial; MS(n,y⁻ᵏx⁻¹yxy) all
 equivalent); Carreras, arXiv:2607.23611 (n = 3 certificates); Fagan et al., arXiv:2606.21611
 (benchmark and class counts); Panteleev–Ushakov, arXiv:1609.00325 (ACM-moves; automorphism moves
-for AK(n)); the SAIR snapshot and official problem files. AI assistance: the
+for AK(n)); Sneiderman, SAIR ACC-P000002 and github.com/Robby955/ac-square-divisibility
+(residue reduction for x-length three, square-family divisibility and height theorems);
+github.com/suii00/sair-acc-proof (special cases for n ≤ 4); the SAIR snapshot and official problem
+files. AI assistance: the
 analysis, proofs and paper were prepared with Claude and Codex.

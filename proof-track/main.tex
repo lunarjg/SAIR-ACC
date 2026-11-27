@@ -36,15 +36,15 @@ computations are reproducible from the team repository. Awaiting independent tea
 
 \begin{abstract}
 For Miller--Schupp presentations, fixing one relator gives a conjugacy problem in
-$\BS(n,n+1)$. We classify the resulting one-sided classes by an exponent lattice.
-All classes of cyclic $x$-length one are AC-trivial, and three divisibility criteria
-give AC-trivial families of $x$-length three. We give exact tests for reaching a
-primitive relator in power-conjugacy and torus-knot quotients, and an overlap
-criterion for a product to preserve or decrease cyclic length. With these
-reductions and machine-checked paths we reprove AC-triviality of all $7{,}443$
-solved presentations in the November 26, 2026 snapshot of the SAIR challenge.
-Another $159$ presentations in that snapshot are unsolved and AC-equivalent to
-Akbulut--Kirby presentations $\AK(3),\dots,\AK(10)$.
+$\BS(n,n+1)$. We classify the resulting one-sided classes for every $x$-length by an
+exponent lattice; for $x$-length three this refines a residue reduction of Sneiderman.
+All classes of $x$-length one are AC-trivial, the classes $R(n,d,n+1-d)$ with $d\mid n$ or
+$d\mid n+1$ are AC-trivial, and an exact test decides when a relator can be made primitive
+in the quotient $y^dxy^{-d}=x^2$. With these and Sneiderman's results and machine-checked
+paths we reprove AC-triviality of all $7{,}443$ solved presentations in the November 26, 2026
+snapshot of the SAIR challenge. Of the unsolved ones, $159$ are AC-equivalent to
+$\AK(3),\dots,\AK(10)$, and $80\%$ need a length increase at the first step after basis
+reduction, against $4\%$ of the solved ones.
 \end{abstract}
 
 \maketitle
@@ -106,8 +106,10 @@ R(n,\alpha,\beta)=\pres{x,y}{r_0,\ x^{-2}y^{\alpha}xy^{\beta}},\qquad 1\le\alpha
 \]
 \item \emph{AC-trivial families}. Every class with $k=1$ is AC-trivial (Theorem~\ref{thm:k1}). For
 $n\ge2$, $R(n,1,n)$ and $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial
-(Theorems~\ref{thm:onen} and~\ref{thm:half}); Theorem~\ref{thm:power-families} extends both to three
-divisibility criteria, and Proposition~\ref{prop:local-obstruction} locates a limit of this method.
+(Theorems~\ref{thm:onen} and~\ref{thm:half}). Theorem~\ref{thm:power-families} gives three
+divisibility criteria; parts~(ii) and~(iii), and with them Theorem~\ref{thm:half}, were proved first
+by Sneiderman~\cite{Sne26}, and part~(i) is new. Proposition~\ref{prop:local-obstruction} decides
+when the two-step method reaches a primitive relator in the quotient $y^{\pm d}xy^{\mp d}=x^2$.
 \item \emph{Akbulut--Kirby} (Theorem~\ref{thm:ak}, Corollary~\ref{cor:akinv}). For $n\ge2$, the
 automorphism $x\mapsto xy$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. With
 $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} this gives $R(n,1,1)\sim\AK(n)$ and
@@ -118,7 +120,8 @@ basis changes, and criteria for when the first product must increase cyclic leng
 \item \emph{The challenge} (Section~\ref{sec:data}). The reductions, together with saved paths checked by an independent
 verifier, reprove AC-triviality of all $7{,}443$ solved problems in the frozen snapshot. Every one-sided Miller--Schupp
 class is entirely solved or entirely unsolved, and $159$ unsolved problems are
-AC-equivalent to $\AK(3),\dots,\AK(10)$.
+AC-equivalent to $\AK(3),\dots,\AK(10)$. Most unsolved problems need a length increase at the
+first step, and a search that solves sampled solved problems finds no endpoint for them.
 \end{enumerate}
 
 \subsection*{Prior work}
@@ -129,10 +132,22 @@ Theorem~\ref{thm:onen} under $y\mapsto y^{-1}$, and the class of Theorem~\ref{th
 for $n\ge2$). The moves of
 Lemma~\ref{lem:onesided} are the ACM-moves of Panteleev and Ushakov~\cite{PU16}, who also showed
 that $\theta(\AK(n))\sim\AK(n)$. Fagan et al.~\cite[App.~F]{FTS26} group $550$ unsolved
-Miller--Schupp presentations with $n\le7$ into $261$ classes, without an invariant. As far as we
-know, Theorem~\ref{thm:classification}, Theorem~\ref{thm:k1} for $n\ge2$, Theorem~\ref{thm:half},
-Theorem~\ref{thm:power-families} wherever it goes beyond Theorem~\ref{thm:onen} and its image
-under $\sigma$, and the results of
+Miller--Schupp presentations with $n\le7$ into $261$ classes, without an invariant.
+
+Sneiderman~\cite{Sne26} (Lean-checked, September 2026) studies the presentations
+$P(n,a,b,c)=(r_0,\ x^{-1}y^axy^bx^{-1}y^c)$, which are those of $x$-length three. He proves that
+their AC-triviality depends only on $(a\bmod n,\ b\bmod n+1)$, that every $P(2,a,b,c)$ is
+AC-trivial, that an explicit family of $x$-length one is AC-trivial for every $n$, and that his
+\emph{square family} $G(p,s)$, which contains $P(2s,s,p,c)$ and $P(2s+1,p,s+1,c)$, is AC-trivial
+when $p\mid s$ or $p\mid s+1$, when $p=2$, and for every $p$ when $s\in\{3,4,5\}$. In our notation
+$P(n,a,b,c)$ lies in the class $(a\bmod n,\ b\bmod n+1)$ when both residues are nonzero; his divisibility theorem is
+Theorem~\ref{thm:power-families}(ii)--(iii) and implies Theorem~\ref{thm:half}, and his height
+theorems contain $R(8,4,3)$ and $R(9,3,5)$. The repository~\cite{Sui26} proves special cases of
+Theorems~\ref{thm:k1}, \ref{thm:power-families} and~\ref{thm:ak} for $n\le4$. As far as we know,
+Theorem~\ref{thm:classification} for $x$-length at least five and its converse direction (distinct
+residues give distinct one-sided classes), Theorem~\ref{thm:k1} in this generality for $n\ge2$,
+Theorem~\ref{thm:power-families}(i), Proposition~\ref{prop:local-obstruction},
+Sections~\ref{sec:other-quotients} and~\ref{sec:length}, and the results of
 Section~\ref{sec:data} are new.
 
 \section{Moves that keep one relator fixed}\label{sec:moves}
@@ -295,7 +310,8 @@ $\sigma$ is a \emph{$\sigma$-orbit}.
 
 \begin{theorem}\label{thm:k1}
 If $\MS(n,w)$ has $x$-length $1$, it is AC-trivial. In particular every $\MS(1,w)$ is AC-trivial
-\textup{(}for $n=1$ this is~\cite[Thm.~2]{SMM24}\textup{)}.
+\textup{(}for $n=1$ this is~\cite[Thm.~2]{SMM24}; an explicit family for every $n$ is
+in~\cite{Sne26}\textup{)}.
 \end{theorem}
 
 \begin{proof}
@@ -344,7 +360,8 @@ $2^n-1$; we know no lower bound for all AC-trivialisations.
 \end{remark}
 
 \begin{theorem}\label{thm:half}
-For $n\ge2$, $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ is AC-trivial.
+For $n\ge2$, $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ is AC-trivial \textup{(}the case $p=s$
+of the divisibility theorem of~\cite{Sne26}\textup{)}.
 \end{theorem}
 
 \begin{proof}
@@ -399,7 +416,9 @@ $1\le\beta\le n$ is AC-trivial, and so is its image under $\sigma$:
 \end{theorem}
 
 Part~(i) with $d=1$ is Theorem~\ref{thm:onen}, and parts~(ii) with $d=m$ and~(iii) with $d=m-1$ give
-Theorem~\ref{thm:half} by a different route.
+Theorem~\ref{thm:half} by a different route. Parts~(ii) and~(iii) are Sneiderman's divisibility
+theorem~\cite{Sne26} for $G(d,m)$ and $G(d,m-1)$; our proof below differs from his and also gives
+part~(i), which we have not found in the literature.
 
 \begin{proof}
 In (i), choose the representative $x^{-2}y^dxy^{-d}$ for $r_1$, using its residues
@@ -488,7 +507,9 @@ and their images under $\sigma$.
 
 The reductions for $R(8,4,3)$ and $R(9,3,5)$ reach this obstruction with $d=3$ and
 $t\equiv2\pmod3$. Both are AC-trivial by the paths in \texttt{ac-paths.txt}, which switch
-between relators and include steps that increase the sum of their cyclically reduced lengths.
+between relators and include steps that increase the sum of their cyclically reduced lengths, and
+by Sneiderman's height-four theorem~\cite{Sne26}, which covers $R(8,4,\beta)$ and $R(9,\alpha,5)$ for
+all residues.
 
 \section{\texorpdfstring{$R(n,1,1)$}{R(n,1,1)} and the Akbulut--Kirby presentation}\label{sec:ak}
 
@@ -796,7 +817,7 @@ among these additional cases. The general proofs thus cover $36$ orbits ($72$ of
 one-sided classes, $718$ problems). These counts are obtained from the frozen class CSV.
 
 The paths in \texttt{ac-paths.txt} cover another three orbits, represented by $R(5,1,4)$, $R(8,4,3)$
-and $R(9,3,5)$ ($54$ problems). The remaining three solved orbits, represented by $R(6,2,4)$,
+and $R(9,3,5)$ ($54$ problems); the last two are also covered by~\cite{Sne26}. The remaining three solved orbits, represented by $R(6,2,4)$,
 $R(8,2,6)$ and $R(9,3,6)$, are AC-trivial by the paths in \texttt{acsearch-paths.txt}. These were
 found by \texttt{code/acsearch.py}, which alternates multiplications of one relator by a rotation of
 the other or of its inverse with Whitehead automorphisms and signed permutations; automorphisms
@@ -912,12 +933,44 @@ reaches a generator. So $17$ is the least possible peak of total cyclic length a
 path. The enumeration and paths are in \path{results/2026-11-27_length-barriers.md}
 and its companion path file.
 
+\subsection{The unsolved presentations}\label{sec:unsolved}
+Call a pair \emph{blocked} if every simultaneous Whitehead minimum has a positive first-product gap,
+even after length-preserving basis changes. In the snapshot $297$ of the $7{,}443$ solved problems
+($4\%$) are blocked, against $2{,}146$ of the $2{,}672$ unsolved ones ($80\%$). Among unsolved
+Miller--Schupp problems the proportion grows with the $x$-length: $26\%$ for $k=3$, $94\%$ for $k=5$
+and $99\%$ for $k\ge7$. On the other side, $4{,}167$ of the $4{,}270$ archived paths above never
+exceed the total cyclic length of their starting pair.
+
+The program \texttt{code/cpp/acs2.cpp} searches best-first modulo $\Aut(F)$: a step replaces a
+relator by the cyclic reduction of a product of signed cyclic forms of the two relators, followed by
+greedy Whitehead reduction, and the terminal states are the endpoints used above (a short pair, a
+primitive relator, some $\MS(1,w)$, a fixed-relator test, or
+Proposition~\ref{prop:local-obstruction}). With a cap of $L+10$ on the total cyclic length, $L$
+being the starting length, it reached a terminal state for each of $400$ randomly chosen solved
+problems ($10$ seconds each). It reached none for $1{,}403$ unsolved targets ($30$ seconds each):
+a shortest problem in each unsolved $\sigma$-orbit of Miller--Schupp problems other than those of
+$\AK(n)$, and every unsolved problem labelled \emph{other}. For at least $507$ targets the search
+exhausted the states below the cap, and for $33$ of these also below $L+16$. The search uses only
+products of rotations, so this does not exclude longer or differently shaped paths.
+
+Theorem~\ref{thm:power-families}(i) marks a boundary among the classes with $k=3$. For $n\le10$ the
+classes $(d,n+1-d)$ with $d\nmid n$ and $d\nmid n+1$ that occur are solved for
+$(n,d)=(5,4),(6,4),(8,6),(9,6)$, the orbits of $R(5,1,4)$, $R(6,2,4)$, $R(8,2,6)$ and $R(9,3,6)$, and
+unsolved for $d=n-1$ with $n=4,6,7,8,9,10$ and for $(n,d)=(7,5),(9,7),(10,8)$. Thus every solved
+orbit with $k=3$ not covered by Theorem~\ref{thm:power-families} or~\cite{Sne26} lies on this boundary.
+
 \section{Questions}
 
 \begin{question}\label{q:aktype}
 (a) For which of the $75$ unsolved $\sigma$-orbits of Table~\ref{tab:unsolved-k3} other than those of $(1,1)$ is
 $R(n,\alpha,\beta)$ AC-trivial? (b) Does any pair $(\alpha,\beta)\neq(1,1)$ have the Akbulut--Kirby
 property?
+\end{question}
+
+\begin{question}
+For which $(n,d)$ with $d\nmid n$ and $d\nmid n+1$ is $R(n,d,n+1-d)$ AC-trivial? In particular, is
+$R(n,1,n-1)\sim\sigma(R(n,n-1,2))$ AC-trivial for some $n\ne5$, and what do the solved cases
+$(n,d)=(5,4),(6,4),(8,6),(9,6)$ have in common?
 \end{question}
 
 \begin{question}
@@ -981,6 +1034,13 @@ Andrews--Curtis conjecture}, arXiv:1609.00325.
 
 \bibitem{SMM24} A.~Shehper et al., \emph{What makes math problems hard for reinforcement
 learning: a case study}, arXiv:2408.15332.
+
+\bibitem{Sne26} R.~Sneiderman, \emph{Explicit AC constructions for divisibility subfamilies of square
+presentations}, SAIR Andrews--Curtis Challenge, Proof Track entry ACC-P000002, September 2026; Lean
+code and manuscript (v0.2.0-rc1) at \url{https://github.com/Robby955/ac-square-divisibility}.
+
+\bibitem{Sui26} suii00, \emph{sair-acc-proof}, GitHub repository, 2026,
+\url{https://github.com/suii00/sair-acc-proof}.
 
 \end{thebibliography}
 

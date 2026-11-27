@@ -1,0 +1,400 @@
+ac-09124 other L=29 :: TERMINAL short 
+ac-03368 other L=33 :: TERMINAL BS12 B1 other=yyXYXyXYXXXYxyxxxxy
+ac-00404 other L=31 :: TERMINAL BS12 B1 other=YYxyxxYXyXXyX
+ac-06612 other L=29 :: TERMINAL BS12 B1 other=YYxxYXyXXyxxY
+ac-01618 MS L=27 :: TERMINAL k3(7,5,4) B7 other=YYYYXyyxx
+ac-02913 other L=31 :: TERMINAL short 
+ac-06040 other L=28 :: TERMINAL short 
+ac-09353 other L=24 :: TERMINAL BS12 B1 other=XXXyxyyxYxyXY
+ac-03157 other L=34 :: TERMINAL short 
+ac-01830 other L=33 :: TERMINAL BS12 B1 other=XXXyyxxxyxxxyyxYYXXXY
+ac-02628 other L=29 :: TERMINAL short 
+ac-02979 other L=31 :: TERMINAL BS12 B1 other=YXyxxxYXyXXXyxY
+ac-04373 other L=29 :: TERMINAL short 
+ac-05160 MS L=20 :: TERMINAL k3(3,2,1) B3 other=YYYXXXYYYxx
+ac-00957 other L=29 :: TERMINAL BS12 B1 other=XXXYxYxxxYxyyyXY
+ac-01792 other L=31 :: TERMINAL BS12 B1 other=YXyXXyxxYxyxY
+ac-08884 other L=29 :: TERMINAL BS12 B1 other=XXXXYXyyxxyxxxyxYYY
+ac-00376 MS L=29 :: TERMINAL BS12 B1 other=XXXYxYYxYYxyxYXyX
+ac-08328 other L=34 :: TERMINAL primitive 
+ac-02246 other L=32 :: TERMINAL short 
+ac-00455 other L=31 :: TERMINAL short 
+ac-08281 other L=30 :: TERMINAL BS12 B1 other=YXyXXXyxYxyxY
+ac-07233 other L=19 :: TERMINAL BS12 B1 other=XYXXYxyyxYxxy
+ac-05449 MS L=25 :: TERMINAL k3(6,3,1) B6 other=YYYxxYX
+ac-01652 other L=19 :: TERMINAL short 
+ac-07997 other L=31 :: TERMINAL short 
+ac-01771 other L=30 :: TERMINAL short 
+ac-07956 other L=33 :: TERMINAL BS12 B1 other=YXXYXXYxxyyyx
+ac-08920 other L=31 :: TERMINAL short 
+ac-09459 other L=30 :: TERMINAL BS12 B1 other=XXXyxxYxxYxyyXY
+ac-00608 other L=28 :: TERMINAL short 
+ac-04958 other L=35 :: TERMINAL BS12 B1 other=XyXYXYxxy
+ac-00305 other L=20 :: TERMINAL BS12 B1 other=XXXYXYXYxxyxYxyyyyxxy
+ac-05751 other L=22 :: TERMINAL short 
+ac-09805 other L=29 :: TERMINAL BS12 B1 other=yXYYXXYxxyxxy
+ac-06514 other L=19 :: TERMINAL short 
+ac-08213 MS L=27 :: TERMINAL power P2 other=YYYYYXyyyyyyyxYYY
+ac-07555 MS L=24 :: TERMINAL k3(5,4,2) B5 other=XYxyyX
+ac-06434 other L=33 :: TERMINAL short 
+ac-08351 other L=27 :: TERMINAL BS12 B1 other=XXXyXYYxyxxyxYxy
+ac-07192 other L=23 :: TERMINAL primitive 
+ac-03051 other L=29 :: TERMINAL short 
+ac-05267 other L=29 :: TERMINAL k3(2,1,2) B2 other=XXYYYxY
+ac-07761 other L=28 :: TERMINAL short 
+ac-00379 other L=33 :: TERMINAL short 
+ac-05858 other L=31 :: TERMINAL short 
+ac-05281 other L=19 :: TERMINAL short 
+ac-00342 other L=29 :: TERMINAL short 
+ac-08771 other L=25 :: TERMINAL BS12 B1 other=XXyxYXyxYxyxY
+ac-06086 other L=33 :: TERMINAL short 
+ac-08773 MS L=32 :: TERMINAL k3(10,5,10) B10 other=YYYYYxxyX
+ac-02672 other L=26 :: TERMINAL short 
+ac-04276 MS L=15 :: TERMINAL k3(2,1,1) B2 other=YYYxxYX
+ac-01850 other L=27 :: TERMINAL short 
+ac-09221 MS L=27 :: TERMINAL power P2 other=YYYYYYYYYXyyyyyyyyx
+ac-05686 MS L=25 :: TERMINAL short 
+ac-01695 other L=31 :: TERMINAL primitive 
+ac-07977 other L=21 :: TERMINAL short 
+ac-03059 other L=33 :: TERMINAL short 
+ac-04547 other L=33 :: TERMINAL short 
+ac-05688 other L=28 :: TERMINAL BS12 B1 other=XyXYXYxxy
+ac-01522 other L=28 :: TERMINAL short 
+ac-02804 other L=29 :: TERMINAL short 
+ac-06978 other L=27 :: TERMINAL BS12 B1 other=XyXYXYxxy
+ac-09929 MS L=18 :: TERMINAL k3(2,1,2) B2 other=YYYXXXYxYYx
+ac-05088 other L=29 :: TERMINAL short 
+ac-02610 other L=19 :: TERMINAL BS12 B1 other=YXXYXXYxxyyyx
+ac-08598 other L=20 :: TERMINAL BS12 B1 other=XYXXYYxxy
+ac-03149 other L=26 :: TERMINAL short 
+ac-05663 other L=31 :: TERMINAL short 
+ac-05867 other L=31 :: TERMINAL short 
+ac-09653 other L=29 :: TERMINAL BS12 B1 other=XYYxyxxYxxxyXYXyXXyXX
+ac-07436 other L=29 :: TERMINAL short 
+ac-01185 other L=28 :: TERMINAL k3(2,1,1) B2 other=XYYxxyXX
+ac-07493 other L=33 :: TERMINAL short 
+ac-09855 other L=34 :: TERMINAL short 
+ac-02963 other L=29 :: TERMINAL k3(4,1,4) B4 other=XXyxyyyy
+ac-09628 MS L=19 :: TERMINAL k3(4,2,1) B4 other=XYYxyX
+ac-01072 other L=28 :: TERMINAL BS12 B1 other=XXyxYXyxYxyXY
+ac-01526 other L=25 :: TERMINAL BS12 B1 other=yyxYXXYXXYxxy
+ac-07558 MS L=20 :: TERMINAL k3(3,2,2) B3 other=YYYxxxYYXYX
+ac-00881 other L=23 :: TERMINAL short 
+ac-05417 other L=25 :: TERMINAL short 
+ac-01843 other L=33 :: TERMINAL short 
+ac-07846 other L=31 :: TERMINAL short 
+ac-00916 other L=29 :: TERMINAL short 
+ac-00791 other L=27 :: TERMINAL BS12 B1 other=XyXYXYxxy
+ac-00264 other L=22 :: TERMINAL BS12 B1 other=yXYxxxyxYXXXXYxxy
+ac-03499 other L=29 :: TERMINAL BS12 B1 other=XXXXyxxyyxYxyxy
+ac-07471 other L=31 :: TERMINAL short 
+ac-09640 other L=27 :: TERMINAL short 
+ac-06415 other L=33 :: TERMINAL BS12 B1 other=XXXyxyxyyxYxY
+ac-06685 other L=27 :: TERMINAL short 
+ac-07811 other L=34 :: TERMINAL BS12 B1 other=XXXXXYYYxxyxxy
+ac-00453 other L=36 :: TERMINAL short 
+ac-02421 MS L=30 :: TERMINAL k3(8,2,7) B8 other=YYYYYYxYYXX
+ac-03083 other L=29 :: TERMINAL short 
+ac-03709 other L=25 :: TERMINAL BS12 B1 other=YYxyxxYXyXXyX
+ac-09369 other L=29 :: TERMINAL short 
+ac-09179 other L=32 :: TERMINAL BS12 B1 other=XXXyxyyxYxyxy
+ac-04924 other L=28 :: TERMINAL short 
+ac-02817 other L=31 :: TERMINAL short 
+ac-03297 other L=29 :: TERMINAL short 
+ac-02715 other L=35 :: TERMINAL short 
+ac-06775 other L=25 :: TERMINAL BS12 B1 other=XXyXXyxyxxy
+ac-06921 other L=25 :: TERMINAL short 
+ac-01040 other L=32 :: TERMINAL BS12 B1 other=XXXyyxYxY
+ac-03487 other L=26 :: TERMINAL BS12 B1 other=XXyyxYxyxxyXY
+ac-00133 other L=29 :: TERMINAL short 
+ac-01236 other L=29 :: TERMINAL short 
+ac-08549 other L=21 :: TERMINAL short 
+ac-08447 other L=22 :: TERMINAL primitive 
+ac-08635 MS L=27 :: TERMINAL BS12 B1 other=XXYxYxYYxyxyX
+ac-05421 other L=31 :: TERMINAL short 
+ac-05929 other L=33 :: TERMINAL BS12 B1 other=XYXXXyyXyxxxxY
+ac-05206 MS L=21 :: TERMINAL k3(4,2,1) B4 other=YYYXXYYxY
+ac-08858 other L=25 :: TERMINAL power P2 other=YYYYxyXyyyyX
+ac-08709 other L=33 :: TERMINAL short 
+ac-03294 other L=29 :: TERMINAL BS12 B1 other=XXXXYxxYxyXYxyxxY
+ac-01892 other L=31 :: TERMINAL BS12 B1 other=XXyxYXyxxxy
+ac-05718 MS L=24 :: TERMINAL BS12 B1 other=XXXYxYYYxyxYxyXyX
+ac-07755 other L=30 :: TERMINAL BS12 B1 other=XXXyxyxyyxYxY
+ac-09779 other L=30 :: TERMINAL short 
+ac-02514 other L=29 :: TERMINAL short 
+ac-09651 MS L=32 :: TERMINAL k3(9,3,6) B9 other=YYYXXyyyxY
+ac-04742 other L=31 :: TERMINAL short 
+ac-01101 other L=30 :: TERMINAL short 
+ac-03633 other L=33 :: TERMINAL short 
+ac-00450 other L=21 :: TERMINAL BS12 B1 other=yyxxxxyXYXXXYXy
+ac-10110 other L=28 :: TERMINAL BS12 B1 other=XXyyxxyxxyXYYYXXY
+ac-07924 other L=23 :: TERMINAL BS12 B1 other=yXYYXXYxxyxxy
+ac-07719 other L=36 :: TERMINAL BS12 B1 other=YxxyXYxyxxxYXyXXXXX
+ac-03185 other L=34 :: TERMINAL short 
+ac-01107 other L=33 :: TERMINAL BS12 B1 other=XXYXyXYYXYYxxyxxy
+ac-00465 other L=25 :: TERMINAL BS12 B1 other=XXXYxYYxYYxyxYxyX
+ac-06587 other L=31 :: TERMINAL BS12 B1 other=XYYxYxxxYxxYXXyXyyyXY
+ac-01977 other L=33 :: TERMINAL BS12 B1 other=XXXyxyxyyxYxY
+ac-07317 other L=29 :: TERMINAL BS12 B1 other=YYXyXXyXYxxxY
+ac-00619 other L=35 :: TERMINAL short 
+ac-08227 MS L=20 :: TERMINAL k3(3,2,1) B3 other=YYYxxyXyXX
+ac-02862 other L=33 :: TERMINAL BS12 B1 other=XYYxYxxYxyXXYXyyX
+ac-02456 other L=29 :: TERMINAL short 
+ac-06206 other L=34 :: TERMINAL BS12 B1 other=XYxYxxxYXyXXyyyXY
+ac-00862 MS L=16 :: TERMINAL BS12 B1 other=YYXYxxxxyXX
+ac-06375 other L=33 :: TERMINAL BS12 B1 other=yyxYXXYXXYXyyxxxy
+ac-04464 MS L=17 :: TERMINAL k3(3,1,3) B3 other=XyxYX
+ac-02978 other L=29 :: TERMINAL short 
+ac-00573 MS L=24 :: TERMINAL k3(5,4,1) B5 other=YYYXXYxYY
+ac-06830 other L=33 :: TERMINAL BS12 B1 other=XXXyXYXYXYxxxyxxyyxYYxY
+ac-00640 MS L=22 :: TERMINAL k3(4,1,4) B4 other=YYYYYXXYxxx
+ac-03061 other L=29 :: TERMINAL short 
+ac-03270 other L=34 :: TERMINAL BS12 B1 other=XXXXyxyyxyyxYxyxY
+ac-07726 other L=21 :: TERMINAL short 
+ac-09705 other L=31 :: TERMINAL short 
+ac-08995 other L=27 :: TERMINAL short 
+ac-01611 other L=28 :: TERMINAL short 
+ac-04307 other L=22 :: TERMINAL BS12 B1 other=XYXXYXyXYxyyxxyxxxyyy
+ac-05263 other L=35 :: TERMINAL short 
+ac-04361 MS L=20 :: TERMINAL k3(5,4,1) B5 other=xYXyx
+ac-00722 other L=31 :: TERMINAL BS12 B1 other=XyXYYXyxxyxYX
+ac-06015 other L=31 :: TERMINAL primitive 
+ac-00848 other L=27 :: TERMINAL short 
+ac-03334 other L=20 :: TERMINAL short 
+ac-05181 other L=30 :: TERMINAL BS12 B1 other=XXXyyxYxxyXYXyxy
+ac-06609 other L=31 :: TERMINAL BS12 B1 other=XXYYxYxYxxyXXyyyX
+ac-07211 other L=32 :: TERMINAL short 
+ac-04640 MS L=24 :: TERMINAL k3(6,3,6) B6 other=YYYxYXX
+ac-00346 other L=33 :: TERMINAL short 
+ac-01104 other L=31 :: TERMINAL short 
+ac-03526 other L=21 :: TERMINAL BS12 B1 other=XXYXXYXyyyxxxxy
+ac-01809 other L=32 :: TERMINAL short 
+ac-10079 other L=30 :: TERMINAL k3(4,1,4) B4 other=YYYYYxxyX
+ac-01826 other L=29 :: TERMINAL BS12 B1 other=YXXYXXYxxyyyx
+ac-08189 MS L=18 :: TERMINAL k3(3,1,3) B3 other=XYYxYX
+ac-08728 MS L=18 :: TERMINAL k3(4,3,1) B4 other=XYxyX
+ac-06376 other L=29 :: TERMINAL short 
+ac-04042 MS L=16 :: TERMINAL BS12 B1 other=YXXXXyxxxxx
+ac-06400 other L=34 :: TERMINAL short 
+ac-01659 other L=27 :: TERMINAL short 
+ac-08426 MS L=31 :: TERMINAL BS12 B1 other=XXYXyyxYYxxxyxYxYXyX
+ac-05342 MS L=29 :: TERMINAL k3(8,4,2) B8 other=YYYYxxYYX
+ac-04960 other L=31 :: TERMINAL short 
+ac-04885 other L=23 :: TERMINAL short 
+ac-06132 other L=27 :: TERMINAL short 
+ac-08434 other L=31 :: TERMINAL BS12 B1 other=XXXYxYxxYYYxY
+ac-03324 other L=31 :: TERMINAL short 
+ac-05946 other L=29 :: TERMINAL BS12 B1 other=yXYYXXYxxyxxy
+ac-08592 other L=30 :: TERMINAL short 
+ac-04879 MS L=22 :: TERMINAL BS12 B1 other=XXYXyyyxYxxxYxyX
+ac-07873 other L=24 :: TERMINAL BS12 B1 other=yXYXXyxxxxxxyXYXy
+ac-07573 other L=32 :: TERMINAL BS12 B1 other=XXXyxyyxYxyxy
+ac-04178 other L=29 :: TERMINAL short 
+ac-00327 other L=33 :: TERMINAL short 
+ac-08495 MS L=23 :: TERMINAL primitive 
+ac-05474 other L=33 :: TERMINAL BS12 B1 other=YYYXyxYYxYxxYXXYXYX
+ac-09874 other L=21 :: TERMINAL short 
+ac-01476 other L=27 :: TERMINAL short 
+ac-05783 other L=27 :: TERMINAL BS12 B1 other=YxyXYxyxYxyXX
+ac-09997 MS L=20 :: TERMINAL k3(5,1,3) B5 other=YYYXYxx
+ac-09013 other L=29 :: TERMINAL short 
+ac-03178 other L=29 :: TERMINAL short 
+ac-09152 other L=35 :: TERMINAL BS12 B1 other=YYxxYXyXXyxxY
+ac-02761 MS L=31 :: TERMINAL primitive 
+ac-09746 other L=31 :: TERMINAL short 
+ac-02027 other L=26 :: TERMINAL BS12 B1 other=XXXYYxYxYYxyxYxyX
+ac-02539 other L=19 :: TERMINAL short 
+ac-01032 MS L=17 :: TERMINAL k3(3,1,3) B3 other=xyXYx
+ac-05656 other L=30 :: TERMINAL primitive 
+ac-01629 other L=34 :: TERMINAL primitive 
+ac-09182 MS L=31 :: TERMINAL k3(9,2,5) B9 other=YYYYYXXyyx
+ac-00983 other L=31 :: TERMINAL short 
+ac-03408 other L=24 :: TERMINAL BS12 B1 other=XyXYXYxxy
+ac-05805 MS L=18 :: TERMINAL k3(4,3,1) B4 other=xYXyx
+ac-05228 MS L=30 :: TERMINAL k3(8,4,7) B8 other=YYYYxYYXX
+ac-01586 MS L=22 :: TERMINAL k1 B5 other=YYYYYxyXX
+ac-06530 other L=25 :: TERMINAL short 
+ac-07863 other L=31 :: TERMINAL BS12 B1 other=YxyXYxyxYxyXX
+ac-00743 other L=31 :: TERMINAL BS12 B1 other=XXXyxyyxYxyxy
+ac-07908 other L=29 :: TERMINAL BS12 B1 other=XyyxxyxYX
+ac-03024 other L=32 :: TERMINAL short 
+ac-07656 other L=32 :: TERMINAL BS12 B1 other=XXYYxYxYxxYXXyyyX
+ac-03093 other L=27 :: TERMINAL short 
+ac-09688 other L=33 :: TERMINAL BS12 B1 other=XXXYXXyxyxyyxYYxy
+ac-09269 other L=23 :: TERMINAL short 
+ac-09130 other L=32 :: TERMINAL BS12 B1 other=XXXyyxxYxxYxyyyX
+ac-02525 other L=33 :: TERMINAL short 
+ac-09930 other L=31 :: TERMINAL BS12 B1 other=YxyXYxyxYxyXX
+ac-09018 other L=33 :: TERMINAL BS12 B1 other=XXXyXYYYxxyxxyxY
+ac-06482 other L=27 :: TERMINAL short 
+ac-08557 other L=29 :: TERMINAL short 
+ac-08112 other L=29 :: TERMINAL BS12 B1 other=XyXYXYxxy
+ac-04016 MS L=17 :: TERMINAL k3(4,1,4) B4 other=YXXyx
+ac-05005 other L=25 :: TERMINAL BS12 B1 other=XyxxyxYXyXYxy
+ac-01211 other L=30 :: TERMINAL BS12 B1 other=XXXXyyxxxyyxYxYXYXY
+ac-06219 other L=33 :: TERMINAL BS12 B1 other=XXYYxYxxYYYxxYXyX
+ac-06532 other L=35 :: TERMINAL BS12 B1 other=YYxyXXyXXyxxY
+ac-03444 other L=27 :: TERMINAL BS12 B1 other=XXXyxxxyyyxxyXY
+ac-03596 other L=34 :: TERMINAL short 
+ac-07113 other L=31 :: TERMINAL BS12 B1 other=XXXyXXyXYYxYxYYxyyxxY
+ac-06228 other L=31 :: TERMINAL BS12 B1 other=XyxxyxYXyXYxy
+ac-08489 other L=33 :: TERMINAL short 
+ac-04792 other L=36 :: TERMINAL short 
+ac-00233 other L=34 :: TERMINAL short 
+ac-02022 other L=34 :: TERMINAL short 
+ac-09134 other L=29 :: TERMINAL BS12 B1 other=YXyXXyxxYxyxY
+ac-08430 MS L=24 :: TERMINAL k3(6,4,3) B6 other=YYXyyxxY
+ac-05586 MS L=18 :: TERMINAL k3(5,4,1) B5 other=YXyxx
+ac-02336 other L=29 :: TERMINAL BS12 B1 other=XYYYxyxxYxyXyXXyX
+ac-05841 MS L=27 :: TERMINAL BS12 B1 other=XXYxYxYYxyxyX
+ac-06358 other L=28 :: TERMINAL BS12 B1 other=XXyxYXyxYxyXY
+ac-06678 other L=31 :: TERMINAL short 
+ac-01505 other L=28 :: TERMINAL k3(4,1,4) B4 other=XXyxY
+ac-00513 MS L=16 :: TERMINAL short 
+ac-02517 other L=34 :: TERMINAL short 
+ac-01638 other L=33 :: TERMINAL primitive 
+ac-01622 other L=25 :: TERMINAL k3(4,3,1) B4 other=YxyXX
+ac-00869 MS L=23 :: TERMINAL k3(6,3,5) B6 other=YYYxYYXX
+ac-06120 other L=31 :: TERMINAL BS12 B1 other=XXYXYXXYYxYxyyyxyxxxy
+ac-08849 other L=21 :: TERMINAL BS12 B1 other=XXXXYxxxy
+ac-00753 other L=24 :: TERMINAL short 
+ac-05105 other L=36 :: TERMINAL short 
+ac-05138 other L=33 :: TERMINAL short 
+ac-07117 other L=30 :: TERMINAL BS12 B1 other=XXXYXYYXYxxyxxxyxxYYYXy
+ac-09097 other L=33 :: TERMINAL BS12 B1 other=XXXyxyxyxxYYYXyXY
+ac-08365 other L=29 :: TERMINAL short 
+ac-01823 other L=32 :: TERMINAL short 
+ac-01454 other L=31 :: TERMINAL BS12 B1 other=XXXyyxyxyyxYxYXXY
+ac-03669 other L=30 :: TERMINAL short 
+ac-03159 other L=33 :: TERMINAL short 
+ac-07975 MS L=29 :: TERMINAL BS12 B1 other=YYYXYxxxxYXXXXYYXyxYYXyx
+ac-07418 other L=30 :: TERMINAL BS12 B1 other=XXXYXXYXyyyxyxxxyyyxY
+ac-07788 other L=31 :: TERMINAL short 
+ac-01755 other L=25 :: TERMINAL short 
+ac-09054 other L=27 :: TERMINAL short 
+ac-10039 other L=26 :: TERMINAL short 
+ac-00059 other L=31 :: TERMINAL BS12 B1 other=XXyXyxyxxyxxyyyXY
+ac-07901 other L=27 :: TERMINAL short 
+ac-01577 other L=31 :: TERMINAL short 
+ac-00620 MS L=27 :: TERMINAL k3(4,3,1) B4 other=xYXyx
+ac-00395 other L=34 :: TERMINAL short 
+ac-04865 other L=31 :: TERMINAL BS12 B1 other=XyxxxyxxYXXYxyyXYXy
+ac-00243 other L=36 :: TERMINAL BS12 B1 other=XYxYxxYYxyyyXXXyX
+ac-04694 other L=34 :: TERMINAL BS12 B1 other=XXYYxxxYxxYXyyyX
+ac-03102 other L=30 :: TERMINAL BS12 B1 other=XYxyXYxyxxYYxyXXyXX
+ac-04763 other L=29 :: TERMINAL BS12 B1 other=XXXYYxxyXYxyyxyxY
+ac-04801 other L=34 :: TERMINAL BS12 B1 other=XyXYXYxxy
+ac-03918 other L=33 :: TERMINAL BS12 B1 other=YXYYxYXYxx
+ac-05327 other L=34 :: TERMINAL short 
+ac-02462 other L=24 :: TERMINAL short 
+ac-08868 other L=28 :: TERMINAL short 
+ac-05989 other L=34 :: TERMINAL BS12 B1 other=XyXXYXyyxYxxY
+ac-09453 MS L=28 :: TERMINAL k3(7,1,4) B7 other=YXYxxYYY
+ac-03070 MS L=29 :: TERMINAL k3(8,4,7) B8 other=YYYYxxyyX
+ac-08525 other L=31 :: TERMINAL short 
+ac-08674 other L=29 :: TERMINAL BS12 B1 other=XyxYYXXYXyyxxyxxy
+ac-00735 other L=33 :: TERMINAL short 
+ac-04485 other L=30 :: TERMINAL short 
+ac-05320 MS L=32 :: TERMINAL primitive 
+ac-07048 other L=31 :: TERMINAL BS12 B1 other=XYYxYxYxxxYXyXXXyyyXY
+ac-00476 other L=33 :: TERMINAL BS12 B1 other=XyXYYXXYxyxxy
+ac-07480 other L=33 :: TERMINAL short 
+ac-00018 other L=23 :: TERMINAL short 
+ac-07432 MS L=22 :: TERMINAL k3(6,5,1) B6 other=xYXyx
+ac-02254 other L=27 :: TERMINAL short 
+ac-05175 other L=21 :: TERMINAL BS12 B1 other=XXyxYXyxYxyxY
+ac-02668 other L=29 :: TERMINAL BS12 B1 other=YXyXXyxxYxyxY
+ac-10113 other L=33 :: TERMINAL short 
+ac-04500 other L=32 :: TERMINAL BS12 B1 other=YXXYXXYxyyxYx
+ac-09589 other L=33 :: TERMINAL k3(3,1,3) B3 other=XXYXyyyxxxYX
+ac-07361 other L=29 :: TERMINAL short 
+ac-04090 other L=32 :: TERMINAL short 
+ac-08854 other L=33 :: TERMINAL short 
+ac-06027 other L=27 :: TERMINAL BS12 B1 other=YxyXYxyxYxyXX
+ac-03443 other L=35 :: TERMINAL short 
+ac-09718 other L=35 :: TERMINAL short 
+ac-09432 MS L=28 :: TERMINAL BS12 B1 other=XXyXyxyxxyxYXXYYY
+ac-00210 other L=33 :: TERMINAL short 
+ac-08341 other L=27 :: TERMINAL BS12 B1 other=XXXyXYYXXYYxyxxyxxY
+ac-06465 MS L=28 :: TERMINAL k3(7,6,4) B7 other=YXXYxYYY
+ac-05565 other L=33 :: TERMINAL short 
+ac-00650 other L=36 :: TERMINAL short 
+ac-01377 other L=32 :: TERMINAL k3(4,1,4) B4 other=XyxYX
+ac-05332 other L=29 :: TERMINAL BS12 B1 other=YXyxxYXyXXyxY
+ac-09078 other L=28 :: TERMINAL BS12 B1 other=YYxyXXyXXyxxY
+ac-04979 other L=33 :: TERMINAL short 
+ac-06167 other L=29 :: TERMINAL short 
+ac-04236 other L=31 :: TERMINAL short 
+ac-02205 other L=36 :: TERMINAL BS12 B1 other=yXYxyxYXXXXyxxxxy
+ac-01257 other L=27 :: TERMINAL short 
+ac-01239 other L=23 :: TERMINAL short 
+ac-07509 other L=31 :: TERMINAL BS12 B1 other=XyXXyxxYYYxxY
+ac-01575 other L=29 :: TERMINAL short 
+ac-09760 other L=35 :: TERMINAL short 
+ac-09535 other L=24 :: TERMINAL BS12 B1 other=XYXyyyyxYxxYxxYxYXXyX
+ac-01770 MS L=16 :: TERMINAL k3(2,1,2) B2 other=YYYxYXX
+ac-00168 other L=21 :: TERMINAL short 
+ac-01139 other L=24 :: TERMINAL short 
+ac-04321 other L=28 :: TERMINAL short 
+ac-06009 other L=33 :: TERMINAL BS12 B1 other=YXyXXyxxYxyxY
+ac-00678 other L=35 :: TERMINAL BS12 B1 other=XYxYxxyyyXXXyxyX
+ac-05540 other L=33 :: TERMINAL short 
+ac-04710 other L=27 :: TERMINAL short 
+ac-05283 MS L=18 :: TERMINAL k3(3,2,1) B3 other=YYYYxyXX
+ac-06605 other L=34 :: TERMINAL short 
+ac-07946 other L=35 :: TERMINAL short 
+ac-01405 other L=35 :: TERMINAL short 
+ac-04491 other L=29 :: TERMINAL BS12 B1 other=XyyxYXyxYXyxxyxYX
+ac-02493 other L=33 :: TERMINAL BS12 B1 other=yXYYXXYxxyxxy
+ac-05510 other L=23 :: TERMINAL short 
+ac-00154 other L=19 :: TERMINAL BS12 B1 other=yXXyXXyxxYYYx
+ac-01043 other L=29 :: TERMINAL short 
+ac-02870 other L=19 :: TERMINAL BS12 B1 other=XXYxxYxYxxYXyyyXY
+ac-02155 other L=28 :: TERMINAL BS12 B1 other=XXXyxYXyxxY
+ac-06156 other L=30 :: TERMINAL BS12 B1 other=XyXYYXyxxyxxy
+ac-02928 other L=32 :: TERMINAL BS12 B1 other=YxYxxxxYXXXYXYYXyxY
+ac-08778 other L=36 :: TERMINAL BS12 B1 other=XXYxYxxYxyXYYXyyX
+ac-00863 other L=35 :: TERMINAL short 
+ac-06870 other L=35 :: TERMINAL BS12 B1 other=yXXyXXyXXyyyxYYxyxxYx
+ac-06849 other L=30 :: TERMINAL BS12 B1 other=XXyyxyxxYXXXYxy
+ac-02607 other L=31 :: TERMINAL BS12 B1 other=YxyXYxyxYxyXX
+ac-08009 other L=31 :: TERMINAL short 
+ac-01988 other L=29 :: TERMINAL short 
+ac-09027 other L=30 :: TERMINAL short 
+ac-00478 other L=27 :: TERMINAL short 
+ac-06899 MS L=26 :: TERMINAL k3(7,5,2) B7 other=XYYxyyX
+ac-06826 other L=36 :: TERMINAL BS12 B1 other=XXyyyxYxxyxxyxYXXYXy
+ac-02206 other L=28 :: TERMINAL short 
+ac-02989 other L=35 :: TERMINAL short 
+ac-09104 other L=31 :: TERMINAL short 
+ac-04251 MS L=17 :: TERMINAL k5 B2 other=YYXyxxyXyx
+ac-07040 other L=21 :: TERMINAL short 
+ac-07209 other L=25 :: TERMINAL BS12 B1 other=XXyxyxxyyyxyXXYXy
+ac-06708 other L=22 :: TERMINAL BS12 B1 other=XYYxYxxxYXyyXYxyX
+ac-02653 other L=21 :: TERMINAL BS12 B1 other=XXYYxxYxxYXXyyyX
+ac-02099 other L=28 :: TERMINAL k3(2,1,2) B2 other=XXYYYxY
+ac-05222 other L=35 :: TERMINAL short 
+ac-01179 other L=35 :: TERMINAL short 
+ac-06699 other L=25 :: TERMINAL BS12 B1 other=YXyXXyxxYxyxY
+ac-02663 other L=34 :: TERMINAL short 
+ac-04463 other L=19 :: TERMINAL short 
+ac-08323 MS L=15 :: TERMINAL k3(2,1,1) B2 other=YYYxxYX
+ac-04470 other L=24 :: TERMINAL k3(4,2,1) B4 other=yXXYYx
+ac-02176 other L=36 :: TERMINAL short 
+ac-07093 other L=34 :: TERMINAL short 
+ac-04366 other L=28 :: TERMINAL BS12 B1 other=YXXYXXYxxyyyx
+ac-01596 other L=27 :: TERMINAL BS12 B1 other=YYxyXXyXXyxxY
+ac-03880 other L=23 :: TERMINAL BS12 B1 other=yXXyXXyxYYxyx
+ac-06757 other L=33 :: TERMINAL short 
+ac-05644 MS L=27 :: TERMINAL BS12 B1 other=XXXyxxyyyxyxY
+ac-00840 other L=34 :: TERMINAL short 
+ac-05249 other L=19 :: TERMINAL short 
+ac-06227 other L=19 :: TERMINAL BS12 B1 other=XyyxYxxyxYXXY
+ac-09290 other L=33 :: TERMINAL short 
+ac-02626 other L=29 :: TERMINAL short 
+ac-01985 other L=27 :: TERMINAL BS12 B1 other=XXXYXXyxyxyyxYYxy
+ac-06887 MS L=26 :: TERMINAL short 
+ac-05186 other L=34 :: TERMINAL short 
+ac-03101 other L=27 :: TERMINAL BS12 B1 other=XXXyyxxyxxyXXYYY
+ac-06689 MS L=24 :: TERMINAL BS12 B1 other=XXYxYxxYYYXyX
+ac-04754 other L=26 :: TERMINAL BS12 B1 other=XXyXYYXXyyxyxyxxy

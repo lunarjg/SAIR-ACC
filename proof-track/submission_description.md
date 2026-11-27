@@ -21,9 +21,11 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    R(n,α,β) = ⟨x,y | x⁻¹yⁿxy^−(n+1), x⁻²y^α x y^β⟩.
 2. **AC-trivial families.** All classes with k = 1 are AC-trivial, including the n = 1 case
    due to Shehper et al. For k = 3 we prove divisibility criteria for R(n,d,n+1−d),
-   R(2m,m,d), and R(2m−1,d,m). Two proofs change which relator is fixed to obtain a
-   power-conjugacy relation. We give a syllable-length obstruction to the final
-   conjugacy step in that quotient.
+   R(2m,m,d), and R(2m−1,d,m); they contain R(n,1,n) and R(n,⌊n/2⌋,⌈n/2⌉) as special cases.
+   Two proofs change which relator is fixed to obtain a power-conjugacy relation. We give a
+   syllable-length obstruction to the final conjugacy step in that quotient, and show that for
+   words of x-length three, two-step reductions with a repeated height give exactly the first
+   criterion.
 3. **AK(n).** For n ≥ 2, the automorphism x ↦ xy, y ↦ y maps R(n,1,1) to a presentation AC-equivalent to
    AK(n) (an explicit calculation), so the two have the same AC-triviality status. The genuine
    AC-equivalence comes from Myasnikov–Myasnikov–Shpilrain's AK(n) ~ MS(n, y⁻¹x⁻¹yxy) and item 1;
@@ -36,7 +38,10 @@ problems, the one-sided class separates solved from unsolved problems exactly (1
 automorphism y ↦ y⁻¹), each AC-equivalent to a short R(n,α,β); the 159 problems in the orbits
 (n,1,1), n = 3,…,10, are AC-equivalent to AK(3),…,AK(10) (by item 3; this also follows from Panteleev–Ushakov's
 result on automorphism moves for AK(n)). General proofs cover 36 of the 42 solved orbits with
-k = 3 (718 problems). The three paths in `ac-paths.txt` cover another three orbits (54 problems).
+k = 3 (718 problems). The three paths in `ac-paths.txt` cover another three orbits (54 problems),
+and the three paths in `acsearch-paths.txt` (AC-moves interleaved with automorphisms, replayed by
+`code/verify_acsearch_paths.py`) cover the last three, so every solved orbit with k = 3 is
+accounted for.
 
 *What remains open:* AC-triviality of AK(n) for n ≥ 3 and of the other unsolved classes
 R(n,α,β); classes with k ≥ 5; whether other families of representatives admit a closed form like

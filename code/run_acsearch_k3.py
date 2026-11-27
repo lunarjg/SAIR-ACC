@@ -1,6 +1,7 @@
 """Run acsearch on the canonical representative of every k=3 sigma-orbit in the frozen class table.
 
-Usage: python3 -I code/run_acsearch_k3.py results/data/ms_classes_2026-11-26.csv SLACK BUDGET [NMAX]
+Usage: python3 -I code/run_acsearch_k3.py results/data/ms_classes_2026-11-26.csv SLACK BUDGET [NMAX [STATUS]]
+STATUS (solved or unsolved) restricts the run to orbits with that status.
 Prints one line per orbit: n alpha beta status popped result.
 """
 import collections
@@ -42,7 +43,8 @@ def job(args):
 if __name__ == '__main__':
     path, slack, budget = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     nmax = int(sys.argv[4]) if len(sys.argv) > 4 else 10
-    jobs = [(k, s, slack, budget) for k, s in sorted(orbits(path, nmax).items())]
+    want = sys.argv[5] if len(sys.argv) > 5 else None
+    jobs = [(k, s, slack, budget) for k, s in sorted(orbits(path, nmax).items()) if want is None or s == {want}]
     with Pool(3) as pool:
         for line in pool.imap(job, jobs):
             print(line, flush=True)

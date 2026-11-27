@@ -88,18 +88,21 @@ for e in (1, -1):
            mk(X, Y + xe), mk(X, xe + Y), mk(X, inv(xe) + Y + xe)]
 
 
-def wh_reduce(ws):
-    """Greedy Whitehead reduction of a tuple of cyclic words (total length)."""
+def wh_reduce(ws, ops=None):
+    """Greedy Whitehead reduction of a tuple of cyclic words (total length).
+    If ops is a list, the indices of the Whitehead automorphisms used are appended to it."""
     ws = [cyc(w) for w in ws]
     L = sum(map(len, ws))
     improved = True
     while improved:
         improved = False
-        for m in WH:
+        for k, m in enumerate(WH):
             vs = [apply(m, w) for w in ws]
             M = sum(map(len, vs))
             if M < L:
                 ws, L, improved = vs, M, True
+                if ops is not None:
+                    ops.append(f'W{k}')
                 break
     return ws
 
@@ -108,26 +111,30 @@ def is_primitive(w):
     return len(wh_reduce([w])[0]) == 1
 
 
-def canon_pair(a, b):
-    a, b = wh_reduce([a, b])
-    best = None
-    for m in SIGNED:
+def canon_pair(a, b, ops=None):
+    """Canonical form of the pair modulo Aut(F2)-reduction; ops (if a list) records the automorphisms."""
+    w_ops = []
+    a, b = wh_reduce([a, b], w_ops)
+    best, best_k = None, None
+    for k, m in enumerate(SIGNED):
         p = tuple(sorted((canon_word(apply(m, a)), canon_word(apply(m, b)))))
         if best is None or p < best:
-            best = p
+            best, best_k = p, k
+    if ops is not None:
+        ops.extend(w_ops + [f'S{best_k}'])
     return best
 
 
-def neighbours(p):
+def neighbours(p, with_step=False):
     for i in (0, 1):
         ri, rj = p[i], p[1 - i]
-        rots_i = {ri[k:] + ri[:k] for k in range(len(ri))} or {()}
+        rots_i = sorted({ri[k:] + ri[:k] for k in range(len(ri))} or {()})
         for s in (rj, inv(rj)):
-            rots_j = {s[k:] + s[:k] for k in range(len(s))}
+            rots_j = sorted({s[k:] + s[:k] for k in range(len(s))})
             for a in rots_i:
                 for b in rots_j:
                     c = cyc(a + b)
-                    yield (c, rj)
+                    yield ((c, rj), (a, b)) if with_step else (c, rj)
 
 
 def search(r0, r1, maxlen=24, budget=2_000_000, log=None):
@@ -154,6 +161,20 @@ def search(r0, r1, maxlen=24, budget=2_000_000, log=None):
                 return q, seen, popped
             heapq.heappush(pq, (L, q))
     return None, seen, popped
+
+
+def explain(path):
+    """For consecutive canonical states, recover one step: rotations a, b and the automorphisms used."""
+    steps = []
+    for p, q in zip(path, path[1:]):
+        for (pair, (a, b)) in neighbours(p, with_step=True):
+            ops = []
+            if canon_pair(*pair, ops=ops) == q:
+                steps.append((a, b, ops))
+                break
+        else:
+            raise ValueError('step not reproducible')
+    return steps
 
 
 def trace(seen, q):

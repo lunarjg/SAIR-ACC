@@ -35,15 +35,19 @@ computations are reproducible from the team repository. Awaiting independent tea
 \begin{document}
 
 \begin{abstract}
-For the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$, fixing the
-first relator makes Andrews--Curtis moves on the second act by conjugacy up to inversion in
-$\BS(n,n+1)$. Up to cyclic rotation, a cyclically reduced representative with $k$ letters $x^{\pm1}$
-is classified by its sign pattern and exponent vector modulo a lattice of index
-$(n(n+1))^{(k-1)/2}$. All classes with $k=1$ are AC-trivial. For $k=3$, we prove three divisibility
-criteria using $y^{\pm d}xy^{\mp d}=x^2$, and give a syllable-length obstruction in this quotient.
-A short calculation relates $R(n,1,1)$ to the Akbulut--Kirby family. In the SAIR Challenge snapshot,
-the criteria and earlier reductions account for $36$ of $42$ solved orbits with $k=3$ under
-$y\mapsto y^{-1}$.
+For the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$ of the trivial
+group, fixing the first relator makes Andrews--Curtis moves on the second act by conjugacy up to
+inversion in $\BS(n,n+1)$. We classify the resulting one-sided classes: a cyclically reduced
+representative with $k$ letters $x^{\pm1}$ is determined, up to rotation, by its sign pattern and its
+exponent vector modulo a lattice of index $(n(n+1))^{(k-1)/2}$. All classes with $k=1$ are
+AC-trivial. For $k=3$ we prove three divisibility criteria for AC-triviality, based on the relation
+$y^{\pm d}xy^{\mp d}=x^2$, and an obstruction to the last step of this method. For $n\ge2$ the
+automorphism $x\mapsto xy$ carries $R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\ x^{-2}yxy}$ to a
+presentation AC-equivalent to the Akbulut--Kirby presentation $\AK(n)$. In a snapshot of the SAIR
+Andrews--Curtis Challenge, each one-sided class of the $3{,}363$ Miller--Schupp problems is entirely
+solved or entirely unsolved. Up to $y\mapsto y^{-1}$, our criteria cover $36$ of the $42$ solved
+classes with $k=3$ and explicit paths cover the other six, while $159$ unsolved problems are
+AC-equivalent to $\AK(3),\dots,\AK(10)$.
 \end{abstract}
 
 \maketitle
@@ -105,8 +109,8 @@ R(n,\alpha,\beta)=\pres{x,y}{r_0,\ x^{-2}y^{\alpha}xy^{\beta}},\qquad 1\le\alpha
 \]
 \item \emph{AC-trivial families}. Every class with $k=1$ is AC-trivial (Theorem~\ref{thm:k1}). For
 $n\ge2$, $R(n,1,n)$ and $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial
-(Theorems~\ref{thm:onen} and~\ref{thm:half}). Theorem~\ref{thm:power-families} gives three
-divisibility criteria and Proposition~\ref{prop:local-obstruction} locates a limit of this reduction.
+(Theorems~\ref{thm:onen} and~\ref{thm:half}); Theorem~\ref{thm:power-families} extends both to three
+divisibility criteria, and Proposition~\ref{prop:local-obstruction} locates a limit of this method.
 \item \emph{Akbulut--Kirby} (Theorem~\ref{thm:ak}, Corollary~\ref{cor:akinv}). For $n\ge2$, the
 automorphism $x\mapsto xy$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. With
 $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} this gives $R(n,1,1)\sim\AK(n)$ and
@@ -125,8 +129,9 @@ for $n\ge2$). The moves of
 Lemma~\ref{lem:onesided} are the ACM-moves of Panteleev and Ushakov~\cite{PU16}, who also showed
 that $\theta(\AK(n))\sim\AK(n)$. Fagan et al.~\cite[App.~F]{FTS26} group $550$ unsolved
 Miller--Schupp presentations with $n\le7$ into $261$ classes, without an invariant. As far as we
-know, Theorem~\ref{thm:classification}, Theorem~\ref{thm:k1} for $n\ge2$, Theorem~\ref{thm:half} and
-the results of Section~\ref{sec:data} are new.
+know, Theorem~\ref{thm:classification}, Theorem~\ref{thm:k1} for $n\ge2$, Theorem~\ref{thm:half},
+Theorem~\ref{thm:power-families} apart from its case $d=1$ of part~(i), and the results of
+Section~\ref{sec:data} are new.
 
 \section{Moves that keep one relator fixed}\label{sec:moves}
 
@@ -382,14 +387,17 @@ Repeated heights lead to another useful relation, $y^{\pm d}xy^{\mp d}=x^2$. We 
 either in $r_1$ directly or in a new $r_0$, which we then keep fixed to reduce $r_1$.
 
 \begin{theorem}\label{thm:power-families}
-For parameters in the range of $R(n,\alpha,\beta)$, the following presentations are AC-trivial:
+Let $d\ge1$. Each of the following presentations with $n\ge2$, $1\le\alpha\le n-1$ and
+$1\le\beta\le n$ is AC-trivial, and so is its image under $\sigma$:
 \begin{enumerate}[label=(\roman*)]
 \item $R(n,d,n+1-d)$ when $d\mid n$ or $d\mid n+1$;
 \item $R(2m,m,d)$ when $d\mid m$ or $d\mid m+1$;
 \item $R(2m-1,d,m)$ when $d\mid m-1$ or $d\mid m$.
 \end{enumerate}
-Their images under $\sigma$ are AC-trivial as well.
 \end{theorem}
+
+Part~(i) with $d=1$ is Theorem~\ref{thm:onen}, and parts~(ii) with $d=m$ and~(iii) with $d=m-1$ give
+Theorem~\ref{thm:half} by a different route.
 
 \begin{proof}
 In (i), choose the representative $x^{-2}y^dxy^{-d}$ for $r_1$, using its residues
@@ -453,6 +461,16 @@ length is at most $N$. Under conjugation by $h y^s$, with $h$ in the kernel, $U_
 to $h\theta^s(U_N)\theta^N(h^{-1})$. The difference in syllable length is at most
 $2\ell(h)$, independent of $N$. This precludes conjugacy.
 \end{proof}
+
+\begin{remark}\label{rem:repeated}
+A word $x^{-1}y^ax^{-1}y^bxy^c$ with $a+b+c=0$ in a class $(\alpha,\beta)$ has a repeated height only if
+$a=0$, since $b\not\equiv0\pmod n$ and $c\not\equiv0\pmod{n+1}$. It is then $x^{-2}y^dxy^{-d}$ with
+$d\equiv\alpha\pmod n$ and $-d\equiv\beta\pmod{n+1}$, and $x_{j+d}=x_j^2$ in its quotient. For $|d|\ge2$,
+the argument of Proposition~\ref{prop:local-obstruction}, applied to the powers of
+$r_0=x_0^{-1}x_ny^{-1}$, whose syllables have indices $0,n,-1,n-1,-2,\dots$, shows that $r_0$ is
+conjugate to some $x^my^{-1}$ only if $d\mid n$ or $d\mid n+1$. So for words of $x$-length three,
+two-step reductions with a repeated height give exactly part~(i) and its image under $\sigma$.
+\end{remark}
 
 The reductions for $R(8,4,3)$ and $R(9,3,5)$ reach this obstruction with $d=3$ and
 $t\equiv2\pmod3$. Both are AC-trivial by the paths in \texttt{ac-paths.txt}, which switch
@@ -585,10 +603,14 @@ among these additional cases. The general proofs thus cover $36$ orbits ($72$ of
 one-sided classes, $718$ problems). These counts are obtained from the frozen class CSV.
 
 The paths in \texttt{ac-paths.txt} cover another three orbits, represented by $R(5,1,4)$, $R(8,4,3)$
-and $R(9,3,5)$ ($54$ problems). The remaining three solved orbits have representatives
-$R(6,2,4)$, $R(8,2,6)$ and $R(9,3,6)$, with $\alpha+\beta=n$. For such a pair, take exponents
-$(-n,\alpha,\beta)$ for $r_1$. Then $x_\alpha=x_0x_n$ in its quotient, so $r_0$ can be replaced by
-$x^{-2}y^\alpha xy^{-(\alpha+1)}$.
+and $R(9,3,5)$ ($54$ problems). The remaining three solved orbits, represented by $R(6,2,4)$,
+$R(8,2,6)$ and $R(9,3,6)$, are AC-trivial by the paths in \texttt{acsearch-paths.txt}. These were
+found by \texttt{code/acsearch.py}, which alternates multiplications of one relator by a rotation of
+the other or of its inverse with Whitehead automorphisms and signed permutations; automorphisms
+preserve AC-triviality (Lemma~\ref{lem:aut}), and each path ends at a relator of length one
+(Lemma~\ref{lem:primitive}). The file lists every automorphism used, and
+\texttt{code/verify\_acsearch\_paths.py}, which shares no code with the search, replays the paths.
+So every solved $\sigma$-orbit with $k=3$ is accounted for.
 
 In the $\sigma$-orbit of the class $(1,n)$ the smallest best-known lengths are $206,358,604,1084$
 for $n=7,8,9,10$, against $2^n-1=127,255,511,1023$ from Remark~\ref{rem:length}.

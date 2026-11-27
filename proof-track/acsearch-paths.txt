@@ -1,0 +1,101 @@
+AC paths modulo automorphisms for canonical representatives R(n,a,b)
+Letters x, y; X and Y denote their inverses. Found by code/acsearch.py; check with
+code/verify_acsearch_paths.py.
+
+A state is an unordered pair of cyclic words, each up to rotation and inversion.
+Each step line reads "a b | ops | u v": a is a rotation of one current relator or of its
+inverse, b is a rotation of the other relator or of its inverse; the first relator is
+replaced by the cyclic reduction of ab (an AC-multiplication), the other is kept, and then
+the automorphisms ops are applied to both relators in the order listed, giving the state u v.
+Automorphisms preserve AC-triviality (Lemma 2.2), so a final relator of length one proves
+the start presentation AC-trivial (Lemma 2.3).
+
+Automorphisms (images of x and y):
+  W0: x -> xy, y -> y
+  W1: x -> yx, y -> y
+  W2: x -> Yxy, y -> y
+  W3: x -> x, y -> yx
+  W4: x -> x, y -> xy
+  W5: x -> x, y -> Xyx
+  W6: x -> xY, y -> y
+  W7: x -> Yx, y -> y
+  W8: x -> yxY, y -> y
+  W9: x -> x, y -> yX
+  W10: x -> x, y -> Xy
+  W11: x -> x, y -> xyX
+  S0: x -> x, y -> y
+  S1: x -> X, y -> y
+  S2: x -> x, y -> Y
+  S3: x -> X, y -> Y
+  S4: x -> y, y -> x
+  S5: x -> Y, y -> x
+  S6: x -> y, y -> X
+  S7: x -> Y, y -> X
+
+R(6,2,4)
+Relators: XyyyyyyxYYYYYYY XXyyxyyyy
+Start: S0 | YYYYYYYXyyyyyyx YYYYXYYxx
+YYYYXYYxx XYYYYYYxyyyyyyy | W0 W0 W0 W0 W0 W0 S0 | YYYYYYYXyyyyyyx YYYXXyyx
+YYYYYYYXyyyyyyx XYYxxyyy | S2 | YYYYXXyyyyx YYYXyyxx
+YYYXXyyyyxY XXYYxyyy | S3 | YYYYXyxxyyx YYYxxyyX
+YYYYXyxxyyx XYYYxxyy | S1 | YYYXXyyx YYxyXXYXX
+YYYXXyyx XYYxyXXYX | S3 | YYYXYXXyX YYXXYXXyx
+YYYXYXXyX xYYXXYXXy | W9 W6 S7 | YYYXXyX YYXyXXyxYx
+YYXyXXyxYx XyXYYYX | S0 | YYYXXyX YYXYYXyXX
+YYYXXyX xYxyyxyyx | W6 W6 S2 | YYYXYYXXX YYYXXyyx
+YYXXXYYYX yXYYxxyy | S3 | YYYXYYXyX YYYxyyXX
+YYYxyyXX xYxyyxyyy | W6 W6 S1 | YYYXXyX YYXyyxYXX
+YXXYYXyyx XYYYXXy | S7 | YYYYXYXX YYXXXYx
+YxYYXXX xxyxyyyy | W6 S0 | YYYXXyX YYXYxyyX
+YYXYxyyX xYxxyyy | S0 | YYYXXyX YXXYXyx
+YYYXXyX xYXXYXy | W9 S4 | YYYXXyX YXYxyX
+YXXyXYY XYXYxy | W6 S7 | YYYXYxx YYxyX
+YYYXYxx XYYxy | W0 W0 S0 | YYXYxx YYxyX
+YYXYxx XYYxy | W0 W0 S6 | YYXyX YXXyx
+YYXyX xYXXy | W9 W9 W9 S0 | Y YXXyx
+
+R(8,2,6)
+Relators: XyyyyyyyyxYYYYYYYYY XXyyxyyyyyy
+Start: S0 | YYYYYYYYYXyyyyyyyyx YYYYYYXYYxx
+YYYYYYXYYxx XYYYYYYYYxyyyyyyyyy | W0 W0 W0 W0 W0 W0 W0 W0 S0 | YYYYYYYYYXyyyyyyyyx YYYXXyyx
+YYYYYYYYYXyyyyyyyyx XYYxxyyy | S2 | YYYYYYXXyyyyyyx YYYXyyxx
+YYYYYYXXyyyyyyx XXYYxyyy | S1 | YYYYYYXXyyyxyyX YYYxyyXX
+XyyyxyyXYYYYYYX yyXXYYYx | S3 | YYYYYYXyyXyyX YYYXXyyx
+YYYYYYXyyXyyX xYYYXXyy | S3 | YYYYXXYXyyX YYYxyyXX
+YYYxyyXX xYYxyxxyyyy | W6 S1 | YYYXXYXyyyX YYXXYXXyyx
+YYYXXYXyyyX xYYXXYXXyy | W9 W9 S3 | YYYXXyX YYxxYxyXXyXX
+XYYxxYxyXXyX xYxxyyy | S0 | YYYYXyXXyyx YYYXXyX
+YYYYXyXXyyx XYYYXXy | S3 | YYYXXYXXyX YYYXyXX
+YYYXXYXXyX xxYxyyy | S3 | YYYXXyX YXYxyXX
+YXXyXYY XXYXYxy | W6 W3 S5 | YYXYxYXyX YYXXyx
+YYXYxYXyX xYYXXy | W9 S0 | YYXYYxx YXXyxYx
+YYXYYxx XXyxYxY | W0 S0 | YYYXYxx YXYXyxx
+XyxxYXY xYYYXYx | S2 | YYYXYxYX YYYXXYx
+YYYXXYx Xyxyyyxy | W6 W6 W6 S1 | YYYXyyx YXYxx
+YxxYX yxYYYXy | W0 W0 W0 S2 | YYYXyyx YXXyx
+YYYXyyx XYxxy | S5 | YYXXyx YYxyX
+YYXXyx XYYxy | S4 | YYXyX YXXyx
+YYXyX xYXXy | W9 W9 W9 S0 | Y YXXyx
+
+R(9,3,6)
+Relators: XyyyyyyyyyxYYYYYYYYYY XXyyyxyyyyyy
+Start: S0 | YYYYYYYYYYXyyyyyyyyyx YYYYYYXYYYxx
+YYYYYYXYYYxx XYYYYYYYYYxyyyyyyyyyy | W0 W0 W0 W0 W0 W0 W0 W0 W0 S0 | YYYYYYYYYYXyyyyyyyyyx YYYYXXyyyx
+YYYYYYYYYYXyyyyyyyyyx XYYYxxyyyy | S2 | YYYYYYXXyyyyyyx YYYYXyyyxx
+YYYYXXyyyyyyxYY XXYYYxyyyy | S3 | YYYYYYXyyxxyyyx YYYYxxyyyX
+YYYYYYXyyxxyyyx XYYYYxxyyy | S1 | YYYYXXyyyx YYYxyyXXYXX
+YYYYXXyyyx XYYYxyyXXYX | S3 | YYYYXYXXyyX YYYXXYXXyyx
+YYYYXYXXyyX xYYYXXYXXyy | W9 S0 | YYXYXYXYx YXYXXyXyxYxYx
+YxYxYXYXXyXyx XYxYYXYXY | W6 S5 | YYYXYYxyxxyxx YYYxxyx
+xYYYXYYxyxxyx XYXXyyy | S0 | YYYYXyyxyyyX YYYxxyx
+YYYYXyyxyyyX xYYYxxy | S5 | YYYXXXyxx YYxYXXX
+YXXXyxxYY Xyyxxxy | S4 | YYYXXyX YYXXXyxx
+YYXXXyxx yxYxxyy | S0 | YYYXXyX YXXYxyX
+YXXyXYY XYXXYxy | W6 W3 W3 S7 | YYXYxyyxx YXXyx
+YxyyxxYYX xYXXy | S2 | YYYXXyyx YXyxx
+YYYXXyyx XYxyX | S0 | YYYXXyxyX YXyxx
+XyxyXYYYX yXXYx | S3 | YYYXyXyX YXXyx
+YYYXyXyX xYXXy | S5 | YYYXYxx YYxyX
+YYYXYxx XYYxy | W0 W0 S0 | YYXYxx YYxyX
+YYXYxx XYYxy | W0 W0 S6 | YYXyX YXXyx
+YYXyX xYXXy | W9 W9 W9 S0 | Y YXXyx

@@ -1,7 +1,8 @@
 Compact AC paths on three Miller--Schupp representatives
 X and Y denote the inverses of x and y. The two start words and the
-end words are unordered. In each row choose signed cyclic rotations
-a and b of the two current relators, in the order shown. Replace the
+end words are unordered. Each row lists the words a and b chosen at
+that step, not the resulting state: a and b are cyclic rotations of the
+two current relators or of their inverses, in the order shown. Replace the
 relator represented by a with the cyclic reduction of ab. Retain the
 relator represented by b. The moves use only inversion, conjugation and right
 multiplication, and each end pair has a relator of length one.

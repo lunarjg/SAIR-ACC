@@ -21,7 +21,9 @@ cd proof-track && latexmk -pdf main.tex
 6. Data from the challenge pool
 7. Questions
 
-`ac-paths.txt` records three representative paths used to check the reduction method. Before
+`ac-paths.txt` records three representative paths used to check the reduction method.
+`acsearch-paths.txt` records three paths found by `code/acsearch.py`, which interleave AC-moves with
+automorphisms; check them with `python3 -I code/verify_acsearch_paths.py proof-track/acsearch-paths.txt`. Before
 committing manuscript changes, check the hypotheses and proof steps, replay any new paths,
 verify updated counts against the frozen data, and rebuild the PDF.
 

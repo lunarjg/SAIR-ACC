@@ -108,10 +108,11 @@ Shehper et al., the second is new as far as we know.
 \item \textbf{$R(n,1,1)$ is $\AK(n)$} (Theorem~\ref{thm:ak}). The automorphism $x\mapsto xy$,
 $y\mapsto y$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. Combined with (A)
 this is equivalent to the known equivalence $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02}; what
-is new is the two-line proof.
+is new is the two-line proof. Together they show that the AC-class of $\AK(n)$ is invariant under
+$\Aut(F)$ (Corollary~\ref{cor:akinv}), recovering a result of Panteleev and Ushakov~\cite{PU16}.
 \item \textbf{The challenge pool} (Section~\ref{sec:data}). On the pool, the one-sided class
-separates solved from unsolved problems exactly, and $159$ unsolved problems are AC-equivalent,
-up to an automorphism, to $\AK(3),\dots,\AK(10)$.
+separates solved from unsolved problems exactly, and $159$ unsolved problems are AC-equivalent
+to $\AK(3),\dots,\AK(10)$.
 \end{enumerate}
 
 \subsection*{Relation to prior work}
@@ -119,8 +120,8 @@ Shehper et al.~\cite[Thm.~B]{SMM24} prove that $\MS(1,w)$ is AC-trivial for all 
 $\MS(n,y^{-1}xyx^{-1})$ is AC-trivial for all $n$, and that for fixed $n$ the presentations
 $\MS(n,y^{-k}x^{-1}yxy)$, $k\in\Z$, are AC-equivalent to each other and to $\AK(n)$, the last step
 using $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$ from~\cite{MMS02}. In our language these are the case $n=1$
-of Theorem~\ref{thm:k1}, the class $(1,n)$ of Theorem~\ref{thm:onen}, and the class $(1,1)$ of
-Theorem~\ref{thm:ak}; Theorem~\ref{thm:classification} explains why all $\MS(n,y^{-k}x^{-1}yxy)$ are
+of Theorem~\ref{thm:k1}, the class $(n-1,1)$, which is the $\sigma$-image of the class of
+Theorem~\ref{thm:onen}, and the class $(1,1)$ of Theorem~\ref{thm:ak} (the last two for $n\ge2$); Theorem~\ref{thm:classification} explains why all $\MS(n,y^{-k}x^{-1}yxy)$ are
 equivalent (their exponent vectors are $(-k,1,1)$). The one-sided moves of Lemma~\ref{lem:onesided} are the ACM-moves of Panteleev and
 Ushakov~\cite{PU16}, who did not study Miller--Schupp classes. Fagan et al.~\cite[App.~F]{FTS26}
 reduce $550$ unsolved Miller--Schupp presentations with $n\le7$ to $261$ classes, without
@@ -141,9 +142,11 @@ $F/\ncl{r_j}$ is conjugate to the image of $r_i$ or of $r_i^{-1}$.
 \end{lemma}
 
 \begin{proof}
-Conjugate $r_j$ by a word $g$, multiply $r_i$ by $r_j^{\pm1}$, and conjugate $r_j$ back. This
-realises $r_i\mapsto r_i\cdot gr_j^{\pm1}g^{-1}$, so repeating it realises $r_i\mapsto r_ic$ for every
-$c\in\ncl{r_j}$. Conjugating and inverting $r_i$ are moves.
+The moves $r_i\mapsto g^{-1}r_ig\mapsto g^{-1}r_ig\,r_j^{\pm1}\mapsto r_i\,gr_j^{\pm1}g^{-1}$
+(conjugations of $r_i$ by letters and one multiplication) never change $r_j$. Repeating them realises
+$r_i\mapsto r_ic$ for every $c\in\ncl{r_j}$, and conjugating and inverting $r_i$ are moves. Conversely,
+every move that changes only $r_i$ preserves the image of $r_i$ in $F/\ncl{r_j}$ up to conjugacy and
+inversion.
 \end{proof}
 
 These are the \emph{ACM-moves} of Panteleev and Ushakov~\cite[\S1.2]{PU16}, who use conjugacy
@@ -240,8 +243,10 @@ can be moved across $x^{e_i}$.)
 
 \emph{(C) Collins' lemma.} If $u$ and $v$ are cyclically reduced, conjugate, and contain a stable
 letter, then they have the same number of stable letters, and $u=z^{-1}v^*z$ for a cyclic
-permutation $v^*$ of $v$ that ends in a stable letter and an element $z$ of an associated subgroup,
-in particular $z\in\langle y\rangle$.
+permutation $v^*$ of $v$ that ends in a stable letter and some $z\in\langle y\rangle$. (Collins'
+lemma~\cite[Thm.~IV.2.5]{LS77}, applied to the cyclic permutation of $u$ that ends in a stable letter,
+gives a conjugator in an associated subgroup; undoing that rotation of $u$ multiplies the conjugator
+by a power of $y$. We use only the weak form stated here.)
 
 \emph{Claim.} Two pinch-free words $x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ and
 $x^{e_1}y^{b_1}\cdots x^{e_k}y^{b_k}$ with the same pattern are equal in $G_0$ if and only if
@@ -260,7 +265,8 @@ $u=y^{-j}v^*y^{j}$. The word $y^{b_k-j}x^{e'_1}y^{b_1}\cdots x^{e'_k}y^{j}$ is p
 $u$. Reducing both words to normal form as in the claim does not change their stable letters, so
 by (N) $e'=e$, which proves (i), and the leading exponent satisfies $b_k-j\equiv0\pmod{p_1}$, say
 $b_k-j=sp_1$. Moving $y^{sp_1}$ across $x^{e_1}$ gives the pinch-free word with exponent vector
-$(b_1+sq_1,b_2,\dots,b_{k-1},b_k-sp_1)=b+su_1$, which is equal to $u$. By the claim
+$(b_1+sq_1,b_2,\dots,b_{k-1},b_k-sp_1)=b+su_1$, which is equal to $u$ (for $k=1$ both changes
+fall on the single coordinate, giving $b_1+s(q_1-p_1)$, again $b+su_1$). By the claim
 $a\equiv b+su_1\equiv b\pmod L$.
 
 (iii) The matrix with rows $u_i$ has diagonal $(q_i)$ and cyclic subdiagonal $(-p_i)$, so its
@@ -284,8 +290,9 @@ class with residues $(\alpha,\beta)$ to the one with residues $(n-\alpha,n+1-\be
 $\sigma(R(n,\alpha,\beta))$ is AC-equivalent to $R(n,n-\alpha,n+1-\beta)$. By Lemma~\ref{lem:aut},
 $\sigma$ preserves AC-triviality: an AC-sequence for $P$ gives one for $\sigma(P)$ by applying $\sigma$ to
 every term and then Nielsen moves. We do not claim that $P$ and $\sigma(P)$ are AC-equivalent. A class
-together with its image under $\sigma$ is called a \emph{$\sigma$-orbit}; for its two classes only the
-common AC-triviality status is claimed.
+together with its image under $\sigma$ (which may be the same class, as for every class with $k=1$)
+is called a \emph{$\sigma$-orbit}; for the classes of an orbit only the common AC-triviality status is
+claimed.
 \end{remark}
 
 \begin{theorem}\label{thm:k1}
@@ -414,10 +421,32 @@ As a statement, Theorem~\ref{thm:ak} is not new. $\AK(n)$ is AC-equivalent to
 $\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} (see also \cite[Prop.~5]{SMM24}), and the second relator
 $x^{-1}y^{-1}x^{-1}yxy$ of that presentation has pattern $(-1,-1,1)$ and exponent vector $(-1,1,1)$,
 so it lies in the class of $R(n,1,1)$. In the same way $\MS(n,y^{-k}x^{-1}yxy)$ has exponent vector
-$(-k,1,1)$ for every $k$, which recovers \cite[Thm.~6]{SMM24}. What $\varphi$ adds is a two-line proof. Moreover, Panteleev and Ushakov~\cite{PU16} prove that
-automorphism moves can be used together with AC-moves on $\AK(n)$, so $\varphi^{-1}(\AK(n))$ is
-AC-equivalent to $\AK(n)$; applying $\varphi^{-1}$ to the AC-sequence of Theorem~\ref{thm:ak} then shows
-that $R(n,1,1)$ is AC-equivalent to $\AK(n)$ itself, not only up to an automorphism.
+$(-k,1,1)$ for every $k$, which recovers \cite[Thm.~6]{SMM24}. What $\varphi$ adds is a two-line proof. Together with~\cite{MMS02} it gives more.
+
+\begin{corollary}\label{cor:akinv}
+Let $n\ge2$. Then $R(n,1,1)$ is AC-equivalent to $\AK(n)$, and the AC-equivalence class of $\AK(n)$ is
+invariant under $\Aut(F)$. Consequently, if $P$ is AC-equivalent to $\theta(R(n,1,1))$ for some
+$\theta\in\Aut(F)$, then $P$ is AC-equivalent to $\AK(n)$.
+\end{corollary}
+
+\begin{proof}
+Write $A=\AK(n)$, $R=R(n,1,1)$ and $\sim$ for AC-equivalence; applying an automorphism to every term
+of an AC-sequence gives an AC-sequence, so $P\sim Q$ implies $\theta(P)\sim\theta(Q)$. By~\cite{MMS02},
+$A\sim\MS(n,y^{-1}x^{-1}yxy)$, which lies in the one-sided class of $R$, so $R\sim A$ by
+Theorem~\ref{thm:classification}. Hence $\varphi(A)\sim\varphi(R)\sim A$ by Theorem~\ref{thm:ak}. Let $\tau$
+swap $x$ and $y$. It sends the braid relator to its inverse and $x^ny^{-(n+1)}$ to $y^nx^{-(n+1)}$, which
+in $B_3$ is the conjugate of $x^ny^{-(n+1)}$ by $\Delta=xyx$, because $\Delta x\Delta^{-1}=y$ and
+$\Delta y\Delta^{-1}=x$ there; so $\tau(A)\sim A$ by Lemma~\ref{lem:onesided}. Inner automorphisms
+conjugate both relators, which is a sequence of AC-moves. On $\Z^2$, $\varphi$ and $\tau$ induce
+$\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, which generate $\mathrm{GL}_2(\Z)$, and the
+kernel of $\Aut(F)\to\mathrm{GL}_2(\Z)$ consists of inner automorphisms (Nielsen). If $\theta(A)\sim A$ and
+$\theta'(A)\sim A$, then $\theta\theta'(A)\sim\theta(A)\sim A$; so $\theta(A)\sim A$ for every
+$\theta\in\Aut(F)$. Finally, $P\sim\theta(R)\sim\theta(A)\sim A$.
+\end{proof}
+
+This recovers the result of Panteleev and Ushakov~\cite{PU16} that automorphism moves may be used
+together with AC-moves on $\AK(n)$.
 For $n=3$, Carreras~\cite{Car26} certified by computer that the presentations with relators
 $(x^{-1}y^3xy^{-4},\ x^{-1}yx^2y)$ and $(x^{-1}y^3xy^{-4},\ x^{-1}y^{-1}x^2y^{-1})$ are AC-equivalent to
 $\AK(3)$ (they are denoted $\MS(3,yx^2y)$ and $\MS(3,y^{-1}x^2y^{-1})$ there, with a different
@@ -427,10 +456,12 @@ the first is $\sigma(R(3,1,1))$ in the same sense.
 
 \begin{remark}[AK-like families]
 This is an observation from the pool, not a theorem. Group the classes $R(n,\alpha,\beta)$ by the
-$\Aut(F)$-orbit of $x^{-2}y^{\alpha}xy^{\beta}$, as found by a bounded Whitehead search (the code is in
+$\Aut(F)$-orbit of the cyclic word $x^{-2}y^{\alpha}xy^{\beta}$ up to inversion, as found by a bounded
+Whitehead search (the code is in
 the team repository; apart from $(1,1)$, where $\varphi$ is explicit, the grouping is not certified
-here). For $(1,1)$ the first relator defines the trefoil group $B_3$, and the classes are solved for
-$n=2$ and unsolved for $n=3,\dots,10$. The shortest form found for $x^{-2}yxy^{2}$, the class $(1,2)$,
+here). For $(1,1)$ the second relator defines the trefoil group $B_3$ (after the change of generators
+$\varphi$), while the first defines $\BS(n,n+1)$; the classes are solved for $n=2$ and unsolved for
+$n=3,\dots,10$. The shortest form found for $x^{-2}yxy^{2}$, the class $(1,2)$,
 is also found for $(2,1)$; in the pool, $(1,2)$ is solved for $n=3$ and unsolved for $n=4,\dots,10$,
 and $(2,1)$ is solved for $n=4$ and unsolved for $n=5,\dots,10$. A closed form for $\varphi(r_0)$, as in
 Theorem~\ref{thm:ak}, would turn such a group of classes into a generalised Akbulut--Kirby family.
@@ -463,8 +494,10 @@ total & 7{,}443 & 2{,}672\\
 generators, rotation and inversion of relators, and their order.}
 \end{table}
 
-For each Miller--Schupp problem we computed its one-sided class
-(Theorem~\ref{thm:classification}(ii)) and its $\sigma$-orbit (Remark~\ref{rem:sigma}).
+The recogniser normalises each problem by a signed permutation of the generators and by rotating,
+inverting and reordering relators; statements about classes refer to the normalised presentations.
+For each Miller--Schupp problem we computed its one-sided class (Theorem~\ref{thm:classification}(ii))
+and its $\sigma$-orbit (Remark~\ref{rem:sigma}).
 
 \begin{table}[ht]
 \centering
@@ -485,12 +518,13 @@ $\sigma$-orbits).}
 
 \begin{proposition}[empirical]
 Each of the $1{,}536$ one-sided classes consists either only of solved or only of unsolved
-problems; hence so does each of the $993$ $\sigma$-orbits.
+problems. Each of the $993$ $\sigma$-orbits also does; this was checked separately.
 \end{proposition}
 
-Since the problems in a class are AC-equivalent (Theorem~\ref{thm:classification}(ii)), solving one
-problem of a class solves all of them by concatenating paths; the proposition says that the
-participants' searches respect this structure exactly. Theorem~\ref{thm:k1} explains all $355$
+Problems in the same one-sided class are AC-equivalent after the signed permutations of generators
+used to normalise them (Theorem~\ref{thm:classification}(ii)); in particular, by Lemma~\ref{lem:aut}, a
+trivialisation of one problem yields trivialisations of all problems in its class. The proposition
+says that the participants' searches respect this structure exactly. Theorem~\ref{thm:k1} explains all $355$
 problems of $x$-length $1$, and Theorems~\ref{thm:onen} and~\ref{thm:half} cover $30$ of the
 $84$ solved one-sided classes of $x$-length $3$ ($15$ of the $42$ solved $\sigma$-orbits, $364$ problems).
 
@@ -513,26 +547,27 @@ n & unsolved $\sigma$-orbits $(\alpha,\beta)$: number of problems\\
 \end{tabular}
 \caption{The $83$ $\sigma$-orbits of unsolved one-sided classes of $x$-length $3$ ($149$ classes,
 $524$ problems), each listed by the lexicographically smaller of $(\alpha,\beta)$ and
-$(n-\alpha,n+1-\beta)$. Each problem is AC-equivalent to $R(n,\alpha,\beta)$ or to
+$(n-\alpha,n+1-\beta)$. Each normalised problem is AC-equivalent to $R(n,\alpha,\beta)$ or to
 $R(n,n-\alpha,n+1-\beta)$, and these have the same AC-triviality status.}
 \end{table}
 
 The $\sigma$-orbits $(n,1,1)$ for $n=3,\dots,10$ contain $42+29+19+16+23+10+10+10=159$ unsolved
-problems: $78$ in the class of $R(n,1,1)$ and $81$ in its image under $\sigma$. By
-Theorem~\ref{thm:ak}, the former are AC-equivalent to $\varphi^{-1}(\AK(n))$ and the latter to
-$\sigma\varphi^{-1}(\AK(n))$; so all $159$ have the AC-triviality status of $\AK(n)$, and by the result of
-Panteleev and Ushakov on automorphism moves for $\AK(n)$~\cite{PU16} they are AC-equivalent to
-$\AK(n)$. For $n=2$ the $\sigma$-orbit $(2,1,1)$ contains $58$ problems, all solved, consistent with
+problems: $78$ in the class of $R(n,1,1)$ and $81$ in its image under $\sigma$. Each of them is AC-equivalent, after the signed permutation of generators used to normalise it,
+to $R(n,1,1)$ or to $R(n,n-1,n)$, and the latter is AC-equivalent to $\sigma(R(n,1,1))$
+(Remark~\ref{rem:sigma}). So each original problem is AC-equivalent to $\theta(R(n,1,1))$ for an
+automorphism $\theta$, and by Corollary~\ref{cor:akinv} all $159$ are AC-equivalent to $\AK(n)$. For $n=2$ the $\sigma$-orbit $(2,1,1)$ contains $58$ problems, all solved, consistent with
 $\AK(2)$ being AC-trivial.
 
 Finally, we tried the two-step method of Lemma~\ref{lem:twostep} on small representatives. For
 $x$-length $3$ we took one class from each $\sigma$-orbit and the representatives
 $x^{-1}y^ax^{-1}y^bxy^c$ with $b=\alpha+nt$, $c=\beta+(n+1)u$, $a=-b-c$, $|t|,|u|\le2$ (at most $25$); for
-$x$-length $5$, up to ten vectors with entries in $[-8,8]$ and sum $0$ in each class, smallest first.
-Representatives for which $G_1$ is not free-by-cyclic in the sense of the remark above were
-skipped, as were those with $|x_0^{-1}x_n|>400$ (resp.\ $300$) in the fibre basis. For each remaining
-representative, a best-first search for a twisted conjugator explored at most $4000$ (resp.\ $2500$)
-words of length at most $60$. The search found $7$ of the $42$ solved $\sigma$-orbits of $x$-length
+$x$-length $5$, up to ten vectors with entries in $[-8,8]$ and sum $0$ in each class, ordered by their
+largest absolute entry and then by the sum of absolute entries. Representatives for which $G_1$ is
+not free-by-cyclic in the sense of the remark above were skipped, as were those whose seed
+$x_0^{-1}x_n$ has length more than $400$ (resp.\ $300$) in the fibre basis. For each remaining
+representative, a best-first search over twisted conjugates of the seed removed at most $4000$
+(resp.\ $2500$) fibre words from its queue; new words were admitted only up to length $60$, the seed
+itself regardless of length. The search found $7$ of the $42$ solved $\sigma$-orbits of $x$-length
 $3$ (all of the form of Theorem~\ref{thm:half}), none of the $83$ unsolved ones, and none of the
 $666$ one-sided classes of $x$-length $5$. The logs record the hits and the totals, not the number
 of representatives that passed the filters. Since the search is bounded, this is evidence, not

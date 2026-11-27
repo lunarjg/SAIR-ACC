@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 def k3_classes(rows):
     cl = collections.defaultdict(lambda: [0, set()])
     for r in rows:
-        n, k, es, av = r['ms']['cls']
+        n, k, es, av = r['ms']['orbit']
         if k != 3:
             continue
         al, be = av[1] % n, av[2] % (n + 1)
@@ -30,19 +30,23 @@ def k3_classes(rows):
 
 def main(data, whitehead=False):
     rows = [r for r in json.load(open(os.path.join(data, 'pool.json')))['rows'] if 'ms' in r]
-    cl = collections.defaultdict(list)
-    for r in rows:
-        cl[json.dumps(r['ms']['cls'])].append(r)
-    byk = collections.defaultdict(lambda: [0, 0, 0, 0])
-    for k, v in cl.items():
-        kk = json.loads(k)[1]
-        u = v[0]['status'] == 'unsolved'
-        b = byk[kk]
-        b[1 if u else 0] += 1
-        b[3 if u else 2] += len(v)
-    print('k: [solved classes, unsolved classes, solved problems, unsolved problems]')
-    for k in sorted(byk):
-        print(' ', k, byk[k])
+    for field, name in (('cls', 'one-sided classes'), ('orbit', 'sigma-orbits')):
+        cl = collections.defaultdict(list)
+        for r in rows:
+            cl[json.dumps(r['ms'][field])].append(r)
+        byk = collections.defaultdict(lambda: [0, 0, 0, 0])
+        mixed = 0
+        for k, v in cl.items():
+            kk = json.loads(k)[1]
+            st = {r['status'] for r in v}
+            mixed += len(st) > 1
+            u = 'solved' not in st
+            b = byk[kk]
+            b[1 if u else 0] += 1
+            b[3 if u else 2] += len(v)
+        print(f'{name}: {len(cl)} ({mixed} mixed); k: [solved, unsolved, solved problems, unsolved problems]')
+        for k in sorted(byk):
+            print(' ', k, byk[k])
 
     k3 = k3_classes(rows)
     print('\nunsolved k=3 classes (alpha,beta):problems, per n')

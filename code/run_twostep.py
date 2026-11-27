@@ -28,7 +28,7 @@ def collect(rows, k):
             continue
         n = r['ms']['n']
         if k == 3:
-            _, _, es, av = r['ms']['cls']
+            _, _, es, av = r['ms']['orbit']
             key = (n, (-1, -1, 1), (0, av[1] % n, av[2] % (n + 1)))
         else:
             es, av = bs.pattern(bs.cyclic_reduce(n, bs.tokens('X' + r['ms']['w'])))

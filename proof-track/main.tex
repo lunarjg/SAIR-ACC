@@ -11,7 +11,6 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem*{mainthm}{Theorem}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
@@ -28,599 +27,427 @@
 \title[Miller--Schupp presentations and the Akbulut--Kirby family]{Miller--Schupp presentations, Baumslag--Solitar conjugacy,\\ and the Akbulut--Kirby family}
 \author{SAIR-ACC team}
 % TODO: author names
-\thanks{SAIR-ACC is the name of the authors' team; individual names will be added. Draft for the
-Proof Track (the track for written proofs) of the SAIR Andrews--Curtis Conjecture Challenge. Prepared with the
-assistance of an AI system (Claude); all proofs are written out in full and the computations are
-reproducible from the code in the team repository. Status: not yet independently checked.}
-\date{November 26, 2026}
+\thanks{SAIR-ACC is the authors' team; names will be added. Draft for the Proof Track of the SAIR
+Andrews--Curtis Conjecture Challenge, prepared with the assistance of an AI system (Claude). The
+computations are reproducible from the team repository. Not yet independently checked.}
+\date{November 27, 2026}
 
 \begin{document}
 
 \begin{abstract}
-The Andrews--Curtis (AC) conjecture asserts that every balanced presentation of the trivial group
-can be turned into the trivial presentation by \emph{AC-moves}: inverting a relator, multiplying it
-by another relator or its inverse, and conjugating it by a generator or its inverse. Presentations joined by such
-moves are \emph{AC-equivalent}; a presentation is \emph{AC-trivial} if it is AC-equivalent to the
-trivial one, and a sequence of moves from it to the trivial one is an \emph{AC-trivialisation}. We
-study the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$ of the trivial
-group ($n\ge1$, $w$ a word with exponent sum $0$ in $x$), which make up a third of the problems of the
-SAIR Andrews--Curtis Challenge. AC-moves that keep the first relator fixed can replace the second relator exactly by the
-words whose image in the Baumslag--Solitar group $\BS(n,n+1)$ is conjugate to its image or to the
-inverse of its image; we call the conjugacy class of its image, which has exponent sum $-1$ in $x$,
-the \emph{one-sided class} of $\MS(n,w)$. For fixed $n$ we classify one-sided classes by an
-invariant read off from a conjugate in which no subword $x^{-1}y^{tn}x$ or $xy^{t(n+1)}x^{-1}$ occurs,
-even read cyclically: the number $k$ of letters $x^{\pm1}$, and the signs of these letters together
-with the exponents of $y$ between them, up to a simultaneous cyclic rotation and, for the exponents,
-modulo a lattice of index $(n(n+1))^{(k-1)/2}$. We show that every class with $k=1$ is AC-trivial (extending the case $n=1$ due
-to Shehper et al.), that two infinite families of classes with $k=3$ are AC-trivial for all $n\ge2$,
-and that for $n\ge2$ the automorphism $x\mapsto xy$ carries
-$R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\ x^{-2}yxy}$ to a presentation AC-equivalent to the
-Akbulut--Kirby presentation $\AK(n)=\pres{x,y}{xyx=yxy,\ x^n=y^{n+1}}$. Combined with a result of
-Myasnikov, Myasnikov and Shpilrain, this shows that $R(n,1,1)$ itself is AC-equivalent to $\AK(n)$
-and that applying an automorphism of the free group to $\AK(n)$ does not change its AC-equivalence
-class. In the challenge a problem counts as solved once an AC-trivialisation of it has been
-accepted. In a public snapshot of the challenge, the Miller--Schupp problems (after normalising the
-generators and relators) of each one-sided class are either all solved or all unsolved ($1{,}536$
-classes), and $159$ unsolved problems are AC-equivalent to $\AK(3),\dots,\AK(10)$.
+For the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$ of the trivial
+group, Andrews--Curtis moves that fix the first relator act on the second through conjugacy in
+$\BS(n,n+1)$. We classify the resulting one-sided classes by an explicit invariant: a sign pattern
+and an exponent vector modulo a lattice of index $(n(n+1))^{(k-1)/2}$, where $k$ is the number of
+stable letters. All classes with $k=1$ and two infinite families with $k=3$ are AC-trivial. For
+$n\ge2$, the automorphism $x\mapsto xy$ carries a canonical representative $R(n,1,1)$ to a
+presentation AC-equivalent to the Akbulut--Kirby presentation $\AK(n)$. On the $3{,}363$
+Miller--Schupp problems of the SAIR Andrews--Curtis Challenge, each one-sided class is entirely
+solved or entirely unsolved, and, using a theorem of Myasnikov, Myasnikov and Shpilrain, $159$
+unsolved problems are AC-equivalent to $\AK(3),\dots,\AK(10)$.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-A presentation $\pres{x_1,\dots,x_m}{r_1,\dots,r_m}$ with as many relators as generators is
-\emph{balanced}, and $m$ is its \emph{rank}. Relators are elements of the free group
-$F(x_1,\dots,x_m)$, that is, freely reduced words; the \emph{length} of a relator is its number of
-letters, and the relators of a presentation are ordered.
-The \emph{AC-moves} change one relator and keep the others: (AC1) $r_i\mapsto r_i^{-1}$; (AC2)
-$r_i\mapsto r_ir_j^{\pm1}$ for some $j\neq i$; (AC3) $r_i\mapsto gr_ig^{-1}$ for some
-$g\in\{x_1^{\pm1},\dots,x_m^{\pm1}\}$. An \emph{AC-sequence} is a finite sequence of presentations,
-each obtained from the previous one by one AC-move, and its \emph{length} is the number of moves.
-Every AC-move can be undone by an AC-move, so being joined by an AC-sequence is an equivalence
-relation, \emph{AC-equivalence}, written $P\sim Q$. A presentation is \emph{AC-trivial} if it is
-AC-equivalent to the \emph{trivial presentation} $\pres{x_1,\dots,x_m}{x_1,\dots,x_m}$; an
-AC-sequence from it to the trivial presentation is an \emph{AC-trivialisation}. Whether or not a
-presentation is AC-trivial is its \emph{AC-triviality status}. A relation $u=v$ stands for the
-relator $u^{-1}v$ or $uv^{-1}$; the two differ by an inversion and a cyclic permutation, and a cyclic
-permutation is a conjugation, hence a composition of AC-moves (AC3). The Andrews--Curtis
+A presentation $\pres{x_1,\dots,x_m}{r_1,\dots,r_m}$ with as many relators (freely reduced words) as
+generators is \emph{balanced}, of \emph{rank} $m$. The \emph{AC-moves} replace one relator $r_i$ by
+$r_i^{-1}$, by $r_ir_j^{\pm1}$ ($j\neq i$), or by $gr_ig^{-1}$ with $g\in\{x_1^{\pm1},\dots,x_m^{\pm1}\}$.
+Each move can be undone, so presentations joined by an \emph{AC-sequence} (a finite sequence of
+moves; its \emph{length} is the number of moves) are \emph{AC-equivalent}, written $P\sim Q$. A
+presentation is \emph{AC-trivial} if it is AC-equivalent to $\pres{x_1,\dots,x_m}{x_1,\dots,x_m}$,
+and an AC-sequence to that presentation is an \emph{AC-trivialisation}. The Andrews--Curtis
 conjecture~\cite{AC65} asserts that every balanced presentation of the trivial group is AC-trivial.
+A relation $u=v$ stands for the relator $u^{-1}v$ or $uv^{-1}$; these differ by inversion and
+conjugation, which are compositions of AC-moves.
 
-In rank one the conjecture holds trivially, and the best-known potential counterexamples, including
-the Akbulut--Kirby presentations, have rank two. Every balanced presentation of the trivial group of
-rank two whose \emph{total relator length} (the sum of the lengths of the relators) is at most $12$
-is AC-trivial~\cite{MM03}, and at length $13$ every one is AC-trivial or AC-equivalent to
+The open core of the conjecture is rank two. Presentations of the trivial group of rank two with
+total relator length at most $12$ are AC-trivial~\cite{MM03}, and at length $13$ the only
+exception up to AC-equivalence is $\AK(3)$~\cite{HR03}, where
 \[
-\AK(3),\qquad \AK(n)=\pres{x,y}{xyx=yxy,\ x^n=y^{n+1}}
+\AK(n)=\pres{x,y}{xyx=yxy,\ x^n=y^{n+1}}
 \]
-\cite{HR03}. The Akbulut--Kirby presentations $\AK(n)$~\cite{AK85} are AC-trivial for
-$n=2$~\cite{Mya99}; for $n\ge3$ their AC-triviality status is open. Bridson~\cite[Thm.~A]{Bri15} constructs AC-trivial balanced presentations $P_n$ of the trivial
-group, of each rank at least $4$ and of total relator length $O(n)$, whose AC-trivialisations (for the version of the AC-moves used
-there) need at least $\Delta(\lfloor\log_2n\rfloor)$ moves, where $\Delta(0)=2$ and
-$\Delta(m+1)=2^{\Delta(m)}$. Lishak~\cite{Lis17} constructs two-generator, two-relator balanced
-presentations of the trivial group for which the number of relations needed to show that a
-generator is trivial grows faster than any fixed tower of exponentials in the total relator length.
-Such results suggest that bounded search alone cannot settle the question.
+are the Akbulut--Kirby presentations~\cite{AK85}; $\AK(2)$ is AC-trivial~\cite{Mya99}, and $\AK(n)$
+is open for $n\ge3$. Bridson~\cite{Bri15} (rank at least four) and Lishak~\cite{Lis17} (rank two)
+construct presentations of the trivial group whose proofs of triviality must be extremely long, so
+bounded search alone cannot settle the question.
 
-Miller and Schupp~\cite{MS99} showed that for every $n\ge1$ and every word $w$ with exponent sum
-$0$ in $x$ (the exponents of the letters $x^{\pm1}$ in $w$ add up to $0$),
+Miller and Schupp~\cite{MS99} showed that
 \[
 \MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}
 \]
-presents the trivial group. These presentations form a large part of the computational
-benchmarks of~\cite{SMM24,FTS26,Car26} and of the SAIR Andrews--Curtis Challenge~\cite{SAIR}. The
-challenge publishes a \emph{pool} of $10{,}115$ \emph{problems}, each a balanced presentation of the
-trivial group of rank two. A problem is \emph{solved} once a participant has submitted an
-AC-trivialisation of it that the official verifier (a program published with the problems that
-replays the moves) accepts, and \emph{unsolved} otherwise. After renaming and inverting generators
-and rotating, inverting and reordering relators (Section~\ref{sec:data}), $3{,}363$ problems of the
-pool are Miller--Schupp presentations.
+presents the trivial group for every $n\ge1$ and every word $w$ whose exponent sum in $x$ is $0$.
+These presentations are a main source of benchmarks~\cite{SMM24,FTS26,Car26}. In the SAIR
+Andrews--Curtis Challenge~\cite{SAIR}, $3{,}363$ of the $10{,}115$ \emph{problems} (presentations of
+the trivial group of rank two) have this form up to renaming generators and rotating relators
+(Section~\ref{sec:data}); a problem is \emph{solved} once an AC-trivialisation of it has been
+accepted by the official verifier.
 
-Throughout, $F=F(x,y)$, a presentation of rank two is written $\pres{x,y}{r_0,r_1}$ or $(r_0,r_1)$,
-and for $\theta\in\Aut(F)$ we write $\theta(P)$ for the presentation obtained from $P$ by applying
-$\theta$ to each relator. We write $\ncl{r}$ for the normal closure of $r$ in $F$. For $\MS(n,w)$ we
-put $r_0=x^{-1}y^nxy^{-(n+1)}$, $r_1=x^{-1}w$ and $G_0=F/\ncl{r_0}$, the Baumslag--Solitar group
-$\BS(n,n+1)=\pres{x,y}{x^{-1}y^nx=y^{n+1}}$. Our results are as follows; the terms are defined in
-Sections~\ref{sec:moves} and~\ref{sec:classes}.
-
-\begin{enumerate}[label=(\Alph*)]
-\item \textbf{Classification of one-sided classes} (Theorem~\ref{thm:classification}). AC-moves that
-never change $r_0$ can replace $r_1$ by exactly those words whose image in $\BS(n,n+1)$ is conjugate
-to the image of $r_1$ or of $r_1^{-1}$ (Lemma~\ref{lem:onesided}). The conjugacy class of the image
-of $r_1$ is the \emph{one-sided class} of $\MS(n,w)$ (Definition~\ref{def:onesided}). We describe it
-by a conjugate $x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ ($e_i=\pm1$) of $x^{-1}w$ that is cyclically
-reduced in the sense of Britton's lemma (Section~\ref{sec:classes}): its \emph{$x$-length} $k$ is an
-invariant, and the pair formed by its \emph{pattern} $(e_1,\dots,e_k)$ and its \emph{exponent vector}
-$(a_1,\dots,a_k)$ is determined up to a simultaneous cyclic rotation of both and, for a fixed pattern,
-translation of the vector by a lattice of index $(n(n+1))^{(k-1)/2}$. For $k=3$, after rotating the word so that its pattern is
-$(-1,-1,1)$, the class is determined by the \emph{residues} $(a_2\bmod n,\ a_3\bmod n+1)$, and every
-such $\MS(n,w)$ has the same one-sided class as exactly one of the \emph{canonical
-representatives}
+Throughout, $F=F(x,y)$, a presentation of rank two is written $(r_0,r_1)$, $\theta(P)$ is the result
+of applying $\theta\in\Aut(F)$ to both relators of $P$, and $\ncl{r}$ is the normal closure of $r$ in
+$F$. For $\MS(n,w)$ we put
 \[
-R(n,\alpha,\beta)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\ x^{-2}y^{\alpha}xy^{\beta}},\qquad
-1\le\alpha\le n-1,\ 1\le\beta\le n,
+r_0=x^{-1}y^nxy^{-(n+1)},\qquad r_1=x^{-1}w,\qquad G_0=F/\ncl{r_0}=\BS(n,n+1).
 \]
-and is AC-equivalent to it. We call the one-sided class of $R(n,\alpha,\beta)$ the \emph{class
-$(\alpha,\beta)$}. The automorphism $\sigma\colon x\mapsto x$, $y\mapsto y^{-1}$ of $F$ relates the
-classes $(\alpha,\beta)$ and $(n-\alpha,n+1-\beta)$ and preserves AC-triviality status
-(Remark~\ref{rem:sigma}).
-\item \textbf{AC-trivial families} (Theorems~\ref{thm:k1}, \ref{thm:onen}, \ref{thm:half}). If
-$k=1$, $\MS(n,w)$ is AC-trivial; for $n=1$ this says that every $\MS(1,w)$ is, which is due to
-Shehper et al.~\cite[Thm.~2]{SMM24}. For every $n\ge2$, $R(n,1,n)$ and
-$R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial; the first is equivalent to a theorem of
-Shehper et al., the second is new as far as we know.
-\item \textbf{$R(n,1,1)$ and $\AK(n)$} (Theorem~\ref{thm:ak}, Corollary~\ref{cor:akinv}). Let
-$n\ge2$. The automorphism $x\mapsto xy$, $y\mapsto y$ carries $R(n,1,1)$ to a presentation AC-equivalent to
-$\AK(n)$, by a short explicit calculation; so the two have the same AC-triviality status. That
-$R(n,1,1)$ is AC-equivalent to $\AK(n)$ itself follows from (A) and the known equivalence
-$\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02}. Together these show that $\theta(\AK(n))\sim\AK(n)$
-for every automorphism $\theta$ of $F$, recovering a result of Panteleev and Ushakov~\cite{PU16}.
-\item \textbf{The challenge pool} (Section~\ref{sec:data}). On the Miller--Schupp problems of the pool, the
-problems of each one-sided class are either all solved or all unsolved, and $159$ unsolved problems are AC-equivalent
-to $\AK(3),\dots,\AK(10)$.
+
+\subsection*{Results}
+AC-moves that keep $r_0$ fixed can replace $r_1$ by exactly the words whose image in $G_0$ is
+conjugate to that of $r_1^{\pm1}$ (Lemma~\ref{lem:onesided}). We call the conjugacy class of the
+image of $r_1$ the \emph{one-sided class} of $\MS(n,w)$.
+\begin{enumerate}[label=(\Alph*)]
+\item \emph{Classification} (Theorem~\ref{thm:classification}). By Britton's lemma the image of $r_1$
+is conjugate to a cyclically reduced word $x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$. The one-sided class
+is determined by $k$, the signs $(e_i)$ and the exponents $(a_i)$ modulo an explicit lattice of index
+$(n(n+1))^{(k-1)/2}$, up to rotation. For $k=3$ every class contains exactly one
+\[
+R(n,\alpha,\beta)=\pres{x,y}{r_0,\ x^{-2}y^{\alpha}xy^{\beta}},\qquad 1\le\alpha\le n-1,\ 1\le\beta\le n.
+\]
+\item \emph{AC-trivial families}. Every class with $k=1$ is AC-trivial (Theorem~\ref{thm:k1}). For
+$n\ge2$, $R(n,1,n)$ and $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial
+(Theorems~\ref{thm:onen} and~\ref{thm:half}).
+\item \emph{Akbulut--Kirby} (Theorem~\ref{thm:ak}, Corollary~\ref{cor:akinv}). For $n\ge2$, the
+automorphism $x\mapsto xy$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. With
+$\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} this gives $R(n,1,1)\sim\AK(n)$ and
+$\theta(\AK(n))\sim\AK(n)$ for every $\theta\in\Aut(F)$.
+\item \emph{The challenge} (Section~\ref{sec:data}). Each one-sided class of problems is entirely
+solved or entirely unsolved, and $159$ unsolved problems are AC-equivalent to
+$\AK(3),\dots,\AK(10)$.
 \end{enumerate}
 
-\subsection*{Relation to prior work}
-Shehper et al.~\cite[Thm.~B]{SMM24} prove that $\MS(1,w)$ is AC-trivial for all $w$, that
-$\MS(n,y^{-1}xyx^{-1})$ is AC-trivial for all $n$, and that for fixed $n$ the presentations
-$\MS(n,y^{-k}x^{-1}yxy)$, $k\in\Z$, are AC-equivalent to each other and to $\AK(n)$, the last step
-using $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$ from~\cite{MMS02}. In our language these are the case $n=1$
-of Theorem~\ref{thm:k1}, the class $(n-1,1)$, which is the $\sigma$-image of the class of
-Theorem~\ref{thm:onen}, and the class $(1,1)$ of Theorem~\ref{thm:ak} (the last two for $n\ge2$); Theorem~\ref{thm:classification} explains why all $\MS(n,y^{-k}x^{-1}yxy)$ are
-equivalent (their exponent vectors are $(-k,1,1)$). The moves of Lemma~\ref{lem:onesided}, which change
-one relator and keep the other fixed, are the ACM-moves of Panteleev and Ushakov~\cite{PU16}, who did
-not study Miller--Schupp classes. Fagan et al.~\cite[App.~F]{FTS26}
-reduce $550$ unsolved Miller--Schupp presentations with $n\le7$ to $261$ classes, without
-describing an invariant. As far as we can tell, the classification through conjugacy in $\BS(n,n+1)$
-(Theorem~\ref{thm:classification}), Theorem~\ref{thm:k1} for $n\ge2$, Theorem~\ref{thm:half} and the
-statements about the challenge pool are new.
+\subsection*{Prior work}
+Shehper et al.~\cite[Thm.~B]{SMM24} prove that every $\MS(1,w)$ and every $\MS(n,y^{-1}xyx^{-1})$ is
+AC-trivial, and, using~\cite{MMS02}, that the $\MS(n,y^{-k}x^{-1}yxy)$, $k\in\Z$, are AC-equivalent to
+$\AK(n)$. In our terms these are Theorem~\ref{thm:k1} for $n=1$, the image of the class of
+Theorem~\ref{thm:onen} under $y\mapsto y^{-1}$, and the class of Theorem~\ref{thm:ak}. The moves of
+Lemma~\ref{lem:onesided} are the ACM-moves of Panteleev and Ushakov~\cite{PU16}, who also showed
+that $\theta(\AK(n))\sim\AK(n)$. Fagan et al.~\cite[App.~F]{FTS26} group $550$ unsolved
+Miller--Schupp presentations with $n\le7$ into $261$ classes, without an invariant. As far as we
+know, Theorem~\ref{thm:classification}, Theorem~\ref{thm:k1} for $n\ge2$, Theorem~\ref{thm:half} and
+the results of Section~\ref{sec:data} are new.
 
 \section{Moves that keep one relator fixed}\label{sec:moves}
 
-In rank two the AC-moves of the introduction are exactly the moves allowed in the challenge:
-inversion $r_i\mapsto r_i^{-1}$, right multiplication $r_i\mapsto r_ir_j^{\pm1}$ ($j\neq i$), and
-conjugation of $r_i$ by $x^{\pm1}$ or $y^{\pm1}$. Left multiplication is a composition of these
-($r_jr_i=(r_i^{-1}r_j^{-1})^{-1}$), and conjugation by any word is a composition of conjugations by
-letters. For $\theta\in\Aut(F)$ and $P=(r_0,r_1)$ we write $\theta(P)=(\theta(r_0),\theta(r_1))$;
-Panteleev and Ushakov~\cite{PU16} call the replacement of $P$ by $\theta(P)$ an \emph{automorphism
-move}. An element of $F$ is \emph{primitive} if it belongs to a basis of $F$.
+In rank two the AC-moves are the moves allowed in the challenge. Left multiplication
+$r_i\mapsto r_jr_i=(r_i^{-1}r_j^{-1})^{-1}$ and conjugation by any word are compositions of
+AC-moves. An element of $F$ is \emph{primitive} if it belongs to a basis of $F$.
 
 \begin{lemma}[one-sided moves]\label{lem:onesided}
-Let $\{i,j\}=\{0,1\}$. By AC-moves that change only $r_i$ (so that $r_j$ stays fixed at every step)
-one can turn $r_i$ into a word $r_i'$ if and only if the image of $r_i'$ in $F/\ncl{r_j}$ is conjugate
-to the image of $r_i$ or of $r_i^{-1}$.
+Let $\{i,j\}=\{0,1\}$. AC-moves that change only $r_i$ can turn $r_i$ into $r_i'$ if and only if the
+image of $r_i'$ in $F/\ncl{r_j}$ is conjugate to the image of $r_i$ or of $r_i^{-1}$.
 \end{lemma}
 
 \begin{proof}
-The moves $r_i\mapsto g^{-1}r_ig\mapsto g^{-1}r_ig\,r_j^{\pm1}\mapsto r_i\,gr_j^{\pm1}g^{-1}$
-(conjugations of $r_i$ by letters and one multiplication) never change $r_j$. Repeating them realises
-$r_i\mapsto r_ic$ for every $c\in\ncl{r_j}$, and conjugating and inverting $r_i$ are moves. Conversely,
-every move that changes only $r_i$ preserves the image of $r_i$ in $F/\ncl{r_j}$ up to conjugacy and
-inversion.
+The moves $r_i\mapsto g^{-1}r_ig\mapsto g^{-1}r_igr_j^{\pm1}\mapsto r_i\,gr_j^{\pm1}g^{-1}$ fix $r_j$
+and realise $r_i\mapsto r_ic$ for every $c\in\ncl{r_j}$; conjugation and inversion of $r_i$ are moves.
+Conversely, each move on $r_i$ preserves its image in $F/\ncl{r_j}$ up to conjugacy and inversion.
 \end{proof}
-
-These are the \emph{ACM-moves} of Panteleev and Ushakov~\cite[\S1.2]{PU16}, who use conjugacy
-search in one-relator groups to look for AC-trivialisations.
 
 \begin{lemma}[automorphisms]\label{lem:aut}
-Let $\varphi\in\Aut(F)$. If $P=(r_0,r_1)$ is AC-trivial, so is $\varphi(P)$.
+If $P$ is AC-trivial and $\varphi\in\Aut(F)$, then $\varphi(P)$ is AC-trivial.
 \end{lemma}
 
 \begin{proof}
-Apply $\varphi$ to every term of an AC-trivialisation of $P$. Inversions and multiplications go to
-moves of the same kind, and a conjugation by a letter $g$ goes to the conjugation by the word
-$\varphi(g)$, which we expand into conjugations by its letters. This gives an AC-sequence from $(\varphi(r_0),\varphi(r_1))$ to
-$(\varphi(x),\varphi(y))$. This pair is a basis of $F$, and bases are connected by elementary
-Nielsen transformations (exchanging the two elements of a basis, inverting one of them, or
-multiplying one by the other or its inverse), each of which is a composition of AC-moves; for
-instance a swap is
-$(u,v)\mapsto(uv,v)\mapsto(uv,u^{-1})\mapsto(uvu^{-1},u^{-1})\mapsto(v,u^{-1})\mapsto(v,u)$.
+Apply $\varphi$ to each term of an AC-trivialisation of $P$, expanding each conjugation by
+$\varphi(g)$ into conjugations by letters. This is an AC-sequence from $\varphi(P)$ to
+$(\varphi(x),\varphi(y))$, a basis of $F$. Any two bases are joined by elementary Nielsen
+transformations (swapping, inverting, or multiplying one element by the other or its inverse),
+and each of these is a composition of AC-moves; for instance the swap is
+\[
+(u,v)\mapsto(uv,v)\mapsto(uv,u^{-1})\mapsto(uvu^{-1},u^{-1})\mapsto(v,u^{-1})\mapsto(v,u).
+\]
+Since the swap works for any $u,v$, the order of the relators does not affect AC-equivalence.
 \end{proof}
 
-The displayed swap uses only AC-moves and works for arbitrary words $u,v$, so
-$(r_0,r_1)\sim(r_1,r_0)$: the order of the relators does not affect AC-equivalence.
-
 \begin{lemma}[primitive relator]\label{lem:primitive}
-If $\pres{x,y}{r_0,r_1}$ presents the trivial group and $r_0$ or $r_1$ is primitive in $F$, the
-presentation is AC-trivial.
+If $(r_0,r_1)$ presents the trivial group and $r_0$ or $r_1$ is primitive, it is AC-trivial.
 \end{lemma}
 
 \begin{proof}
-Swapping the relators by the sequence in the proof of Lemma~\ref{lem:aut} if necessary, we may
-assume that $r_1$ is primitive. Choose $\psi\in\Aut(F)$ with $\psi(r_1)=x$; by Lemma~\ref{lem:aut}
-applied to $\psi^{-1}$ it suffices to show that $(\psi(r_0),x)$ is AC-trivial, and $\psi(r_0)$ and $x$
-again present the trivial group. So we may assume $r_1=x$. The image of $r_0$ then generates
-$F/\ncl{x}\cong\Z=\langle y\rangle$, so $r_0\in y^{\pm1}\ncl{x}$. By Lemma~\ref{lem:onesided}, $r_0$ can
-be replaced by $y^{\pm1}$; an inversion if needed gives $(y,x)$, and the swap gives $(x,y)$.
+After a swap, $r_1$ is primitive. Choose $\psi\in\Aut(F)$ with $\psi(r_1)=x$; by
+Lemma~\ref{lem:aut} for $\psi^{-1}$ it suffices to treat $(\psi(r_0),x)$, which again presents the
+trivial group. So let $r_1=x$. The image of $r_0$ generates $F/\ncl{x}=\langle y\rangle\cong\Z$, so
+$r_0\in y^{\pm1}\ncl{x}$; by Lemma~\ref{lem:onesided} we can replace $r_0$ by $y^{\pm1}$, and an
+inversion and a swap give $(x,y)$.
 \end{proof}
 
 \section{One-sided classes in \texorpdfstring{$\BS(n,n+1)$}{BS(n,n+1)}}\label{sec:classes}
 
-\subsection{Setting}
-$G_0=\BS(n,n+1)$ is the HNN extension of $\langle y\rangle\cong\Z$ with stable letter $x$ and
-$x^{-1}y^nx=y^{n+1}$. We consider words $x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ with $e_i=\pm1$ and
-$a_i\in\Z$. A \emph{pinch} is a subword $x^{-1}y^{a}x$ with $n\mid a$ or $xy^{a}x^{-1}$ with
-$(n+1)\mid a$. A word is \emph{pinch-free} if it contains no pinch, and \emph{cyclically reduced} if
-it contains no pinch even when read cyclically, that is, also counting the subword that runs from
-its last letter $x^{\pm1}$ back to its first. A pinch can be removed with
-$x^{-1}y^{tn}x=y^{t(n+1)}$ or $xy^{t(n+1)}x^{-1}=y^{tn}$; by Britton's lemma~\cite[\S IV.2]{LS77}, a
-pinch-free word with $k\ge1$ is nontrivial in $G_0$. Removing pinches and rotating shows that every
-element of $G_0$ is conjugate to a power of $y$ or to a cyclically reduced word with $k\ge1$.
+$G_0$ is an HNN extension of $\langle y\rangle$ with stable letter $x$. A \emph{pinch} is a subword
+$x^{-1}y^ax$ with $n\mid a$ or $xy^ax^{-1}$ with $(n+1)\mid a$. A word
+$x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ ($k\ge1$, $e_i=\pm1$) is \emph{pinch-free} if it has no pinch,
+and \emph{cyclically reduced} if it has none even when read cyclically. Removing pinches with
+$x^{-1}y^{tn}x=y^{t(n+1)}$ and $xy^{t(n+1)}x^{-1}=y^{tn}$ and rotating, every element of $G_0$ that is
+not conjugate to a power of $y$ is conjugate to a cyclically reduced word.
 
 \begin{definition}\label{def:onesided}
-Let $g\in G_0$ be the image of $r_1=x^{-1}w$, which has exponent sum $-1$ in $x$.
+Let $g\in G_0$ be the image of $r_1$; it has exponent sum $-1$ in $x$.
 \begin{enumerate}[label=(\alph*)]
-\item The \emph{one-sided class} of $\MS(n,w)$ is the conjugacy class $C$ of $g$ in $G_0$. A word
-$r\in F$ \emph{lies in} $C$ if the image of $r$ or of $r^{-1}$ in $G_0$ belongs to $C$, and a
-presentation $(r_0,r)$ lies in $C$, or has one-sided class $C$, if $r$ does.
-\item For a cyclically reduced word $v=x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ with $k\ge1$, the integer
-$k$ is its \emph{$x$-length}, $(e_1,\dots,e_k)$ its \emph{pattern} and $(a_1,\dots,a_k)\in\Z^k$ its
-\emph{exponent vector}. The $x$-length of $g$, and of $\MS(n,w)$, is that of any cyclically reduced
-word conjugate to $g$; a pattern and an exponent vector of $g$ are those of such a word. By
-Theorem~\ref{thm:classification}, the $x$-length does not depend on the choice of the word, and the
-pair (pattern, exponent vector) is determined up to a simultaneous cyclic rotation of both and, for
-a fixed pattern, translation of the vector by the lattice $L$ defined in Section~\ref{sec:lattice}.
-\item If $v$ has $x$-length $3$ and pattern $(-1,-1,1)$, its \emph{residues} are
-$(a_2\bmod n,\ a_3\bmod n+1)$, taken in $\{0,\dots,n-1\}\times\{0,\dots,n\}$. The residues of a
-presentation $(r_0,r)$ that lies in a one-sided class of $x$-length $3$ are those of a cyclically
-reduced word conjugate in $G_0$ to the image of $r$ or $r^{-1}$ that has $x$-exponent sum $-1$,
-rotated to have pattern $(-1,-1,1)$; by Theorem~\ref{thm:classification}(iv) they do not depend on
-the choices.
+\item The \emph{one-sided class} of $\MS(n,w)$ is the conjugacy class $C$ of $g$. A word $r$, or a
+presentation $(r_0,r)$, \emph{lies in} $C$ if the image of $r$ or of $r^{-1}$ is in $C$.
+\item If $v=x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ is cyclically reduced and conjugate to $g$, then $k$ is
+the \emph{$x$-length}, $e=(e_i)$ the \emph{pattern} and $a=(a_i)\in\Z^k$ the \emph{exponent vector}.
+\item If $k=3$ and $e=(-1,-1,1)$, the \emph{residues} are $(a_2\bmod n,\ a_3\bmod n+1)$.
 \end{enumerate}
 \end{definition}
 
-Since the image $g$ of $r_1$ has $x$-exponent sum $-1$, its pattern has $(k+1)/2$ entries $-1$ and
-$(k-1)/2$ entries $+1$, where $k$ is its $x$-length; in particular $k$ is odd. By
-Lemma~\ref{lem:onesided}, the presentations reachable from $\MS(n,w)$ by AC-moves that keep $r_0$
-fixed at every step are exactly the presentations $(r_0,r)$ that lie in the one-sided class of
-$\MS(n,w)$. Since the $x$-exponent sum is a homomorphism $G_0\to\Z$, at most one of the images of $r$
-and $r^{-1}$ belongs to the class.
+By Theorem~\ref{thm:classification}, $k$ depends only on $C$, the pair $(e,a)$ is determined up to a
+simultaneous rotation and, for fixed $e$, translation of $a$ by the lattice $L$ below, and for $k=3$
+the residues depend only on $C$. As $g$ has $x$-exponent sum $-1$, $e$ has $(k+1)/2$ entries $-1$ and
+$(k-1)/2$ entries $+1$, so $k$ is odd. By Lemma~\ref{lem:onesided}, the presentations reachable from
+$\MS(n,w)$ by moves that fix $r_0$ are exactly the $(r_0,r)$ that lie in $C$.
 
 \subsection{The exponent lattice}\label{sec:lattice}
-For a pattern $(e_1,\dots,e_k)$ put $(p_i,q_i)=(n+1,n)$ if $e_i=-1$ and $(p_i,q_i)=(n,n+1)$ if
-$e_i=+1$, and let $u_i=-p_i\,\mathbf f_{i-1}+q_i\,\mathbf f_i\in\Z^k$, where $\mathbf f_1,\dots,\mathbf f_k$ is the
-standard basis and indices are taken mod $k$ (for $k=1$ this reads $u_1=(q_1-p_1)\mathbf f_1$). Let
-$L\subset\Z^k$ be the lattice spanned by $u_1,\dots,u_k$, and $L_0\subseteq L$ the sublattice spanned
-by $u_2,\dots,u_k$.
+For a pattern $e$ put $(p_i,q_i)=(n+1,n)$ if $e_i=-1$ and $(p_i,q_i)=(n,n+1)$ if $e_i=+1$, and let
+$u_i=-p_i\mathbf f_{i-1}+q_i\mathbf f_i\in\Z^k$, with $\mathbf f_1,\dots,\mathbf f_k$ the standard basis
+and indices mod $k$ (for $k=1$, $u_1=(q_1-p_1)\mathbf f_1$). Let $L$ be the lattice spanned by
+$u_1,\dots,u_k$ and $L_0\subseteq L$ the one spanned by $u_2,\dots,u_k$.
 
 \begin{lemma}\label{lem:lattice}
 Adding $u_i$ to the exponent vector does not change the conjugacy class in $G_0$.
 \end{lemma}
 
 \begin{proof}
-For $i\ge2$, adding $u_i$ rewrites $y^{a_{i-1}}x^{e_i}y^{a_i}$ using
-$y^{n+1}x^{-1}=x^{-1}y^{n}$ (if $e_i=-1$) or $y^{n}x=xy^{n+1}$ (if $e_i=+1$), which hold in $G_0$.
-For $i=1$ the same identity is applied across the end of the cyclic word, which amounts to
-conjugating by a power of $y$.
+For $i\ge2$ this rewrites $y^{a_{i-1}}x^{e_i}y^{a_i}$ by $y^{n+1}x^{-1}=x^{-1}y^n$ or $y^nx=xy^{n+1}$.
+For $i=1$ the same identity is applied across the end of the word, which is a conjugation by a power
+of $y$.
 \end{proof}
 
 \begin{theorem}\label{thm:classification}
 \begin{enumerate}[label=(\roman*)]
-\item The $x$-length and the pattern up to cyclic rotation are invariants of the one-sided class.
-\item Two Miller--Schupp presentations with the same $n$ and $x$-length $k\ge1$ have the same
-one-sided class if and only if, after a rotation of the cyclically reduced word of one of them, their
-patterns agree and their exponent vectors are congruent modulo $L$. Presentations with the same
-one-sided class are AC-equivalent.
-\item $|\Z^k/L|=(n(n+1))^{(k-1)/2}$. Hence for fixed $n$ and $k$ there are finitely many
-classes with a given pattern.
-\item For $k=3$ the pattern is $(-1,-1,1)$ up to rotation, the map $(a_1,a_2,a_3)\mapsto(a_2\bmod n,\
-a_3\bmod n+1)$ induces an isomorphism $\Z^3/L\cong\Z/n\times\Z/(n+1)$, and a word with this
-pattern is cyclically reduced if and only if both residues are nonzero. Consequently every
-$\MS(n,w)$ of $x$-length $3$ has the same one-sided class as exactly one $R(n,\alpha,\beta)$ with
-$1\le\alpha\le n-1$, $1\le\beta\le n$, and is AC-equivalent to it.
+\item The $x$-length and the pattern up to rotation are invariants of the one-sided class.
+\item Two Miller--Schupp presentations with the same $n$ and $x$-length have the same one-sided
+class if and only if, after rotating the cyclically reduced word of one of them, the patterns agree
+and the exponent vectors are congruent modulo $L$. Presentations with the same one-sided class are
+AC-equivalent.
+\item $|\Z^k/L|=(n(n+1))^{(k-1)/2}$; so for fixed $n$ and $k$ there are finitely many classes.
+\item For $k=3$ the pattern is $(-1,-1,1)$ up to rotation, the residue map induces
+$\Z^3/L\cong\Z/n\times\Z/(n+1)$, and a word with this pattern is cyclically reduced if and only if
+both residues are nonzero. Hence each one-sided class with $k=3$ contains exactly one
+$R(n,\alpha,\beta)$, $1\le\alpha\le n-1$, $1\le\beta\le n$, and its presentations are AC-equivalent
+to it.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-We use two standard facts about the HNN extension $G_0$, see~\cite[\S IV.2]{LS77}.
+We use two standard facts about HNN extensions~\cite[\S IV.2]{LS77}.
 
-\emph{(N) Normal forms.} Every element of $G_0$ has a unique expression
-$y^{c_0}x^{e_1}y^{c_1}\cdots x^{e_k}y^{c_k}$ without pinches in which $0\le c_{i-1}<p_i$ for
-$1\le i\le k$, with $p_i$ as above for the pattern $(e_1,\dots,e_k)$. (These are the normal forms for
-the right coset representatives $y^{c}$, $0\le c<p_i$, of the subgroup $\langle y^{p_i}\rangle$ that
-can be moved across $x^{e_i}$.)
+\emph{(N) Normal forms.} Each element of $G_0$ has a unique pinch-free expression
+$y^{c_0}x^{e_1}y^{c_1}\cdots x^{e_k}y^{c_k}$ with $0\le c_{i-1}<p_i$ for $1\le i\le k$ (coset
+representatives of $\langle y^{p_i}\rangle$, the subgroup that moves across $x^{e_i}$).
 
-\emph{(C) Collins' lemma.} If $u$ and $v$ are cyclically reduced, conjugate, and contain a stable
-letter, then they have the same number of stable letters, and $u=z^{-1}v^*z$ for a cyclic
-permutation $v^*$ of $v$ that ends in a stable letter and some $z\in\langle y\rangle$. (To obtain this from Collins'
-lemma~\cite[Thm.~IV.2.5]{LS77}, rotate $u$ so that it ends in a stable letter; the lemma then gives a
-cyclic permutation of $v$ ending in a stable letter and a conjugator in an associated subgroup.
-Undoing the rotation of $u$, and moving a trailing power of $y$ of the chosen permutation of $v$ to
-the front if there is one, only multiplies the conjugator by powers of $y$. We use only the weak form
-stated here.)
+\emph{(C) Collins' lemma, weak form.} If $u,v$ are cyclically reduced, conjugate and contain a stable
+letter, they have the same number of stable letters, and $u=z^{-1}v^*z$ for some $z\in\langle y\rangle$
+and some cyclic permutation $v^*$ of $v$ ending in a stable letter. (Apply~\cite[Thm.~IV.2.5]{LS77}
+to a rotation of $u$ ending in a stable letter; undoing that rotation, and moving a trailing power
+of $y$ of $v^*$ to the front, multiplies the conjugator by powers of $y$.)
 
-\emph{Claim.} Two pinch-free words $x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ and
-$x^{e_1}y^{b_1}\cdots x^{e_k}y^{b_k}$ with the same pattern are equal in $G_0$ if and only if
-$a-b\in L_0$. Adding $u_i$ with $i\ge2$ applies a relation, as in Lemma~\ref{lem:lattice}.
-Conversely, for $i=1,\dots,k-1$ in turn write the current $i$-th exponent as $t_ip_{i+1}+c_i$ with
-$0\le c_i<p_{i+1}$ and move $y^{t_ip_{i+1}}$ across $x^{e_{i+1}}$; this adds $t_iu_{i+1}$, keeps the word
-pinch-free, and ends in the normal form (N). So each word is congruent modulo $L_0$ to the vector of
-its normal form, and equal words have the same normal form.
+\emph{Claim.} Two pinch-free words with pattern $e$ and exponent vectors $a,b$ are equal in $G_0$ if
+and only if $a-b\in L_0$. Adding $u_i$, $i\ge2$, applies a relation. Conversely, for
+$i=1,\dots,k-1$ write the current $i$-th exponent as $t_ip_{i+1}+c_i$ with $0\le c_i<p_{i+1}$ and move
+$y^{t_ip_{i+1}}$ across $x^{e_{i+1}}$. This adds $t_iu_{i+1}$, keeps the word pinch-free and ends in
+the form (N); equal words have the same normal form.
 
 (i), (ii). If the patterns agree after a rotation (a conjugation) and the vectors are congruent
-modulo $L$, the second relators have conjugate images by Lemma~\ref{lem:lattice}, and
-Lemma~\ref{lem:onesided} gives AC-equivalence. Conversely, let $u=x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$
-and $v$ be cyclically reduced conjugate representatives of the two classes. By (C), $v$ has $k$ stable
-letters, and after rotating $v$ we can write $v^*=y^{b_k}x^{e'_1}y^{b_1}\cdots y^{b_{k-1}}x^{e'_k}$ and
-$u=y^{-j}v^*y^{j}$. The word $y^{b_k-j}x^{e'_1}y^{b_1}\cdots x^{e'_k}y^{j}$ is pinch-free and equal to
-$u$. Reducing both words to normal form as in the claim does not change their stable letters, so
-by (N) $e'=e$, which proves (i), and the leading exponent satisfies $b_k-j\equiv0\pmod{p_1}$, say
-$b_k-j=sp_1$. Moving $y^{sp_1}$ across $x^{e_1}$ gives the pinch-free word with exponent vector
-$(b_1+sq_1,b_2,\dots,b_{k-1},b_k-sp_1)=b+su_1$, which is equal to $u$ (for $k=1$ both changes
-fall on the single coordinate, giving $b_1+s(q_1-p_1)$, again $b+su_1$). By the claim
+modulo $L$, the images are conjugate by Lemma~\ref{lem:lattice}, and Lemma~\ref{lem:onesided} gives
+AC-equivalence. Conversely, let $u=x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ and $v$ be cyclically reduced
+representatives of the same class. By (C), $v$ has $k$ stable letters, and after rotating $v$ we have
+$v^*=y^{b_k}x^{e'_1}y^{b_1}\cdots y^{b_{k-1}}x^{e'_k}$ and $u=y^{-j}v^*y^j$. The pinch-free word
+$y^{b_k-j}x^{e'_1}y^{b_1}\cdots x^{e'_k}y^{j}$ equals $u$, and reducing both to the form (N) as in the
+claim keeps their stable letters, so $e'=e$, proving (i), and $b_k-j=sp_1$ for some $s$. Moving
+$y^{sp_1}$ across $x^{e_1}$ gives a pinch-free word equal to $u$ with vector
+$(b_1+sq_1,b_2,\dots,b_{k-1},b_k-sp_1)=b+su_1$ (for $k=1$, $b_1+s(q_1-p_1)$). By the claim,
 $a\equiv b+su_1\equiv b\pmod L$.
 
-(iii) The matrix with rows $u_i$ has diagonal $(q_i)$ and cyclic subdiagonal $(-p_i)$, so its
-determinant is $\prod q_i-\prod p_i$ up to sign. With $(k+1)/2$ entries $-1$ in the pattern this is
-\[
-n^{\frac{k+1}{2}}(n+1)^{\frac{k-1}{2}}-(n+1)^{\frac{k+1}{2}}n^{\frac{k-1}{2}}=-(n(n+1))^{\frac{k-1}{2}}.
-\]
+(iii) The matrix with rows $u_i$ has diagonal $(q_i)$ and cyclic subdiagonal $(-p_i)$, so up to sign
+its determinant is $\prod q_i-\prod p_i
+=n^{\frac{k+1}{2}}(n+1)^{\frac{k-1}{2}}-(n+1)^{\frac{k+1}{2}}n^{\frac{k-1}{2}}
+=-(n(n+1))^{\frac{k-1}{2}}$.
 
-(iv) The only cyclic arrangement of two $-1$'s and one $+1$ is $(-1,-1,1)$. Here
-$u_1=(n,0,-(n+1))$, $u_2=(-(n+1),n,0)$, $u_3=(0,-n,n+1)$, all in the kernel of the map, which is
-onto a group of order $n(n+1)=|\Z^3/L|$. In $x^{-1}y^{a_1}x^{-1}y^{a_2}xy^{a_3}$ the only possible
-pinches are $x^{-1}y^{a_2}x$ and, cyclically, $xy^{a_3}x^{-1}$. Finally the vector
-$(0,\alpha,\beta)$ represents the residues $(\alpha,\beta)$, so by (ii) the presentation is
-AC-equivalent to $R(n,\alpha,\beta)$; uniqueness follows from (ii) and the isomorphism.
+(iv) The only cyclic arrangement of two entries $-1$ and one $+1$ is $(-1,-1,1)$. Here
+$u_1=(n,0,-(n+1))$, $u_2=(-(n+1),n,0)$, $u_3=(0,-n,n+1)$ lie in the kernel of the residue map, which
+is onto a group of order $n(n+1)=|\Z^3/L|$. In $x^{-1}y^{a_1}x^{-1}y^{a_2}xy^{a_3}$ the only possible
+pinches are $x^{-1}y^{a_2}x$ and, cyclically, $xy^{a_3}x^{-1}$. The vector $(0,\alpha,\beta)$ of
+$R(n,\alpha,\beta)$ has residues $(\alpha,\beta)$; existence and uniqueness follow from (ii).
 \end{proof}
 
-As in the introduction, we call $R(n,\alpha,\beta)$ the \emph{canonical representative} of its
-one-sided class, and this class the \emph{class $(\alpha,\beta)$}; by (iv), it consists of the
-Miller--Schupp presentations of $x$-length $3$ whose residues are $(\alpha,\beta)$.
+We call $R(n,\alpha,\beta)$ the \emph{canonical representative} of its class, and call this class
+the \emph{class $(\alpha,\beta)$}.
 
 \begin{remark}\label{rem:sigma}
-The automorphism $\sigma\colon x\mapsto x,\ y\mapsto y^{-1}$ maps $r_0$ to a conjugate of
-$r_0^{-1}$ and $x^{-2}y^{\alpha}xy^{\beta}$ to $x^{-2}y^{-\alpha}xy^{-\beta}$. So it maps the one-sided
-class with residues $(\alpha,\beta)$ to the one with residues $(n-\alpha,n+1-\beta)$, and
-$\sigma(R(n,\alpha,\beta))$ is AC-equivalent to $R(n,n-\alpha,n+1-\beta)$. By Lemma~\ref{lem:aut},
-$\sigma$ preserves AC-triviality: an AC-sequence for $P$ gives one for $\sigma(P)$ by applying $\sigma$ to
-every term and then Nielsen moves. We do not claim that $P$ and $\sigma(P)$ are AC-equivalent. A class
-together with its image under $\sigma$ (which may be the same class, as for every class with $k=1$)
-is called a \emph{$\sigma$-orbit}; for the classes of an orbit only the common AC-triviality status is
-claimed.
+The automorphism $\sigma\colon x\mapsto x$, $y\mapsto y^{-1}$ maps $r_0$ to a conjugate of $r_0^{-1}$
+and $x^{-2}y^{\alpha}xy^{\beta}$ to $x^{-2}y^{-\alpha}xy^{-\beta}$, so
+$\sigma(R(n,\alpha,\beta))\sim R(n,n-\alpha,n+1-\beta)$. By Lemma~\ref{lem:aut}, $P$ and $\sigma(P)$ are
+both AC-trivial or both not; we do not claim $P\sim\sigma(P)$. A class together with its image under
+$\sigma$ is a \emph{$\sigma$-orbit}.
 \end{remark}
 
 \begin{theorem}\label{thm:k1}
 If $\MS(n,w)$ has $x$-length $1$, it is AC-trivial. In particular every $\MS(1,w)$ is AC-trivial
-\textup{(}for $n=1$ this is \cite[Thm.~2]{SMM24}, proved there by substitutions\textup{)}.
+\textup{(}for $n=1$ this is~\cite[Thm.~2]{SMM24}\textup{)}.
 \end{theorem}
 
 \begin{proof}
-Now $g$ is conjugate to $x^{-1}y^{m}$ for some $m$, and
-$y^{-(n+1)}\,x^{-1}y^{m}\,y^{n+1}=x^{-1}y^{-n}y^{m+n+1}=x^{-1}y^{m+1}$, so $g$ is conjugate to
-$x^{-1}$. By Lemma~\ref{lem:onesided} the second relator can be replaced by $x^{-1}$, which is
-primitive; apply Lemma~\ref{lem:primitive}. For $n=1$, the normal closure of $y$ in $\BS(1,2)$ is
-abelian, isomorphic to $\Z[1/2]$, and consists of the elements $x^{a}y^{m}x^{-a}$; since $w$ lies
-in it, $x^{-1}w$ is conjugate to $x^{-1}y^{m}$ and has $x$-length $1$.
+Now $g$ is conjugate to some $x^{-1}y^m$, and $y^{-(n+1)}x^{-1}y^my^{n+1}=x^{-1}y^{m+1}$, so $g$ is
+conjugate to $x^{-1}$. By Lemma~\ref{lem:onesided} the second relator can be replaced by the
+primitive word $x^{-1}$; apply Lemma~\ref{lem:primitive}. For $n=1$, the normal closure of $y$ in
+$\BS(1,2)$ is $\{x^ay^mx^{-a}\}\cong\Z[1/2]$ and contains $w$, so $x^{-1}w$ is conjugate to some
+$x^{-1}y^m$.
 \end{proof}
 
 \section{Two-step reductions}\label{sec:twostep}
 
-A \emph{two-step reduction} uses Lemma~\ref{lem:onesided} twice: first, keeping $r_0$ fixed,
-replace $r_1$ by a convenient word in its one-sided class; then, keeping this new $r_1$ fixed,
-simplify $r_0$ by conjugation in $G_1=F/\ncl{r_1}$. We write $x_j=y^jxy^{-j}$ ($j\in\Z$), so that
-$yx_jy^{-1}=x_{j+1}$ and
-\[
-r_0=x^{-1}y^nxy^{-(n+1)}=x_0^{-1}x_n\,y^{-1}=s\,y^{-1},\qquad s=x_0^{-1}x_n;
-\]
-we call $s$ the \emph{seed}.
-For any element $u$ of a group and any $h$, $h(uy^{-1})h^{-1}=h\,u\,(y^{-1}h^{-1}y)\,y^{-1}$; with
-$h$ a product of the $x_j$ this shifts indices of $h^{-1}$ by $-1$. If $a+b+c=0$, then
-\[
-x^{-1}y^{a}x^{-1}y^{b}xy^{c}=x_0^{-1}\,x_a^{-1}\,x_{a+b},
-\]
-so if $r_1$ is this word, conjugating by powers of $y$ shows that $x_{j+a+b}=x_{j+a}x_j$ holds in
-$G_1$ for all $j$.
+A \emph{two-step reduction} first replaces $r_1$ by a convenient word in its one-sided class
+(keeping $r_0$) and then simplifies $r_0$ by conjugation in $G_1=F/\ncl{r_1}$ (keeping $r_1$). Put
+$x_j=y^jxy^{-j}$, so that $yx_jy^{-1}=x_{j+1}$ and $r_0=s\,y^{-1}$ with the \emph{seed}
+$s=x_0^{-1}x_n$. Conjugating $uy^{-1}$ by $h$ gives $hu\,(y^{-1}h^{-1}y)\,y^{-1}$, where
+$y^{-1}x_jy=x_{j-1}$. If $a+b+c=0$, then $x^{-1}y^ax^{-1}y^bxy^c=x_0^{-1}x_a^{-1}x_{a+b}$, so for this
+$r_1$ we have $x_{j+a+b}=x_{j+a}x_j$ in $G_1$ for all $j$.
 
 \begin{lemma}\label{lem:twostep}
-Suppose $r_1$ lies in the one-sided class of $\MS(n,w)$ and $r_0$ is conjugate in $F/\ncl{r_1}$
-to $x^{m}y^{-1}$ for some $m\in\Z$. Then $\MS(n,w)$ is AC-trivial.
+If $r_1$ lies in the one-sided class of $\MS(n,w)$ and $r_0$ is conjugate in $G_1$ to $x^my^{-1}$ for
+some $m\in\Z$, then $\MS(n,w)$ is AC-trivial.
 \end{lemma}
 
 \begin{proof}
-$\MS(n,w)$ is AC-equivalent to $(r_0,r_1)$ by Lemma~\ref{lem:onesided}. Applying that lemma with
-$r_1$ fixed replaces $r_0$ by $x^my^{-1}$, which is primitive since $\{x^my^{-1},x\}$ is a basis.
-Lemma~\ref{lem:primitive} finishes.
+By Lemma~\ref{lem:onesided}, $\MS(n,w)\sim(r_0,r_1)\sim(x^my^{-1},r_1)$, and $x^my^{-1}$ is primitive
+($\{x^my^{-1},x\}$ is a basis). Apply Lemma~\ref{lem:primitive}.
 \end{proof}
 
 \begin{theorem}\label{thm:onen}
-For every $n\ge2$, $R(n,1,n)$ is AC-trivial. Hence every $\MS(n,w)$ in the class $(1,n)$ (and, by
-Remark~\ref{rem:sigma}, in the class $(n-1,1)$) is AC-trivial.
+For $n\ge2$, $R(n,1,n)$ is AC-trivial; hence so is every presentation in the class $(1,n)$, and, by
+Remark~\ref{rem:sigma}, in the class $(n-1,1)$.
 \end{theorem}
 
 \begin{proof}
-Take $r_1=x^{-2}yxy^{-1}$: its exponent vector $(0,1,-1)$ has residues $(1,n)$. In $G_1$ we have
-$yxy^{-1}=x^2$, so $x_j=x^{2^j}$ for $j\ge0$ and $r_0=x_0^{-1}x_ny^{-1}=x^{2^n-1}y^{-1}$. Apply
-Lemma~\ref{lem:twostep}.
-\end{proof}
-
-\begin{remark}
-For $n\ge2$, the second relator $x^{-1}y^{-1}xyx^{-1}$ of $\MS(n,y^{-1}xyx^{-1})$ has the cyclic
-permutation $x^{-1}\cdot x^{-1}y^{-1}xy$, which is cyclically reduced with pattern $(-1,-1,1)$,
-exponent vector $(0,-1,1)$ and residues $(n-1,1)$. So this
-presentation lies in the class $(n-1,1)$, the image under $\sigma$ of the class of $R(n,1,n)$.
-Since $\sigma$ preserves AC-triviality (Remark~\ref{rem:sigma}), Theorem~\ref{thm:onen} and
-\cite[Thm.~3]{SMM24} imply each other via Theorem~\ref{thm:classification}.
-\end{remark}
-
-\begin{theorem}\label{thm:half}
-For every $n\ge2$, $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ is AC-trivial.
-\end{theorem}
-
-\begin{proof}
-Let $m=\lfloor n/2\rfloor\ge1$ and $r_1=x^{-1}yx^{-1}y^{m}xy^{-(m+1)}$. Its exponent vector
-$(1,m,-(m+1))$ has residues $(m,\lceil n/2\rceil)$, since $-(m+1)\equiv\lceil n/2\rceil\pmod{n+1}$.
-Here $r_1=x_0^{-1}x_1^{-1}x_{m+1}$, so $G_1$ satisfies $x_{j+m+1}=x_{j+1}x_j$ for all $j$; with
-$j=-1$ this gives $x_{-1}=x_0^{-1}x_m$.
-
-If $n=2m$, then $x_n=x_mx_{m-1}$ and $r_0=x_0^{-1}x_mx_{m-1}y^{-1}$. Conjugating by $y$ and then
-by $x_0$ gives
-\[
-x_1^{-1}x_{m+1}x_m\,y^{-1}=x_0x_m\,y^{-1},\qquad
-x_0\cdot x_0x_m\cdot x_{-1}^{-1}\,y^{-1}=x_0^{3}y^{-1}.
-\]
-
-If $n=2m+1$, then $x_n=x_{m+1}x_m=x_1x_0x_m$ and $r_0=x_0^{-1}x_1x_0x_my^{-1}$. Conjugating by
-$x_0$ gives $x_1x_0x_m\cdot x_{-1}^{-1}y^{-1}=x_1x_0^{2}y^{-1}$, and conjugating by $x_1^{-1}$ gives
-$x_0^{2}\cdot x_0y^{-1}=x_0^{3}y^{-1}$.
-
-In both cases $r_0$ is conjugate in $G_1$ to $x^3y^{-1}$; apply Lemma~\ref{lem:twostep}.
+Take $r_1=x^{-2}yxy^{-1}$, with vector $(0,1,-1)$ and residues $(1,n)$. In $G_1$, $yxy^{-1}=x^2$, so
+$x_j=x^{2^j}$ for $j\ge0$ and $r_0=x^{2^n-1}y^{-1}$. Apply Lemma~\ref{lem:twostep}.
 \end{proof}
 
 \begin{remark}\label{rem:length}
-In the proof of Theorem~\ref{thm:onen}, rewriting $y^nxy^{-n}$ as $x^{2^n}$ by the substitution
-$yxy^{-1}\to x^2$ uses $2^n-1$ substitutions, that is $2^n-1$ multiplications of $r_0$ by conjugates
-of $r_1^{\pm1}$, so the AC-sequence this proof produces has length at least $2^n-1$. This bound concerns only this
-construction; we have no lower bound valid for all AC-sequences (see Section~\ref{sec:data} for the
-lengths found in the challenge).
+For $n\ge2$, the second relator of $\MS(n,y^{-1}xyx^{-1})$ has the cyclic permutation
+$x^{-1}\cdot x^{-1}y^{-1}xy$ with residues $(n-1,1)$, so Theorem~\ref{thm:onen} is equivalent
+to~\cite[Thm.~3]{SMM24}. Its proof uses $2^n-1$ substitutions $yxy^{-1}\to x^2$, each a
+multiplication by a conjugate of $r_1^{\pm1}$, so the resulting AC-trivialisation has length at least
+$2^n-1$; we know no lower bound for all AC-trivialisations.
 \end{remark}
 
-\begin{remark}\label{rem:fibre}
-Let $r_1=x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ with $k\ge2$, $e_i=\pm1$ and $a_1+\dots+a_k=0$, and call
-$h_i=a_1+\dots+a_{i-1}$ ($1\le i\le k$) the \emph{height} of the $i$-th letter $x^{e_i}$. Then
-$r_1=x_{h_1}^{e_1}\cdots x_{h_k}^{e_k}$; for instance $x^{-1}y^{a}x^{-1}y^{b}xy^{c}=x_0^{-1}x_a^{-1}x_{a+b}$
-has heights $0,a,a+b$. Suppose that the smallest height $h_{\min}$ and the largest height $h_{\max}$
-each occur only once. Then $G_1$ is \emph{free-by-cyclic}, that is, it has a free normal subgroup with
-infinite cyclic quotient: the kernel $K$ of the homomorphism $G_1\to\Z$, $x\mapsto0$, $y\mapsto1$, is
-free on $x_{h_{\min}},\dots,x_{h_{\max}-1}$. Indeed, by Reidemeister--Schreier $K$ is generated by the
-$x_j$, $j\in\Z$, subject to the relators $\rho_j=x_{j+h_1}^{e_1}\cdots x_{j+h_k}^{e_k}$, $j\in\Z$. The
-relator $\rho_j$ contains $x_{j+h_{\max}}$ and $x_{j+h_{\min}}$ once each, and its other letters have
-indices strictly between. For $N\ge0$ the generators $x_i$ with $h_{\min}-N\le i<h_{\max}+N$ and the
-relators $\rho_j$ with $-N\le j<N$ present a group that finitely many Tietze moves show to be free on
-$x_{h_{\min}},\dots,x_{h_{\max}-1}$: the relators with $j=0,1,\dots,N-1$ eliminate
-$x_{h_{\max}},\dots,x_{h_{\max}+N-1}$ in turn, and those with $j=-1,\dots,-N$ eliminate
-$x_{h_{\min}-1},\dots,x_{h_{\min}-N}$. The inclusions between these groups are the identity on
-$x_{h_{\min}},\dots,x_{h_{\max}-1}$, and $K$ is their direct limit. We call $K$ the \emph{fibre} and
-$x_{h_{\min}},\dots,x_{h_{\max}-1}$ the \emph{fibre basis}.
-
-Conjugation by $y$ induces the automorphism $\psi$ of $K$ with $\psi(x_j)=x_{j+1}$. Call $u,v\in K$
-\emph{twisted-conjugate} if $v=h\,u\,\psi^{-1}(h)^{-1}$ for some $h\in K$. Every element of $G_1$ is
-$y^th$ with $t\in\Z$ and $h\in K$, so every conjugate of $uy^{-1}$ ($u\in K$) in $G_1$ is
-$y^{t}\bigl(h\,u\,\psi^{-1}(h)^{-1}\bigr)y^{-1-t}=\psi^{t}\bigl(h\,u\,\psi^{-1}(h)^{-1}\bigr)\,y^{-1}$; moreover
-$\psi(v)$ is twisted-conjugate to $v$ (take $h=\psi(v)$). Since $\psi^t$ preserves twisted-conjugacy classes and
-$x_j^m=\psi^j(x_0^m)$, it follows that $r_0=s\,y^{-1}$ is conjugate in $G_1$ to $x^{m}y^{-1}$ for some
-$m$ if and only if the seed $s$ is twisted-conjugate to a power of some $x_j$. If moreover $r_1$
-lies in the one-sided class of $\MS(n,w)$, Lemma~\ref{lem:twostep} then shows that $\MS(n,w)$ is
-AC-trivial. Deciding this is a \emph{twisted-conjugacy problem} in
-the free group $K$. A bounded search over small representatives (Section~\ref{sec:data}) finds the
-family of Theorem~\ref{thm:half} and nothing in any class that is unsolved in the challenge pool.
-\end{remark}
-
-\section{\texorpdfstring{$R(n,1,1)$}{R(n,1,1)} and the Akbulut--Kirby presentation}
-
-\begin{theorem}\label{thm:ak}
-Let $n\ge2$ and let $\varphi\in\Aut(F)$ be $x\mapsto xy$, $y\mapsto y$. Then $\varphi(R(n,1,1))$ is
-AC-equivalent to $\AK(n)$. Consequently $R(n,1,1)$, and every $\MS(n,w)$ of $x$-length $3$ in its class, is
-AC-trivial if and only if $\AK(n)$ is.
+\begin{theorem}\label{thm:half}
+For $n\ge2$, $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ is AC-trivial.
 \end{theorem}
 
 \begin{proof}
-First, $\varphi(x^{-2}yxy)=y^{-1}x^{-1}y^{-1}x^{-1}\cdot yxy\cdot y$ is conjugate to
-$x^{-1}y^{-1}x^{-1}yxy=(xyx)^{-1}(yxy)$, which we call the \emph{braid relator}. Let
-$B_3=F/\ncl{(xyx)^{-1}yxy}$, the braid group on three strands. From
-$xyx=yxy$ we get $yx=x^{-1}yxy$, hence $x^{-1}yx=yxy^{-1}$ and $x^{-1}y^nx=yx^ny^{-1}$ in $B_3$.
-Therefore
+Let $m=\lfloor n/2\rfloor\ge1$ and $r_1=x^{-1}yx^{-1}y^mxy^{-(m+1)}$, with vector $(1,m,-(m+1))$ and
+residues $(m,\lceil n/2\rceil)$. Then $r_1=x_0^{-1}x_1^{-1}x_{m+1}$, so $x_{j+m+1}=x_{j+1}x_j$ in $G_1$;
+for $j=-1$, $x_{-1}=x_0^{-1}x_m$.
+
+If $n=2m$, then $x_n=x_mx_{m-1}$ and $r_0=x_0^{-1}x_mx_{m-1}y^{-1}$. Conjugating by $y$, then by $x_0$:
 \[
-\varphi(r_0)=y^{-1}x^{-1}\,y^{n}\,xy\,y^{-(n+1)}=y^{-1}\bigl(x^{-1}y^nx\bigr)y^{-n}
-=y^{-1}\bigl(yx^ny^{-1}\bigr)y^{-n}=x^ny^{-(n+1)}\quad\text{in } B_3 .
+x_1^{-1}x_{m+1}x_m\,y^{-1}=x_0x_m\,y^{-1},\qquad x_0\cdot x_0x_m\cdot x_{-1}^{-1}y^{-1}=x_0^3y^{-1}.
 \]
-By Lemma~\ref{lem:onesided} (keeping the braid relator fixed) $\varphi(r_0)$ can be replaced by
-$x^ny^{-(n+1)}$, which gives $\AK(n)$ up to the order of the relators. The last statement follows
-from Lemma~\ref{lem:aut} and Theorem~\ref{thm:classification}.
+If $n=2m+1$, then $x_n=x_{m+1}x_m=x_1x_0x_m$ and $r_0=x_0^{-1}x_1x_0x_my^{-1}$. Conjugating by $x_0$
+gives $x_1x_0x_m\cdot x_{-1}^{-1}y^{-1}=x_1x_0^2y^{-1}$, and then by $x_1^{-1}$ gives $x_0^3y^{-1}$.
+In both cases $r_0$ is conjugate in $G_1$ to $x^3y^{-1}$; apply Lemma~\ref{lem:twostep}.
 \end{proof}
 
-Theorem~\ref{thm:ak} gives AC-equivalence only up to the automorphism $\varphi$. The stronger statement,
-that $R(n,1,1)$ and $\AK(n)$ are AC-equivalent, comes from a known result. By~\cite{MMS02} (see also
-\cite[Prop.~5]{SMM24}), $\AK(n)$ is AC-equivalent to $\MS(n,y^{-1}x^{-1}yxy)$, and for $n\ge2$ the second
-relator $x^{-1}y^{-1}x^{-1}yxy$ of that presentation has pattern $(-1,-1,1)$ and exponent vector
-$(-1,1,1)$, so it lies in the class of $R(n,1,1)$. In the same way $\MS(n,y^{-k}x^{-1}yxy)$ has exponent
-vector $(-k,1,1)$ for every $k$, which recovers \cite[Thm.~6]{SMM24}. Combining the two equivalences
-gives the following.
+\begin{remark}[free-by-cyclic case]\label{rem:fibre}
+Let $r_1=x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$ with $k\ge2$, $e_i=\pm1$ and $\sum a_i=0$. With the
+\emph{heights} $h_i=a_1+\dots+a_{i-1}$ we have $r_1=x_{h_1}^{e_1}\cdots x_{h_k}^{e_k}$. Suppose the least
+height $h_{\min}$ and the greatest $h_{\max}$ each occur once. Then the kernel $K$ of $G_1\to\Z$
+($x\mapsto0$, $y\mapsto1$) is free on the \emph{fibre basis} $x_{h_{\min}},\dots,x_{h_{\max}-1}$, so
+$G_1$ is free-by-cyclic. Indeed, by Reidemeister--Schreier
+$K=\pres{x_j\ (j\in\Z)}{\rho_j\ (j\in\Z)}$ with $\rho_j=x_{j+h_1}^{e_1}\cdots x_{j+h_k}^{e_k}$, in which
+$x_{j+h_{\max}}$ and $x_{j+h_{\min}}$ occur once and all other indices lie strictly between. For
+$N\ge0$, in the subpresentation on the $x_i$ with $h_{\min}-N\le i<h_{\max}+N$ and the $\rho_j$ with
+$-N\le j<N$, Tietze moves with $\rho_0,\dots,\rho_{N-1}$ eliminate $x_{h_{\max}},\dots,x_{h_{\max}+N-1}$
+and those with $\rho_{-1},\dots,\rho_{-N}$ eliminate $x_{h_{\min}-1},\dots,x_{h_{\min}-N}$, leaving the
+free group on the fibre basis; $K$ is the direct limit of these groups.
+
+Let $\psi\in\Aut(K)$ be conjugation by $y$, so $\psi(x_j)=x_{j+1}$. Call $u,v\in K$
+\emph{twisted-conjugate} if $v=hu\psi^{-1}(h)^{-1}$ for some $h\in K$. Since $G_1=\{y^th\}$, the
+conjugates of $uy^{-1}$ are the $\psi^t(hu\psi^{-1}(h)^{-1})\,y^{-1}$, and $\psi(v)$ is twisted-conjugate
+to $v$ (take $h=\psi(v)$). Hence $r_0=sy^{-1}$ is conjugate to some $x^my^{-1}$ if and only if the
+seed $s$ is twisted-conjugate to a power of some $x_j$; if moreover $r_1$ lies in the class of
+$\MS(n,w)$, then $\MS(n,w)$ is AC-trivial by Lemma~\ref{lem:twostep}.
+\end{remark}
+
+\section{\texorpdfstring{$R(n,1,1)$}{R(n,1,1)} and the Akbulut--Kirby presentation}\label{sec:ak}
+
+\begin{theorem}\label{thm:ak}
+Let $n\ge2$ and $\varphi\colon x\mapsto xy$, $y\mapsto y$. Then $\varphi(R(n,1,1))\sim\AK(n)$. Hence
+$R(n,1,1)$, and every presentation in its class, is AC-trivial if and only if $\AK(n)$ is.
+\end{theorem}
+
+\begin{proof}
+$\varphi(x^{-2}yxy)=y^{-1}x^{-1}y^{-1}x^{-1}\cdot yxy\cdot y$ is conjugate to the \emph{braid relator}
+$(xyx)^{-1}yxy$. In the braid group $B_3=F/\ncl{(xyx)^{-1}yxy}$ we have $yx=x^{-1}yxy$, hence
+$x^{-1}yx=yxy^{-1}$ and $x^{-1}y^nx=yx^ny^{-1}$, so
+\[
+\varphi(r_0)=y^{-1}\bigl(x^{-1}y^nx\bigr)y^{-n}=y^{-1}\bigl(yx^ny^{-1}\bigr)y^{-n}=x^ny^{-(n+1)}
+\quad\text{in } B_3.
+\]
+By Lemma~\ref{lem:onesided}, $\varphi(r_0)$ can be replaced by $x^ny^{-(n+1)}$, giving $\AK(n)$ up to
+the order of the relators. The rest follows from Lemma~\ref{lem:aut} and
+Theorem~\ref{thm:classification}.
+\end{proof}
+
+Theorem~\ref{thm:ak} gives AC-equivalence only up to $\varphi$. By~\cite{MMS02} (see
+also~\cite[Prop.~5]{SMM24}), $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$, whose second relator
+$x^{-1}y^{-1}x^{-1}yxy$ has vector $(-1,1,1)$ and so, for $n\ge2$, lies in the class $(1,1)$. (Likewise
+$\MS(n,y^{-k}x^{-1}yxy)$ has vector $(-k,1,1)$, which recovers~\cite[Thm.~6]{SMM24}.)
 
 \begin{corollary}\label{cor:akinv}
-Let $n\ge2$. Then $R(n,1,1)$ is AC-equivalent to $\AK(n)$, and $\theta(\AK(n))\sim\AK(n)$ for every
-$\theta\in\Aut(F)$. Consequently, if $P$ is AC-equivalent to $\theta(R(n,1,1))$ for some
-$\theta\in\Aut(F)$, then $P$ is AC-equivalent to $\AK(n)$.
+Let $n\ge2$. Then $R(n,1,1)\sim\AK(n)$ and $\theta(\AK(n))\sim\AK(n)$ for every $\theta\in\Aut(F)$. So
+if $P\sim\theta(R(n,1,1))$ for some $\theta\in\Aut(F)$, then $P\sim\AK(n)$.
 \end{corollary}
 
 \begin{proof}
-Write $A=\AK(n)$, $R=R(n,1,1)$ and $\sim$ for AC-equivalence; applying an automorphism to every term
-of an AC-sequence gives an AC-sequence, so $P\sim Q$ implies $\theta(P)\sim\theta(Q)$. By~\cite{MMS02},
-$A\sim\MS(n,y^{-1}x^{-1}yxy)$, which lies in the one-sided class of $R$, so $R\sim A$ by
-Theorem~\ref{thm:classification}. Hence $\varphi(A)\sim\varphi(R)\sim A$ by Theorem~\ref{thm:ak}. Let $\tau$
-swap $x$ and $y$. It sends the braid relator to its inverse and $x^ny^{-(n+1)}$ to $y^nx^{-(n+1)}$, which
-in $B_3$ is the conjugate of $x^ny^{-(n+1)}$ by $\Delta=xyx$, because $\Delta x\Delta^{-1}=y$ and
-$\Delta y\Delta^{-1}=x$ there; so $\tau(A)\sim A$ by Lemma~\ref{lem:onesided}. Inner automorphisms
-conjugate both relators, which is a sequence of AC-moves. On $\Z^2$, $\varphi$ and $\tau$ induce
-$\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ and
+Write $A=\AK(n)$ and $R=R(n,1,1)$; applying $\theta$ to an AC-sequence gives one, so $P\sim Q$ implies
+$\theta(P)\sim\theta(Q)$. By~\cite{MMS02} and Theorem~\ref{thm:classification}, $R\sim A$; hence
+$\varphi(A)\sim\varphi(R)\sim A$ by Theorem~\ref{thm:ak}. The swap $\tau$ of $x$ and $y$ sends the braid
+relator to its inverse and $x^ny^{-(n+1)}$ to $y^nx^{-(n+1)}$, which in $B_3$ is the conjugate of
+$x^ny^{-(n+1)}$ by $\Delta=xyx$ (as $\Delta x\Delta^{-1}=y$, $\Delta y\Delta^{-1}=x$); so $\tau(A)\sim A$ by
+Lemma~\ref{lem:onesided}. Inner automorphisms conjugate both relators. On $\Z^2$, $\varphi$ and $\tau$
+induce $\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ and
 $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, which generate $\mathrm{GL}_2(\Z)$, and the
-kernel of $\Aut(F)\to\mathrm{GL}_2(\Z)$ consists of inner automorphisms (Nielsen). If $\theta(A)\sim A$ and
-$\theta'(A)\sim A$, then $\theta\theta'(A)\sim\theta(A)\sim A$; so $\theta(A)\sim A$ for every
-$\theta\in\Aut(F)$. Finally, $P\sim\theta(R)\sim\theta(A)\sim A$.
+kernel of $\Aut(F)\to\mathrm{GL}_2(\Z)$ is inner (Nielsen). As $\theta(A)\sim A$ and $\theta'(A)\sim A$
+imply $\theta\theta'(A)\sim\theta(A)\sim A$, we get $\theta(A)\sim A$ for all $\theta$. Finally
+$P\sim\theta(R)\sim\theta(A)\sim A$.
 \end{proof}
 
-This recovers the result of Panteleev and Ushakov~\cite{PU16} that automorphism moves may be used
-together with AC-moves on $\AK(n)$.
-For $n=3$, Carreras~\cite{Car26} certified by computer that the presentations with relators
-$(x^{-1}y^3xy^{-4},\ x^{-1}yx^2y)$ and $(x^{-1}y^3xy^{-4},\ x^{-1}y^{-1}x^2y^{-1})$ are AC-equivalent to
-$\AK(3)$. In~\cite{Car26} they are denoted $\MS(3,yx^2y)$ and $\MS(3,y^{-1}x^2y^{-1})$; the second
-relators displayed above are $x^{-1}w$ for these two words $w$, which have exponent sum $2$ in $x$
-rather than $0$ as in our convention. Inverting a relator is an AC-move, and a cyclic permutation is
-a conjugation, hence a sequence of AC-moves. Now $(x^{-1}y^{-1}x^2y^{-1})^{-1}=yx^{-2}yx$ is a cyclic
-permutation of $x^{-2}yxy$, so the second presentation is AC-equivalent to $R(3,1,1)$. For the first,
-$\sigma(r_0)=x^{-1}y^{-3}xy^{4}$ has inverse $y^{-4}x^{-1}y^3x$, a cyclic permutation of $r_0$, and
-$\sigma(x^{-2}yxy)=x^{-2}y^{-1}xy^{-1}$ has inverse $yx^{-1}yx^2$, a cyclic permutation of
-$x^{-1}yx^2y$; so the first presentation is AC-equivalent to $\sigma(R(3,1,1))$. For $n=2$,
-Theorem~\ref{thm:half} concerns $R(2,1,1)$, so by Theorem~\ref{thm:ak} it gives a short proof that
-$\AK(2)$ is AC-trivial, which was first found by computer search~\cite{Mya99}.
+For $n=3$, Carreras~\cite{Car26} certified that $(x^{-1}y^3xy^{-4},\ x^{-1}yx^2y)$ and
+$(x^{-1}y^3xy^{-4},\ x^{-1}y^{-1}x^2y^{-1})$ (denoted $\MS(3,yx^2y)$ and $\MS(3,y^{-1}x^2y^{-1})$
+there) are AC-equivalent to $\AK(3)$. Up to inverting and cyclically permuting relators, these are
+$\sigma(R(3,1,1))$ and $R(3,1,1)$; for example, $(x^{-1}y^{-1}x^2y^{-1})^{-1}=yx^{-2}yx$ is a cyclic
+permutation of $x^{-2}yxy$. For $n=2$, Theorem~\ref{thm:half} concerns $R(2,1,1)$, so with
+Theorem~\ref{thm:ak} it gives a short proof that $\AK(2)$ is AC-trivial, first found by computer
+search~\cite{Mya99}.
 
-\begin{remark}[The Akbulut--Kirby property]\label{rem:aktype}
-The proof of Theorem~\ref{thm:ak} has two ingredients. The second relator $x^{-2}yxy$ of $R(n,1,1)$
-does not depend on $n$, and $\varphi$ carries it to $u=\varphi(x^{-2}yxy)$, a conjugate of the braid
-relator; and in $F/\ncl{u}$ the image of $\varphi(r_0)$ is conjugate to that of $x^ny^{-(n+1)}$. By
-Lemma~\ref{lem:onesided}, $\varphi(R(n,1,1))$ is then AC-equivalent to $\pres{x,y}{x^ny^{-(n+1)},\ u}$,
-which is $\AK(n)$ up to AC-moves. We say that a pair $(\alpha,\beta)$ of positive integers has the
-\emph{Akbulut--Kirby property} if there are $\theta\in\Aut(F)$ and an integer
-$n_0\ge\max(\alpha+1,\beta)$ (so that $R(n,\alpha,\beta)$ is defined for $n\ge n_0$) such that, with $u=\theta(x^{-2}y^{\alpha}xy^{\beta})$,
-for every $n\ge n_0$ the image of $\theta(r_0)$ in $F/\ncl{u}$ is conjugate to the image of
-$x^ny^{-(n+1)}$ or of its inverse. Then $\theta(R(n,\alpha,\beta))$ is AC-equivalent to
-$\pres{x,y}{x^ny^{-(n+1)},\ u}$ for all $n\ge n_0$, a family of the same shape as $\AK(n)$ with the
-braid relator replaced by the fixed word $u$. So $(1,1)$ has the property, with $\theta=\varphi$ and
-$n_0=2$.
-
-Some second relators of other canonical representatives lie in a common $\Aut(F)$-orbit up to
-inversion: inverting $x^{-2}yxy^{2}$, applying $x\mapsto x^{-1}$, $y\mapsto y^{-1}$ and rotating
-gives $x^{-2}y^{2}xy$, so for $n\ge3$ the second relators of $R(n,1,2)$ and $R(n,2,1)$ are related in
-this way. A bounded search with Whitehead automorphisms~\cite[\S I.4]{LS77} (in the team repository)
-finds more such coincidences among the canonical representatives. But a one-sided class contains
-many words, and different words of one class can lie in different $\Aut(F)$-orbits, so this grouping
-depends on the choice of representatives and is not an invariant of the class; we draw no
-conclusions from it, and we do not know whether any pair $(\alpha,\beta)\neq(1,1)$ has the
-Akbulut--Kirby property.
+\begin{remark}[Akbulut--Kirby property]\label{rem:aktype}
+Say a pair $(\alpha,\beta)$ of positive integers has the \emph{Akbulut--Kirby property} if, for some
+$\theta\in\Aut(F)$ and $n_0\ge\max(\alpha+1,\beta)$, with $u=\theta(x^{-2}y^{\alpha}xy^{\beta})$, the image
+of $\theta(r_0)$ in $F/\ncl{u}$ is conjugate to that of $(x^ny^{-(n+1)})^{\pm1}$ for every $n\ge n_0$.
+Then $\theta(R(n,\alpha,\beta))\sim\pres{x,y}{x^ny^{-(n+1)},\ u}$ for $n\ge n_0$ by
+Lemma~\ref{lem:onesided}: a family like $\AK(n)$ with the braid relator replaced by $u$. The proof
+of Theorem~\ref{thm:ak} shows that $(1,1)$ has this property ($\theta=\varphi$, $n_0=2$). We do not know
+whether any other pair has it.
 \end{remark}
 
-\section{The challenge pool}\label{sec:data}
+\section{The challenge}\label{sec:data}
 
-The challenge publishes, for each problem, whether it is solved and, if so, the length of the
-shortest accepted AC-trivialisation, which we call its \emph{best-known length}. All numbers below
-refer to the public \emph{snapshot} of this information taken on 2026-11-26 at 07:05 UTC and to the
-official problem repository~\cite{SAIR} at commit \texttt{a0fd6e6}. The code, the frozen snapshot, the per-problem class table and the logs of the
-searches below, with SHA-256 checksums, are in the team repository (\texttt{code/},
-\texttt{results/data/}); \texttt{code/README.md} lists the commands that reproduce the numbers, and
-\texttt{code/fetch\_data.sh} checks out the official repository at this commit.
+All data refer to the public snapshot of 2026-11-26, 07:05 UTC, and the official problem
+repository~\cite{SAIR} at commit \texttt{a0fd6e6}. The snapshot records, for each problem, whether it
+is solved and its \emph{best-known length} (the length of the shortest accepted
+AC-trivialisation). Code, frozen data, search logs and checksums are in the team repository
+(\texttt{code/}, \texttt{results/data/}).
 
-A script, the \emph{recogniser}, classifies the problems. A \emph{signed permutation} of the
-generators is one of the eight automorphisms of $F$ that permute $\{x,y\}$ and may invert each
-generator. The recogniser first freely and cyclically reduces the relators as words in $F$ (cancelling adjacent
-inverse letters, also across the two ends; this is not the reduction of Section~\ref{sec:classes}). It
-then tests, for each signed permutation and each order of the two relators, whether the relators are,
-up to cyclic permutation and inversion, the two relators of some $\AK(n)$. If not, it tests in the
-same way, in a fixed order of the signed permutations and relator orders, whether one relator is a
-cyclic permutation of $r_0^{\pm1}$ for some $n$ and the other a cyclic permutation of
-$(x^{-1}w)^{\pm1}$ for a word $w$ of exponent sum $0$ in $x$; it takes the first success, and among
-the eligible words $w$ the shortest and then lexicographically least. Such a problem is a
-\emph{Miller--Schupp problem}; problems of neither kind are counted as \emph{other}. We call the
-presentation found in this way the \emph{normalised} problem; it is AC-equivalent to the problem
-after the signed permutation used. Statements about classes refer to the normalised presentations.
+A script tests each problem, under the eight \emph{signed permutations} of the generators
+(permuting $x,y$ and inverting either) and both orders of the relators, for being, up to cyclic
+permutation and inversion of relators, some $\AK(n)$ or a Miller--Schupp presentation
+$(r_0,x^{-1}w)$; the precise order is in \texttt{code/common.py}. The presentation found is the
+\emph{normalised} problem; it is AC-equivalent to the problem after a signed permutation. Classes
+below refer to normalised problems. A class or $\sigma$-orbit is \emph{solved} if all its problems
+are solved and \emph{unsolved} if none is.
 
 \begin{table}[ht]
 \centering
@@ -637,14 +464,8 @@ other & 6{,}268 & 472\\
 total & 7{,}443 & 2{,}672\\
 \bottomrule
 \end{tabular}
-\caption{The $10{,}115$ AC problems of the pool, recognised up to permutation and inversion of
-generators, rotation and inversion of relators, and their order.}
+\caption{The $10{,}115$ AC problems, by normalised type.}
 \end{table}
-
-For each Miller--Schupp problem we computed its
-one-sided class (Theorem~\ref{thm:classification}(ii)) and its $\sigma$-orbit
-(Remark~\ref{rem:sigma}). A class or $\sigma$-orbit is \emph{solved} if all of its problems are
-solved, \emph{unsolved} if none is, and \emph{mixed} otherwise.
 
 \begin{table}[ht]
 \centering
@@ -659,27 +480,20 @@ $x$-length $k$ & solved classes (problems) & unsolved classes (problems)\\
 9--15 & 0 (0) & 41 (45)\\
 \bottomrule
 \end{tabular}
-\caption{One-sided classes of the $3{,}363$ Miller--Schupp problems ($1{,}536$ classes; $993$
+\caption{One-sided classes of the $3{,}363$ Miller--Schupp problems ($1{,}536$ classes, $993$
 $\sigma$-orbits).}
 \end{table}
 
 \begin{proposition}[empirical]
-Each of the $1{,}536$ one-sided classes consists either only of solved or only of unsolved
-problems. Each of the $993$ $\sigma$-orbits also does; this was checked separately.
+Each of the $1{,}536$ one-sided classes, and each of the $993$ $\sigma$-orbits, is solved or unsolved.
 \end{proposition}
 
-Problems in the same one-sided class are AC-equivalent after the signed permutations of generators
-used to normalise them (Theorem~\ref{thm:classification}(ii)); in particular, by Lemma~\ref{lem:aut}, an
-AC-trivialisation of one problem yields AC-trivialisations of all problems in its class. In the snapshot,
-the recorded statuses are constant on classes. Theorem~\ref{thm:k1} proves that all $355$
-problems of $x$-length $1$ are AC-trivial, and Theorems~\ref{thm:onen} and~\ref{thm:half}, with
-Remark~\ref{rem:sigma}, do the same for $30$ of the $84$ solved one-sided classes of $x$-length $3$
-($15$ of the $42$ solved $\sigma$-orbits, $364$ problems).
-
-The proof of Theorem~\ref{thm:onen} gives an AC-trivialisation of length at least $2^n-1$
-(Remark~\ref{rem:length}). For comparison, the smallest best-known lengths of the problems in the $\sigma$-orbit
-of the class $(1,n)$ are $206,358,604,1084$ for $n=7,8,9,10$, while $2^n-1=127,255,511,1023$. Four
-values do not determine a growth rate.
+By Theorem~\ref{thm:classification}(ii) and Lemma~\ref{lem:aut}, an AC-trivialisation of one problem
+yields one for every problem of its class. Theorem~\ref{thm:k1} covers all $355$ problems with
+$k=1$, and Theorems~\ref{thm:onen} and~\ref{thm:half} with Remark~\ref{rem:sigma} cover $30$ of the
+$84$ solved classes with $k=3$ ($15$ of the $42$ solved $\sigma$-orbits, $364$ problems). In the
+$\sigma$-orbit of the class $(1,n)$ the smallest best-known lengths are $206,358,604,1084$ for
+$n=7,8,9,10$, against $2^n-1=127,255,511,1023$ from Remark~\ref{rem:length}.
 
 \begin{table}[ht]
 \centering
@@ -698,68 +512,49 @@ n & unsolved $\sigma$-orbits $(\alpha,\beta)$: number of problems\\
 10 & (1,1):10, (1,2):6, (1,3):2, (1,4):1, (1,7):2, (1,8):2, (1,9):6, (2,1):6, (2,2):2, (2,3):1, (2,8):1, (2,10):6, (3,1):2, (3,2):1, (3,9):1, (3,10):2, (4,1):1, (4,10):1\\
 \bottomrule
 \end{tabular}
-\caption{The $83$ $\sigma$-orbits of unsolved one-sided classes of $x$-length $3$ ($149$ classes,
-$524$ problems), each listed by the lexicographically smaller of $(\alpha,\beta)$ and
-$(n-\alpha,n+1-\beta)$. Each normalised problem is AC-equivalent to $R(n,\alpha,\beta)$ or to
-$R(n,n-\alpha,n+1-\beta)$, and these have the same AC-triviality status.}
+\caption{The $83$ unsolved $\sigma$-orbits with $k=3$ ($149$ classes, $524$ problems), each named by
+the lexicographically smaller of $(\alpha,\beta)$ and $(n-\alpha,n+1-\beta)$.}
 \end{table}
 
-The $\sigma$-orbits of the class $(1,1)$ for $n=3,\dots,10$ contain $42+29+19+16+23+10+10+10=159$ unsolved
-problems: $78$ in the class of $R(n,1,1)$ and $81$ in its image under $\sigma$. Each of them is AC-equivalent, after the signed permutation of generators used to normalise it,
-to $R(n,1,1)$ or to $R(n,n-1,n)$, and the latter is AC-equivalent to $\sigma(R(n,1,1))$
-(Remark~\ref{rem:sigma}). So each original problem is AC-equivalent to $\theta(R(n,1,1))$ for an
-automorphism $\theta$, and by Corollary~\ref{cor:akinv} all $159$ are AC-equivalent to $\AK(n)$. For $n=2$ the $\sigma$-orbit of the class $(1,1)$ contains $58$ problems, all solved, consistent with
-$\AK(2)$ being AC-trivial.
+The $\sigma$-orbits of the class $(1,1)$ for $n=3,\dots,10$ contain $159$ unsolved problems ($78$ in
+the class, $81$ in its $\sigma$-image). After a signed permutation, each is AC-equivalent to
+$R(n,1,1)$ or to $R(n,n-1,n)\sim\sigma(R(n,1,1))$, hence to $\theta(R(n,1,1))$ for some
+$\theta\in\Aut(F)$, and so to $\AK(n)$ by Corollary~\ref{cor:akinv}. For $n=2$ this $\sigma$-orbit has
+$58$ problems, all solved.
 
-Finally, we tried two-step reductions (Section~\ref{sec:twostep}) on small representatives. For
-$x$-length $3$ we took one class from each $\sigma$-orbit and the representatives
-$x^{-1}y^ax^{-1}y^bxy^c$ with $b=\alpha+nt$, $c=\beta+(n+1)u$, $a=-b-c$, $|t|,|u|\le2$ (at most $25$,
-in lexicographic order of $(t,u)$); for $x$-length $5$, the first ten exponent vectors in the class
-with entries in $[-8,8]$ and sum $0$, ordered by their largest absolute entry, then by the sum of
-absolute entries, then lexicographically. Representatives to which Remark~\ref{rem:fibre} does not apply (the smallest or the largest height
-occurs more than once) were skipped, as were those whose seed has length more than $400$ (resp.\
-$300$) in the fibre basis. For each remaining representative we ran a \emph{best-first search} for a
-twisted conjugate of the seed that is a power of a single element of the fibre basis. The search
-keeps a queue of freely reduced words in the fibre basis, written as tuples of signed integers and
-ordered by length and then lexicographically; initially the queue contains only the seed, whatever
-its length. It repeatedly removes the first word $v$ and stops with a \emph{hit} if $v$ is empty or a
-power of a single basis element; otherwise it freely reduces the words $\psi(v)$, $\psi^{-1}(v)$ and $z\,v\,\psi^{-1}(z)^{-1}$
-($z$ a basis element or its inverse), all twisted-conjugate to $v$, and adds to the queue those that
-have length at most $60$ and were not seen before. At most $4000$
-(resp.\ $2500$) words were removed from each queue. A class has a hit if the search has a hit for one
-of its representatives (representatives are tried in the order above, and the first hit ends the
-work on the class), and a $\sigma$-orbit has a hit if its chosen class does. By
-Remark~\ref{rem:fibre}, a hit proves the class AC-trivial. There were hits in $7$ of the $42$ solved
-$\sigma$-orbits of $x$-length $3$ (all of the form of Theorem~\ref{thm:half}), in none of the $83$
-unsolved ones, and in none of the $666$ one-sided classes of $x$-length $5$. The logs record the hits and the totals, not the number
-of representatives that passed the filters. The search also missed $35$ of the
-$42$ solved $\sigma$-orbits of $x$-length $3$ and all four solved classes of $x$-length $5$, so its
-failure on the unsolved classes says little about their difficulty.
+Finally, we ran two-step reductions on small representatives: for $k=3$, one class per
+$\sigma$-orbit and the representatives $x^{-1}y^ax^{-1}y^bxy^c$ with $b=\alpha+nt$,
+$c=\beta+(n+1)u$, $a=-b-c$, $|t|,|u|\le2$; for $k=5$, up to ten exponent vectors per class with
+entries in $[-8,8]$ and sum $0$. For each representative to which Remark~\ref{rem:fibre} applies and
+whose seed has length at most $400$ ($k=3$) or $300$ ($k=5$) in the fibre basis, a best-first search
+over twisted conjugates of the seed (steps $v\mapsto\psi^{\pm1}(v)$ and $v\mapsto zv\psi^{-1}(z)^{-1}$
+for $z$ a fibre basis letter or its inverse; new words of length at most $60$; at most $4000$ resp.\
+$2500$ words expanded) looks for a power of one basis element. Such a \emph{hit} proves the class
+AC-trivial by Remark~\ref{rem:fibre}; the exact orderings are in \texttt{code/twostep.py}. There were
+hits in $7$ of the $42$ solved $\sigma$-orbits with $k=3$ (all covered by Theorem~\ref{thm:half}), in
+none of the $83$ unsolved ones, and in none of the $666$ classes with $k=5$. As the search also
+missed $35$ solved $\sigma$-orbits with $k=3$ and all four solved classes with $k=5$, this says
+little about the unsolved classes.
 
 \section{Questions}
 
 \begin{question}\label{q:aktype}
-(a) For which of the $75$ $\sigma$-orbits of Table~3 other than those of the class $(1,1)$ is
-$R(n,\alpha,\beta)$ AC-trivial? (b) Does some pair $(\alpha,\beta)\neq(1,1)$ have the Akbulut--Kirby
-property of Remark~\ref{rem:aktype}?
+(a) For which of the $75$ unsolved $\sigma$-orbits of Table~3 other than those of $(1,1)$ is
+$R(n,\alpha,\beta)$ AC-trivial? (b) Does any pair $(\alpha,\beta)\neq(1,1)$ have the Akbulut--Kirby
+property?
 \end{question}
 
 \begin{question}
-For $x$-length $5$ and $7$, which classes are AC-trivial, and do the AC-trivial ones again form
-infinite families described uniformly in $n$, as in Theorems~\ref{thm:onen} and~\ref{thm:half}?
+For $k=5$ and $7$, which classes are AC-trivial, and do they form families uniform in $n$, like
+Theorems~\ref{thm:onen} and~\ref{thm:half}?
 \end{question}
 
 \begin{question}
-For an arbitrary presentation $(r_0,r_1)$ of rank two, Lemma~\ref{lem:onesided} gives two local
-invariants: the unordered pair of conjugacy classes of the images of $r_1$ and $r_1^{-1}$ in
-$F/\ncl{r_0}$, which does not change under moves that keep $r_0$ fixed, and the analogous pair for
-$r_0$ in $F/\ncl{r_1}$, which does not change under moves that keep $r_1$ fixed. Every AC-sequence splits into maximal blocks of consecutive moves on the same relator, and these
-blocks alternate between $r_0$ and $r_1$. A block on $r_1$ keeps the first invariant but may change
-$\ncl{r_1}$ (inversions and conjugations do not, multiplications may), and with it the group in which
-the second invariant lives; symmetrically for blocks on $r_0$. Can one control these changes well
-enough to obtain an obstruction to AC-triviality, or an algorithm that decides AC-triviality of
-$\MS(n,w)$ for all $n$ and all $w$ of $x$-length $3$? (Enumerating AC-sequences only confirms
-AC-triviality when it holds.)
+For any $(r_0,r_1)$, Lemma~\ref{lem:onesided} gives two local invariants: the conjugacy classes of
+the images of $r_1^{\pm1}$ in $F/\ncl{r_0}$, unchanged by moves on $r_1$, and those of $r_0^{\pm1}$ in
+$F/\ncl{r_1}$, unchanged by moves on $r_0$. A move on one relator may change the group carrying the
+other invariant. Can these data yield an obstruction to AC-triviality, or an algorithm deciding
+AC-triviality of $\MS(n,w)$ with $x$-length $3$?
 \end{question}
 
 \begin{thebibliography}{99}
@@ -774,9 +569,6 @@ Proc. Amer. Math. Soc. \textbf{16} (1965), 192--195.
 \bibitem{Bri15} M.~R.~Bridson, \emph{The complexity of balanced presentations and the
 Andrews--Curtis conjecture}, arXiv:1504.04187.
 
-\bibitem{BM93} R.~G.~Burns and O.~Macedo\'nska, \emph{Balanced presentations of the trivial
-group}, Bull. London Math. Soc. \textbf{25} (1993), 513--526.
-
 \bibitem{Car26} J.~Carreras, \emph{Machine-checkable equivalence certificates at the length-14
 Andrews--Curtis frontier}, arXiv:2607.23611.
 
@@ -788,9 +580,6 @@ conjecture}, Internat. J. Algebra Comput. \textbf{13} (2003), 61--68.
 
 \bibitem{Lis17} B.~Lishak, \emph{Balanced finite presentations of the trivial group},
 arXiv:1504.00418.
-
-\bibitem{Lis25} A.~Lisitsa, \emph{Stable Andrews--Curtis trivialization of AK(3) revisited},
-arXiv:2501.18601.
 
 \bibitem{LS77} R.~C.~Lyndon and P.~E.~Schupp, \emph{Combinatorial Group Theory}, Springer, 1977.
 

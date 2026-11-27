@@ -72,7 +72,8 @@ If k = 1, then MS(n, w) is AC-trivial.
 conjugate to x⁻¹. By Lemma A, r₁ becomes x⁻¹, which is primitive; apply Lemma B. ∎
 
 For n = 1 the normal closure of y in BS(1, 2) is abelian (≅ ℤ[1/2]), so every w has k = 1:
-**every MS(1, w) is AC-trivial.**
+**every MS(1, w) is AC-trivial.** This case is known: Shehper et al. (arXiv:2408.15332 v2) Thm. 2,
+proved there by substitutions.
 
 ## Data (snapshot 2026-11-26T07:05Z)
 
@@ -109,6 +110,8 @@ one-sided reduction and the path for R).
 
 ## Open points
 
-- Novelty not checked against Shehper et al. (arXiv:2408.15332 v2) and Fagan et al. (arXiv:2606.21611).
+- Prior work (checked 2026-11-27): neither Shehper et al. v2 nor Fagan et al. uses BS(n, n+1)
+  conjugacy or a lattice invariant; Fagan et al. reduce 550 unsolved MS presentations (n ≤ 7) to
+  261 classes without describing an invariant. Comparing their classes with ours is a good cross-check.
 - No explicit move sequences yet; a compiler from one-sided reductions to verifier moves is the
   next step for certificates.

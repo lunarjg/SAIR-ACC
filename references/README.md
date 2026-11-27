@@ -14,10 +14,11 @@ Notes on papers relevant to the rank-2 case. "Relevance" says how we use each on
 | Bridson (2015), [arXiv:1504.04187](https://arxiv.org/abs/1504.04187) | tower-type lower bounds on AC-trivialisations, rank ≥ 4 | same phenomenon |
 | Ivanov (2016), [arXiv:1606.08196](https://arxiv.org/abs/1606.08196) | AC is equivalent to its cyclic version | — |
 | Panteleev, Ushakov (2016), [arXiv:1609.00325](https://arxiv.org/abs/1609.00325) | conjugacy-search approach; automorphism moves on AK(n); could not trivialize AK(n), n > 2 | closest to our one-sided method |
-| Shehper et al. (2024/25), [arXiv:2408.15332](https://arxiv.org/abs/2408.15332) | RL search; MS series incl. three infinite subfamilies; v1 claimed AK(3) stably AC-trivial, v2 abstract drops the claim | **check for overlap with our Theorems 2–5** |
+| Myasnikov, Myasnikov, Shpilrain, *On the Andrews–Curtis equivalence*, Contemp. Math. 296 (2002), [arXiv:math/0302080](https://arxiv.org/abs/math/0302080) | AK(n) is AC-equivalent to MS(n, y⁻¹x⁻¹yxy) | our Theorem 5 is this equivalence (new proof) |
+| Shehper et al. (2024/25), [arXiv:2408.15332](https://arxiv.org/abs/2408.15332) | v2 Thm. B: MS(1,w) AC-trivial (Thm. 2); MS(n, y⁻¹xyx⁻¹) AC-trivial for all n (Thm. 3); MS(n, y⁻ᵏx⁻¹yxy) all AC-equivalent to AK(n) (Thm. 6 + Prop. 5). v1 claimed AK(3) stably AC-trivial; v2 drops it after finding a misprint in MMS02 | overlaps: our Thm. 2 for n = 1, Thm. 3, Thm. 5 (credited in the manuscript) |
 | Lisitsa (2025), [arXiv:2501.18601](https://arxiv.org/abs/2501.18601) | re-proves stable AC-triviality of AK(3) with Prover9 | stable status of AK(3) unclear (pool lists it unsolved) |
-| Fagan et al., *The Two-Hump Problem* (ICML 2026), [arXiv:2606.21611](https://arxiv.org/abs/2606.21611) | 213,946 presentations up to length 19; 550 unsolved MS presentations reduced to 261 classes | organizers' prior work; **check overlap** |
-| Carreras (2026), [arXiv:2607.23611](https://arxiv.org/abs/2607.23611) | explicit certificates at length 14; MS(3, yx²y) and MS(3, y⁻¹x²y⁻¹) are AC-equivalent to AK(3) | our Theorem 5 generalizes this to all n |
+| Fagan et al., *The Two-Hump Problem* (ICML 2026), [arXiv:2606.21611](https://arxiv.org/abs/2606.21611) | 213,946 presentations up to length 19; 550 unsolved MS presentations reduced to 261 classes | organizers' prior work; no BS/lattice invariant; cites AK(n) ~ MS(n, y⁻¹x⁻¹yxy) |
+| Carreras (2026), [arXiv:2607.23611](https://arxiv.org/abs/2607.23611) | explicit certificates at length 14; MS(3, yx²y) and MS(3, y⁻¹x²y⁻¹) are AC-equivalent to AK(3) | both lie in the class (3,1,1), i.e. covered by MMS02 / our Theorem 5 |
 
 Competition pages: [overview](https://competition.sair.foundation/competitions/acc/overview),
 [Tao's blog post](https://terrytao.wordpress.com/2026/09/11/sair-competition-andrew-curtis-challenge/).

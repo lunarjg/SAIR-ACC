@@ -5,6 +5,7 @@
 \usepackage{array}
 \usepackage{enumitem}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -41,9 +42,10 @@ SAIR Andrews--Curtis Challenge. Keeping the first relator fixed, AC moves act on
 relator through conjugacy in the Baumslag--Solitar group $\BS(n,n+1)$. We classify the resulting
 one-sided classes by an explicit invariant: the cyclic Britton length $k$, a sign pattern, and an
 exponent vector modulo a lattice of index $(n(n+1))^{(k-1)/2}$. We show that every class with
-$k=1$ is AC-trivial (so every $\MS(1,w)$ is), that two infinite families of classes with $k=3$
-are AC-trivial for all $n$, and that the class of $R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\
-x^{-2}yxy}$ is the Akbulut--Kirby presentation $\AK(n)$ in disguise. On the challenge pool the
+$k=1$ is AC-trivial (extending the case $n=1$ due to Shehper et al.), that two infinite families
+of classes with $k=3$ are AC-trivial for all $n$, and that the class of $R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\
+x^{-2}yxy}$ is the Akbulut--Kirby presentation $\AK(n)$ in disguise (a known equivalence, for
+which we give a two-line proof). On the challenge pool the
 invariant separates solved from unsolved problems exactly ($993$ classes, none mixed), and
 $159$ unsolved problems turn out to be $\AK(3),\dots,\AK(10)$.
 \end{abstract}
@@ -95,18 +97,31 @@ R(n,\alpha,\beta)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\ x^{-2}y^{\alpha}xy^{\beta}},
 1\le\alpha\le n-1,\ 1\le\beta\le n.
 \]
 \item \textbf{AC-trivial families} (Theorems~\ref{thm:k1}, \ref{thm:onen}, \ref{thm:half}). If
-$k=1$, $\MS(n,w)$ is AC-trivial; in particular every $\MS(1,w)$ is. For every $n\ge2$,
-$R(n,1,n)$ and $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial.
+$k=1$, $\MS(n,w)$ is AC-trivial; for $n=1$ this says that every $\MS(1,w)$ is, which is due to
+Shehper et al.~\cite[Thm.~2]{SMM24}. For every $n\ge2$, $R(n,1,n)$ and
+$R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial; the first is equivalent to a theorem of
+Shehper et al., the second is new as far as we know.
 \item \textbf{$R(n,1,1)$ is $\AK(n)$} (Theorem~\ref{thm:ak}). The automorphism $x\mapsto xy$,
-$y\mapsto y$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. This extends a
-computer-assisted result of Carreras~\cite{Car26} for $n=3$.
+$y\mapsto y$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. Combined with (A)
+this is equivalent to the known equivalence $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02}; what
+is new is the two-line proof.
 \item \textbf{The challenge pool} (Section~\ref{sec:data}). On the pool, the one-sided class
 separates solved from unsolved problems exactly, and $159$ unsolved problems are AC-equivalent,
 up to an automorphism, to $\AK(3),\dots,\AK(10)$.
 \end{enumerate}
 
-We have not yet checked carefully whether some of these statements appear in~\cite{SMM24,FTS26,PU16};
-any overlap will be credited in a revised version.
+\subsection*{Relation to prior work}
+Shehper et al.~\cite[Thm.~B]{SMM24} prove that $\MS(1,w)$ is AC-trivial for all $w$, that
+$\MS(n,y^{-1}xyx^{-1})$ is AC-trivial for all $n$, and that for fixed $n$ the presentations
+$\MS(n,y^{-k}x^{-1}yxy)$, $k\in\Z$, are AC-equivalent to each other and to $\AK(n)$, the last step
+using $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$ from~\cite{MMS02}. In our language these are the case $n=1$
+of Theorem~\ref{thm:k1}, the class $(1,n)$ of Theorem~\ref{thm:onen}, and the class $(1,1)$ of
+Theorem~\ref{thm:ak}; Theorem~\ref{thm:classification} explains why all $\MS(n,y^{-k}x^{-1}yxy)$ are
+equivalent (their exponent vectors are $(-k,1,1)$). Fagan et al.~\cite[App.~F]{FTS26} reduce $550$
+unsolved Miller--Schupp presentations with $n\le7$ to $261$ classes, without describing an
+invariant. As far as we can tell, the classification through conjugacy in $\BS(n,n+1)$
+(Theorem~\ref{thm:classification}), Theorem~\ref{thm:k1} for $n\ge2$, Theorem~\ref{thm:half} and the
+statements about the challenge pool are new.
 
 \section{Moves that keep one relator fixed}
 
@@ -235,7 +250,8 @@ when counting.
 \end{remark}
 
 \begin{theorem}\label{thm:k1}
-If $\MS(n,w)$ has $x$-length $1$, it is AC-trivial. In particular every $\MS(1,w)$ is AC-trivial.
+If $\MS(n,w)$ has $x$-length $1$, it is AC-trivial. In particular every $\MS(1,w)$ is AC-trivial
+\textup{(}for $n=1$ this is \cite[Thm.~2]{SMM24}, proved there by substitutions\textup{)}.
 \end{theorem}
 
 \begin{proof}
@@ -283,6 +299,13 @@ Take $r_1=x^{-2}yxy^{-1}$: its exponent vector $(0,1,-1)$ has residues $(1,n)$. 
 $yxy^{-1}=x^2$, so $x_j=x^{2^j}$ and $r_0=x_0^{-1}x_ny^{-1}=x^{2^n-1}y^{-1}$. Apply
 Lemma~\ref{lem:twostep}.
 \end{proof}
+
+\begin{remark}
+The class of $R(n,1,n)$ contains $\MS(n,y^{-1}xyx^{-1})$: its second relator
+$x^{-1}y^{-1}xyx^{-1}$ is cyclically $x^{-1}\cdot x^{-1}y^{-1}xy$, with exponent vector $(0,-1,1)$ and
+residues $(n-1,1)$, the image of $(1,n)$ under $\sigma$. So Theorem~\ref{thm:onen} is equivalent,
+by Theorem~\ref{thm:classification} and Remark~\ref{rem:sigma}, to \cite[Thm.~3]{SMM24}.
+\end{remark}
 
 \begin{theorem}\label{thm:half}
 For every $n\ge2$, $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ is AC-trivial.
@@ -346,10 +369,14 @@ $x^ny^{-(n+1)}$, which gives $\AK(n)$ up to the order of the relators. The last 
 from Lemma~\ref{lem:aut} and Theorem~\ref{thm:classification}.
 \end{proof}
 
-For $n=3$ this recovers, without computer search, the AC-equivalences
-$\MS(3,yx^2y)\sim\AK(3)\sim\MS(3,y^{-1}x^2y^{-1})$ certified by Carreras~\cite{Car26}: both lie
-in the class of $R(3,1,1)$ up to $\sigma$: the second relator of $\MS(3,y^{-1}x^2y^{-1})$ has exponent
-vector $(0,1,1)$, and $\MS(3,yx^2y)$ is its image under $\sigma$.
+As a statement, Theorem~\ref{thm:ak} is not new. $\AK(n)$ is AC-equivalent to
+$\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} (see also \cite[Prop.~5]{SMM24}), and the second relator
+$x^{-1}y^{-1}x^{-1}yxy$ of that presentation has pattern $(-1,-1,1)$ and exponent vector $(-1,1,1)$,
+so it lies in the class of $R(n,1,1)$. In the same way $\MS(n,y^{-k}x^{-1}yxy)$ has exponent vector
+$(-k,1,1)$ for every $k$, which recovers \cite[Thm.~6]{SMM24}. What $\varphi$ adds is a two-line proof.
+For $n=3$ the class also contains the presentations $\MS(3,yx^2y)$ and $\MS(3,y^{-1}x^2y^{-1})$, whose
+AC-equivalence with $\AK(3)$ Carreras~\cite{Car26} certified by computer: the second relator of
+$\MS(3,y^{-1}x^2y^{-1})$ has exponent vector $(0,1,1)$, and $\MS(3,yx^2y)$ is its image under $\sigma$.
 
 \begin{remark}[AK-like families]
 Grouping the classes $R(n,\alpha,\beta)$ by the $\Aut(F)$-orbit of $x^{-2}y^{\alpha}xy^{\beta}$ shows the
@@ -504,6 +531,9 @@ group on two generators and the Andrews--Curtis conjecture}, arXiv:math/0304305.
 \bibitem{MS99} C.~F.~Miller~III and P.~E.~Schupp, \emph{Some presentations of the trivial
 group}, in: Groups, Languages and Geometry (South Hadley, MA, 1998), Contemp. Math. \textbf{250},
 Amer. Math. Soc., 1999, 113--115.
+
+\bibitem{MMS02} A.~D.~Myasnikov, A.~G.~Myasnikov and V.~Shpilrain, \emph{On the Andrews--Curtis
+equivalence}, Contemp. Math. \textbf{296}, Amer. Math. Soc., 2002, 183--198; arXiv:math/0302080.
 
 \bibitem{Mya99} A.~D.~Miasnikov, \emph{Genetic algorithms and the Andrews--Curtis conjecture},
 Internat. J. Algebra Comput. \textbf{9} (1999), 671--686.

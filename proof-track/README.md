@@ -14,16 +14,18 @@ cd proof-track && latexmk -pdf main.tex
 1. Introduction and summary of results (A)–(D)
 2. One-sided moves, automorphisms, primitive relators (Lemmas 2.1–2.3)
 3. Classification of one-sided classes via BS(n, n+1) (Theorem 3.3); x-length 1 (Theorem 3.5)
-4. Two-step reductions: the families (1, n) and (⌊n/2⌋, ⌈n/2⌉) (Theorems 4.2, 4.3)
+4. Two-step reductions: the families (1, n) and (⌊n/2⌋, ⌈n/2⌉) (Theorems 4.2, 4.4)
 5. R(n,1,1) is AK(n) (Theorem 5.1); AK-like families
 6. Data from the challenge pool
 7. Questions
 
 ## Before submitting
 
-- [ ] A team member checks every proof (start with Theorem 5.1, then 4.2–4.3, then 3.3).
-- [ ] Check overlap with Shehper et al. (arXiv:2408.15332 v2), Fagan et al. (arXiv:2606.21611),
-      Panteleev–Ushakov (arXiv:1609.00325), and credit anything already known.
+- [ ] A team member checks every proof (start with Theorem 5.1, then 4.2 and 4.4, then 3.3).
+- [ ] Codex adversarial review (pending: Codex not yet connected through Reason Network).
+- [x] Overlap with Shehper et al. v2 and Fagan et al. checked on 2026-11-27 and credited in the
+      "Relation to prior work" paragraph: Thm. 3.5 for n = 1, Thm. 4.2 and Thm. 5.1 are known results.
+- [ ] Still unchecked for overlap: Panteleev–Ushakov (arXiv:1609.00325).
 - [ ] Fill in author names (`\author`) and check the bibliography entries.
 - [ ] Decide on Proof Track fields: conjecture **AC**, direction **proof** (partial results).
 

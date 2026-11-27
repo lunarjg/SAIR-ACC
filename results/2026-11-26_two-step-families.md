@@ -31,6 +31,9 @@ under σ: y ↦ y⁻¹).
 *Proof.* r₁ = x⁻²yxy⁻¹ lies in the class (a = (0, 1, −1)). In G₁, yxy⁻¹ = x², so x_j = x^(2^j)
 and r₀ = x₀⁻¹x_n y⁻¹ = x^(2ⁿ−1) y⁻¹, which is primitive. ∎
 
+**Prior work:** the class contains MS(n, y⁻¹xyx⁻¹) (exponent vector (0, −1, 1), residues (n−1, 1), the
+σ-image of (1, n)), so Theorem 3 is equivalent to Shehper et al. (arXiv:2408.15332 v2) Thm. 3.
+
 The best-known path lengths of this class in the pool are 206, 358, 604, 1084 for n = 7, 8, 9, 10,
 roughly 2ⁿ: the exponential Dehn function of BS(1, 2) at work.
 

@@ -1,8 +1,8 @@
 # Proof Track submission — draft description
 
 Fields: **Conjecture:** AC. **Direction:** proof (partial results). **Paper:** `proof-track/main.pdf`
-(link to be added). Status of this draft: written with Claude; not yet checked by a team member; one Codex
-adversarial review done (2026-11-27), its findings addressed in the paper.
+(link to be added). Status of this draft: written with Claude; not yet checked by a team member; three rounds of Codex
+adversarial review (2026-11-27), their findings addressed in the paper.
 
 ---
 
@@ -26,8 +26,10 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    (new as far as we know), by a two-step argument that makes F/⟨⟨r₁⟩⟩ a group where r₀ becomes
    primitive.
 3. **AK(n).** The automorphism x ↦ xy, y ↦ y maps R(n,1,1) to a presentation AC-equivalent to
-   AK(n). The equivalence AK(n) ~ MS(n, y⁻¹x⁻¹yxy) is due to Myasnikov–Myasnikov–Shpilrain; ours is
-   a two-line proof, and item 1 extends it to the whole class.
+   AK(n) (an explicit calculation), so the two have the same AC-triviality status. The genuine
+   AC-equivalence comes from Myasnikov–Myasnikov–Shpilrain's AK(n) ~ MS(n, y⁻¹x⁻¹yxy) and item 1;
+   together they show that the AC-class of AK(n) is invariant under Aut(F₂), as Panteleev–Ushakov
+   proved.
 
 *Computations on the pool (code and frozen data in the team repository):* the one-sided class
 separates solved from unsolved problems exactly (1,536 one-sided classes, none mixed, snapshot

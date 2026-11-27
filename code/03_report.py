@@ -34,19 +34,20 @@ def main(data, whitehead=False):
         cl = collections.defaultdict(list)
         for r in rows:
             cl[json.dumps(r['ms'][field])].append(r)
-        byk = collections.defaultdict(lambda: [0, 0, 0, 0])
-        mixed = 0
+        groups = collections.defaultdict(collections.Counter)    # k -> solved/unsolved/mixed groups
+        probs = collections.defaultdict(collections.Counter)     # k -> solved/unsolved problems
         for k, v in cl.items():
             kk = json.loads(k)[1]
             st = {r['status'] for r in v}
-            mixed += len(st) > 1
-            u = 'solved' not in st
-            b = byk[kk]
-            b[1 if u else 0] += 1
-            b[3 if u else 2] += len(v)
-        print(f'{name}: {len(cl)} ({mixed} mixed); k: [solved, unsolved, solved problems, unsolved problems]')
-        for k in sorted(byk):
-            print(' ', k, byk[k])
+            groups[kk]['mixed' if len(st) > 1 else st.pop()] += 1
+            for r in v:
+                probs[kk][r['status']] += 1
+        mixed = sum(g['mixed'] for g in groups.values())
+        print(f'{name}: {len(cl)} ({mixed} mixed)')
+        print('  k: groups solved/unsolved/mixed | problems solved/unsolved')
+        for k in sorted(groups):
+            g, p = groups[k], probs[k]
+            print(f"  {k}: {g['solved']}/{g['unsolved']}/{g['mixed']} | {p['solved']}/{p['unsolved']}")
 
     k3 = k3_classes(rows)
     print('\nunsolved k=3 classes (alpha,beta):problems, per n')
@@ -62,7 +63,9 @@ def main(data, whitehead=False):
         for (n, al, be), (cnt, st) in sorted(k3.items()):
             mins = W.orbit_min('XX' + 'y' * al + 'x' + 'y' * be, maxlen_slack=3, budget=20000)
             fam[min(mins)].append(f"n{n}({al},{be}){'S' if 'solved' in st else 'U'}{cnt}")
-        print('\nk=3 classes by Whitehead-minimal form of r1 (S/U = solved/unsolved, then #problems)')
+        print('\nk=3 sigma-orbits, one canonical representative x^-2 y^a x y^b each, grouped by the shortest\n'
+              'form found by a bounded Whitehead search (S/U = solved/unsolved, then #problems).\n'
+              'Representatives of the same class can have different Aut-types; this is not a class invariant.')
         for key, v in sorted(fam.items(), key=lambda t: (len(t[0]), t[0])):
             print(f'  {key:<16}', ' '.join(v))
 

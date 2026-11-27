@@ -29,8 +29,11 @@ python3 -I code/03_report.py data --whitehead
 | `03_report.py` | class tables, unsolved k=3 classes as R(n,α,β), Whitehead families | stdout |
 
 The snapshot changes as teams solve problems. To reproduce the numbers in `results/` exactly,
-replace `data/snap_ac.json` with `results/data/snapshot_ac_2026-11-26T0705Z.json`
-(official repo commit `a0fd6e6f52d82c93ccc06ab91d81e8fa3678256e`).
+replace `data/snap_ac.json` with `results/data/snapshot_ac_2026-11-26T0705Z.json`.
+`fetch_data.sh` checks out the official repository at commit
+`a0fd6e6f52d82c93ccc06ab91d81e8fa3678256e` (override with `OFFICIAL_COMMIT=HEAD`); its
+`competition/tools/verifier/data/manifest.json` has SHA-256
+`dc8587d7dc6855edfb8aad087f27f4db59c558f66bdf838b664c1634a357ad37`.
 
 ## Other scripts
 

@@ -48,7 +48,8 @@ def job(item):
     else:
         reps = T.reps_box(n, list(es), list(av), ARGS.B)
     hit = T.attack(n, reps, ARGS.budget, ARGS.gmax)
-    status = 'solved' if 'solved' in d['status'] else 'unsolved'
+    st = d['status']
+    status = 'mixed' if len(st) > 1 else next(iter(st))
     return n, es, av, status, d['count'], hit
 
 
@@ -75,7 +76,8 @@ def main():
     items = sorted(collect(rows, args.k).items())
     if args.limit:
         items = items[:args.limit]
-    print(f'k={args.k} classes={len(items)} method={args.method}', flush=True)
+    unit = 'sigma-orbits' if args.k == 3 else 'one-sided classes'
+    print(f'k={args.k} {unit}={len(items)} method={args.method}', flush=True)
     out = collections.Counter()
     with Pool(args.workers, initializer=init, initargs=(args,)) as pool:
         for n, es, av, status, cnt, hit in pool.imap_unordered(job, items):

@@ -1,5 +1,7 @@
 # Proof Track manuscript
 
+`submission_description.md`: draft text for the required description field.
+
 `main.tex` / `main.pdf`: *Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the
 Akbulut–Kirby family* (draft, 7 pages).
 

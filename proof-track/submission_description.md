@@ -1,0 +1,47 @@
+# Proof Track submission — draft description
+
+Fields: **Conjecture:** AC. **Direction:** proof (partial results). **Paper:** `proof-track/main.pdf`
+(link to be added). Status of this draft: written with Claude; not yet checked by a team member or
+by the planned Codex adversarial review.
+
+---
+
+**Partial results on the Andrews–Curtis conjecture for Miller–Schupp presentations, with an
+explanation of which challenge problems are unsolved.**
+
+We study the Miller–Schupp presentations MS(n,w) = ⟨x,y | x⁻¹yⁿx = y^(n+1), x = w⟩ (w of
+x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge pool.
+
+*What is established (proofs in the attached paper):*
+
+1. **One-sided classes.** Keeping r₀ = x⁻¹yⁿxy^−(n+1) fixed, AC moves can replace r₁ by anything
+   conjugate to r₁^±1 in BS(n,n+1). Using Britton/Collins in BS(n,n+1), the class of r₁ is given by
+   the cyclic x-length k, a sign pattern, and an exponent vector modulo an explicit lattice of index
+   (n(n+1))^((k−1)/2). For k = 3 the complete invariant is (a₂ mod n, a₃ mod n+1), so every such
+   problem is AC-equivalent to one of the short presentations
+   R(n,α,β) = ⟨x,y | x⁻¹yⁿxy^−(n+1), x⁻²y^α x y^β⟩.
+2. **AC-trivial families.** Every class with k = 1 is AC-trivial, for all n (the case n = 1, i.e.
+   all MS(1,w), is due to Shehper et al.). For every n ≥ 2, R(n,1,n) is AC-trivial (equivalent, via
+   item 1, to Shehper et al.'s theorem on MS(n, y⁻¹xyx⁻¹)), and R(n,⌊n/2⌋,⌈n/2⌉) is AC-trivial
+   (new as far as we know), by a two-step argument that makes F/⟨⟨r₁⟩⟩ a group where r₀ becomes
+   primitive.
+3. **AK(n).** The automorphism x ↦ xy, y ↦ y maps R(n,1,1) to a presentation AC-equivalent to
+   AK(n). The equivalence AK(n) ~ MS(n, y⁻¹x⁻¹yxy) is due to Myasnikov–Myasnikov–Shpilrain; ours is
+   a two-line proof, and item 1 extends it to the whole class.
+
+*Computations on the pool (code and frozen data in the team repository):* the one-sided class
+separates solved from unsolved problems exactly (993 classes, none mixed, snapshot 2026-11-26).
+The 524 unsolved problems with k = 3 reduce to 83 presentations R(n,α,β); 159 of them, the classes
+(n,1,1) for n = 3,…,10, are AK(3),…,AK(10) up to an automorphism. A bounded search for further
+two-step trivialisations found none in any unsolved class.
+
+*What remains open:* AC-triviality of AK(n) for n ≥ 3 and of the other unsolved classes
+R(n,α,β); classes with k ≥ 5; whether the AK-like families (classes grouped by the Aut(F₂)-type of
+the second relator) are generalised Akbulut–Kirby families.
+
+*Work by others that we use:* Miller–Schupp (the family; triviality of the group); Collins' lemma
+and Britton's lemma (Lyndon–Schupp); Myasnikov–Myasnikov–Shpilrain 2002 (AK(n) ~ MS(n,y⁻¹x⁻¹yxy));
+Shehper et al., arXiv:2408.15332 (MS(1,w) and MS(n,y⁻¹xyx⁻¹) AC-trivial; MS(n,y⁻ᵏx⁻¹yxy) all
+equivalent); Carreras, arXiv:2607.23611 (n = 3 certificates); Fagan et al., arXiv:2606.21611
+(benchmark and class counts); the SAIR snapshot and official problem files. AI assistance: the
+analysis, proofs and paper were prepared with Claude.

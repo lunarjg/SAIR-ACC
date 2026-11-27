@@ -28,23 +28,22 @@
 \author{SAIR-ACC team}
 % TODO: author names
 \thanks{SAIR-ACC is the authors' team; names will be added. Draft for the Proof Track of the SAIR
-Andrews--Curtis Conjecture Challenge, prepared with the assistance of an AI system (Claude). The
-computations are reproducible from the team repository. Not yet independently checked.}
+Andrews--Curtis Conjecture Challenge, prepared with the assistance of Claude and Codex. The
+computations are reproducible from the team repository. Awaiting independent team review.}
 \date{November 27, 2026}
 
 \begin{document}
 
 \begin{abstract}
-For the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$ of the trivial
-group, Andrews--Curtis moves that fix the first relator act on the second through conjugacy, up to
-inversion, in $\BS(n,n+1)$. We classify the resulting one-sided classes by an explicit invariant of a
-cyclically reduced conjugate: a sign pattern and an exponent vector modulo a lattice of index
-$(n(n+1))^{(k-1)/2}$, where $k$ is the number of letters $x^{\pm1}$. All classes with $k=1$ and two
-infinite families with $k=3$ are AC-trivial. For $n\ge2$, the automorphism $x\mapsto xy$ carries
-$R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\ x^{-2}yxy}$ to a presentation AC-equivalent to the
-Akbulut--Kirby presentation $\AK(n)$. In a snapshot of the SAIR Andrews--Curtis Challenge, each
-one-sided class of its $3{,}363$ Miller--Schupp problems is entirely solved or entirely unsolved, and, using a theorem of Myasnikov, Myasnikov and Shpilrain, $159$
-unsolved problems are AC-equivalent to $\AK(3),\dots,\AK(10)$.
+For the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$, fixing the
+first relator makes Andrews--Curtis moves on the second act by conjugacy up to inversion in
+$\BS(n,n+1)$. Up to cyclic rotation, a cyclically reduced representative with $k$ letters $x^{\pm1}$
+is classified by its sign pattern and exponent vector modulo a lattice of index
+$(n(n+1))^{(k-1)/2}$. All classes with $k=1$ are AC-trivial. For $k=3$, we prove three divisibility
+criteria using $y^{\pm d}xy^{\mp d}=x^2$, and give a syllable-length obstruction in this quotient.
+A short calculation relates $R(n,1,1)$ to the Akbulut--Kirby family. In the SAIR Challenge snapshot,
+the criteria and earlier reductions account for $36$ of $42$ solved orbits with $k=3$ under
+$y\mapsto y^{-1}$.
 \end{abstract}
 
 \maketitle
@@ -106,7 +105,8 @@ R(n,\alpha,\beta)=\pres{x,y}{r_0,\ x^{-2}y^{\alpha}xy^{\beta}},\qquad 1\le\alpha
 \]
 \item \emph{AC-trivial families}. Every class with $k=1$ is AC-trivial (Theorem~\ref{thm:k1}). For
 $n\ge2$, $R(n,1,n)$ and $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial
-(Theorems~\ref{thm:onen} and~\ref{thm:half}).
+(Theorems~\ref{thm:onen} and~\ref{thm:half}). Theorem~\ref{thm:power-families} gives three
+divisibility criteria and Proposition~\ref{prop:local-obstruction} locates a limit of this reduction.
 \item \emph{Akbulut--Kirby} (Theorem~\ref{thm:ak}, Corollary~\ref{cor:akinv}). For $n\ge2$, the
 automorphism $x\mapsto xy$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. With
 $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} this gives $R(n,1,1)\sim\AK(n)$ and
@@ -376,6 +376,88 @@ seed $s$ is twisted-conjugate to a power of some $x_j$; if moreover $r_1$ lies i
 $\MS(n,w)$, then $\MS(n,w)$ is AC-trivial by Lemma~\ref{lem:twostep}.
 \end{remark}
 
+\subsection{Changing the fixed relator}\label{sec:alternating}
+
+Repeated heights lead to another useful relation, $y^{\pm d}xy^{\mp d}=x^2$. We can arrange for it
+either in $r_1$ directly or in a new $r_0$, which we then keep fixed to reduce $r_1$.
+
+\begin{theorem}\label{thm:power-families}
+For parameters in the range of $R(n,\alpha,\beta)$, the following presentations are AC-trivial:
+\begin{enumerate}[label=(\roman*)]
+\item $R(n,d,n+1-d)$ when $d\mid n$ or $d\mid n+1$;
+\item $R(2m,m,d)$ when $d\mid m$ or $d\mid m+1$;
+\item $R(2m-1,d,m)$ when $d\mid m-1$ or $d\mid m$.
+\end{enumerate}
+Their images under $\sigma$ are AC-trivial as well.
+\end{theorem}
+
+\begin{proof}
+In (i), choose the representative $x^{-2}y^dxy^{-d}$ for $r_1$, using its residues
+$(d,n+1-d)$. Its quotient satisfies $x_{j+d}=x_j^2$. If $n=qd$, then
+$r_0=x^{2^q-1}y^{-1}$ in this quotient. If $n+1=qd$, then
+\[
+r_0=x^{-1}x_ny^{-1}=x^{-1}y^{-1}x_{n+1}=x^{-1}y^{-1}x^{2^q},
+\]
+whose cyclic rotation is $x^{2^q-1}y^{-1}$. Apply Lemma~\ref{lem:twostep}.
+
+In (ii), choose the exponent vector $(m-d,-m,d)$ for $r_1$, with residues $(m,d)$.
+In the resulting quotient $x_{j+m}=x_jx_{j+d}^{-1}$, so
+\[
+x_{2m}=x_mx_{m+d}^{-1}=x_0x_d^{-1}x_{2d}x_d^{-1}.
+\]
+Conjugating $r_0=x_0^{-1}x_{2m}y^{-1}$ by $y^{-d}$ gives
+$x^{-1}x_dx^{-1}y^{-1}$. In (iii), use $(-m-d,d,m)$, with residues $(d,m)$.
+Then $x_{j+m}=x_{j-d}^{-1}x_j$, so
+\[
+x_{2m-1}=x_{m-1-d}^{-1}x_{m-1}
+        =x_{-1-d}^{-1}x_{-1-2d}x_{-1-d}^{-1}x_{-1}.
+\]
+Conjugating $r_0=x_0^{-1}x_{2m-1}y^{-1}$ first by $x_0$ and then by $y^{1+d}$
+gives $x^{-1}x_{-d}x^{-1}y^{-1}$.
+
+Replace $r_0$ by the indicated word using Lemma~\ref{lem:onesided}. Apply the automorphism
+$x\mapsto xy^{-1}$, $y\mapsto y$. The new first relator is conjugate to
+$x^{-2}y^{\delta d}xy^{-\delta d}$ with $\delta=1$ in (ii) and $\delta=-1$ in (iii).
+Now keep this relator fixed, so $x_{j+\delta d}=x_j^2$. The same automorphism sends $r_1$ of
+vector $(a,b,c)$ with $a+b+c=0$ to a conjugate of $x^{-1}x_{a+1}^{-1}x_{a+b+1}y$.
+In (ii), conjugating this word by $y^d$ gives $x^{-2}x_{m+1}^{-1}x_1y=x^{-2}x_{m+1}^{-1}yx$, and a cyclic rotation
+gives $x^{-1}x_{m+1}^{-1}y$. In (iii), the word is $x^{-1}x_{1-m-d}^{-1}x_{1-m}y$,
+which becomes $x^{-1}x_{1-m}^{-1}y$ using $x_{1-m-d}=x_{1-m}^2$.
+
+Thus the remaining relator is conjugate to $x^{-1}x_t^{-1}y$, where $t=m+1$ in (ii)
+and $t=1-m$ in (iii). Under the respective divisibility conditions, $t\equiv 0$ or
+$1\pmod d$. In either case, write $t=i+\delta dq$ with $i\in\{0,1\}$ and $q\ge 0$,
+so that $x_t=x_i^{2^q}$. For $i=0$ the relator is already $x^{-1-2^q}y$.
+For $i=1$ it becomes $x^{-1}yx^{-2^q}$, a cyclic rotation of the same primitive word.
+Lemmas~\ref{lem:onesided}, \ref{lem:primitive}, and \ref{lem:aut} finish the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:local-obstruction}
+Let $d\ge 2$, $\delta\in\{1,-1\}$, and
+$H=\pres{x,y}{y^{\delta d}xy^{-\delta d}=x^2}$. If $t\not\equiv0,1\pmod d$,
+then $x^{-1}x_t^{-1}y$ is not conjugate in $H$ to any $x^py$.
+\end{proposition}
+
+\begin{proof}
+The kernel of the map $H\to\Z$ given by $y\mapsto1$, $x\mapsto0$ has generators $x_j$ and
+relations $x_{j+\delta d}=x_j^2$ for $j\in\Z$, by Reidemeister--Schreier rewriting.
+Relations involve only indices in a single residue class modulo $d$. Each such class
+defines a copy of the additive group $\Z[1/2]$, so the kernel is their free product.
+Write $\ell$ for syllable length in this product and $\theta$ for conjugation by $y$,
+which permutes the factors and preserves $\ell$.
+
+For an element $w$ of $y$-exponent sum $1$, write $w^N=U_Ny^N$. For
+$w=x^{-1}x_t^{-1}y$, the residues in $U_N$ are $0,t,1,t+1,\ldots,N-1,t+N-1$.
+Successive residues differ, so $\ell(U_N)=2N$. For $w=x^py$, the corresponding syllable
+length is at most $N$. Under conjugation by $h y^s$, with $h$ in the kernel, $U_N$ changes
+to $h\theta^s(U_N)\theta^N(h^{-1})$. The difference in syllable length is at most
+$2\ell(h)$, independent of $N$. This precludes conjugacy.
+\end{proof}
+
+The reductions for $R(8,4,3)$ and $R(9,3,5)$ reach this obstruction with $d=3$ and
+$t\equiv2\pmod3$. Both are AC-trivial by the paths in \texttt{ac-paths.txt}, which switch
+between relators and include steps that increase the sum of their cyclically reduced lengths.
+
 \section{\texorpdfstring{$R(n,1,1)$}{R(n,1,1)} and the Akbulut--Kirby presentation}\label{sec:ak}
 
 \begin{theorem}\label{thm:ak}
@@ -494,12 +576,22 @@ $\sigma$-orbits).}
 Each of the $1{,}536$ one-sided classes, and each of the $993$ $\sigma$-orbits, is solved or unsolved.
 \end{proposition}
 
-By Theorem~\ref{thm:classification}(ii) and Lemma~\ref{lem:aut}, an AC-trivialisation of one problem
-yields one for every problem of its class. Theorem~\ref{thm:k1} covers all $355$ problems with
-$k=1$, and Theorems~\ref{thm:onen} and~\ref{thm:half} with Remark~\ref{rem:sigma} cover $30$ of the
-$84$ solved classes with $k=3$ ($15$ of the $42$ solved $\sigma$-orbits, $364$ problems). In the
-$\sigma$-orbit of the class $(1,n)$ the smallest best-known lengths are $206,358,604,1084$ for
-$n=7,8,9,10$, against $2^n-1=127,255,511,1023$ from Remark~\ref{rem:length}.
+By Theorem~\ref{thm:classification}(ii) and Lemma~\ref{lem:aut}, a trivialisation of one problem
+yields one for every problem in its $\sigma$-orbit. Theorem~\ref{thm:k1} covers all $355$ problems
+with $k=1$. For $k=3$, Theorems~\ref{thm:onen} and~\ref{thm:half} cover $15$ of the $42$ solved
+$\sigma$-orbits ($364$ problems). The three parts of Theorem~\ref{thm:power-families} cover a
+further $8$, $8$ and $5$ orbits ($128$, $138$ and $88$ problems respectively), with no overlap
+among these additional cases. The general proofs thus cover $36$ orbits ($72$ of the $84$ solved
+one-sided classes, $718$ problems). These counts are obtained from the frozen class CSV.
+
+The paths in \texttt{ac-paths.txt} cover another three orbits, represented by $R(5,1,4)$, $R(8,4,3)$
+and $R(9,3,5)$ ($54$ problems). The remaining three solved orbits have representatives
+$R(6,2,4)$, $R(8,2,6)$ and $R(9,3,6)$, with $\alpha+\beta=n$. For such a pair, take exponents
+$(-n,\alpha,\beta)$ for $r_1$. Then $x_\alpha=x_0x_n$ in its quotient, so $r_0$ can be replaced by
+$x^{-2}y^\alpha xy^{-(\alpha+1)}$.
+
+In the $\sigma$-orbit of the class $(1,n)$ the smallest best-known lengths are $206,358,604,1084$
+for $n=7,8,9,10$, against $2^n-1=127,255,511,1023$ from Remark~\ref{rem:length}.
 
 \begin{table}[ht]
 \centering
@@ -519,7 +611,7 @@ n & unsolved $\sigma$-orbits $(\alpha,\beta)$: number of problems\\
 \bottomrule
 \end{tabular}
 \caption{The $83$ unsolved $\sigma$-orbits with $k=3$ ($149$ classes, $524$ problems), each named by
-the lexicographically smaller of $(\alpha,\beta)$ and $(n-\alpha,n+1-\beta)$.}
+the lexicographically smaller of $(\alpha,\beta)$ and $(n-\alpha,n+1-\beta)$.}\label{tab:unsolved-k3}
 \end{table}
 
 The $\sigma$-orbits of the class $(1,1)$ for $n=3,\dots,10$ contain $159$ unsolved problems ($78$ in
@@ -528,25 +620,16 @@ $R(n,1,1)$ or to $R(n,n-1,n)\sim\sigma(R(n,1,1))$, hence to $\theta(R(n,1,1))$ f
 $\theta\in\Aut(F)$, and so to $\AK(n)$ by Corollary~\ref{cor:akinv}. For $n=2$ this $\sigma$-orbit has
 $58$ problems, all solved.
 
-Finally, we ran two-step reductions on small representatives: for $k=3$, one class per
-$\sigma$-orbit and the representatives $x^{-1}y^ax^{-1}y^bxy^c$ with $b=\alpha+nt$,
-$c=\beta+(n+1)u$, $a=-b-c$, $|t|,|u|\le2$; for $k=5$, up to ten exponent vectors per class with
-entries in $[-8,8]$ and sum $0$. For each representative to which Remark~\ref{rem:fibre} applies and
-whose seed has length at most $400$ ($k=3$) or $300$ ($k=5$) in the fibre basis, a best-first search
-over twisted conjugates of the seed (steps $v\mapsto\psi^{\pm1}(v)$ and $v\mapsto zv\psi^{-1}(z)^{-1}$
-for $z$ a fibre basis letter or its inverse; new words of length at most $60$; at most $4000$ resp.\
-$2500$ words removed) looks for the empty word or a power of one basis element. Such a \emph{hit} proves the class
-AC-trivial by Remark~\ref{rem:fibre}. The budget counts words removed from the queue, and the length
-cap applies only to new words; the exact orderings are in \texttt{code/twostep.py}. There were
-hits in $7$ of the $42$ solved $\sigma$-orbits with $k=3$ (all covered by Theorem~\ref{thm:half}), in
-none of the $83$ unsolved ones, and in none of the $666$ classes with $k=5$. As the search also
-missed $35$ solved $\sigma$-orbits with $k=3$ and all four solved classes with $k=5$, this says
-little about the unsolved classes.
+The bounded searches in \texttt{code/twostep.py}, with logs in \texttt{results/data/}, found
+two-step reductions in $7$ solved $\sigma$-orbits with $k=3$, all covered by Theorem~\ref{thm:half}.
+They found none in the $83$ unsolved $\sigma$-orbits with $k=3$ and none in the $666$ one-sided
+classes with $k=5$. The search also missed $35$ solved $\sigma$-orbits with $k=3$ and all four
+solved classes with $k=5$.
 
 \section{Questions}
 
 \begin{question}\label{q:aktype}
-(a) For which of the $75$ unsolved $\sigma$-orbits of Table~3 other than those of $(1,1)$ is
+(a) For which of the $75$ unsolved $\sigma$-orbits of Table~\ref{tab:unsolved-k3} other than those of $(1,1)$ is
 $R(n,\alpha,\beta)$ AC-trivial? (b) Does any pair $(\alpha,\beta)\neq(1,1)$ have the Akbulut--Kirby
 property?
 \end{question}
@@ -559,9 +642,9 @@ Theorems~\ref{thm:onen} and~\ref{thm:half}?
 \begin{question}
 For any $(r_0,r_1)$, Lemma~\ref{lem:onesided} gives two local invariants: the conjugacy classes of
 the images of $r_1^{\pm1}$ in $F/\ncl{r_0}$, unchanged by moves on $r_1$, and those of $r_0^{\pm1}$ in
-$F/\ncl{r_1}$, unchanged by moves on $r_0$. A move on one relator may change the group carrying the
-other invariant. Can these data yield an obstruction to AC-triviality, or an algorithm deciding
-AC-triviality of $\MS(n,w)$ with $x$-length $3$?
+$F/\ncl{r_1}$, unchanged by moves on $r_0$. Changing the fixed relator changes the group carrying the invariant. Which such changes
+bypass the obstruction of Proposition~\ref{prop:local-obstruction}? Can the resulting sequence of
+quotients yield an obstruction or an algorithm for $\MS(n,w)$ with $x$-length $3$?
 \end{question}
 
 \begin{thebibliography}{99}

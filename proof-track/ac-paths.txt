@@ -1,0 +1,77 @@
+Compact AC paths on three Miller--Schupp representatives
+X and Y denote the inverses of x and y. The two start words and the
+end words are unordered. In each row choose signed cyclic rotations
+a and b of the two current relators, in the order shown. Replace the
+relator represented by a with the cyclic reduction of ab. Retain the
+relator represented by b. The moves use only inversion, conjugation and right
+multiplication, and each end pair has a relator of length one.
+The paths start after the one-sided reductions below. These are
+representative paths, with no challenge instance IDs.
+
+R(5,1,4)
+Apply y -> Y and take the second relator x^(-2) y^4 x y^(-4),
+with residues (4,2). Its quotient has x_5 = x_1^2 for x_j=y^j x y^(-j),
+so the first relator can be replaced by x^(-1) y x^2 y^(-2).
+Start: XyxxYY XXyyyyxYYYY
+yyyyXYYYYxx XXYxyy
+XYxyyX YYYYYYXyyyyyx
+XYYYYYYXyyyyxyy YYYYYYXyyyyyx
+yyyyXYYYYYxyy XYXyyyyxYYYY
+YYXYXyyyyxYY XYXYxyy
+XYYXyyyyxYYXY yyXYXYx
+XYXYYYXyyyyxYYXy YxyyXYX
+yyXYXYx XyyyXXYXYYY
+YYxyyyxyxxY XXYXYXYXyy
+YYxyxyxxyXXYX XXYXYXYXyy
+YXyyXXYXYX XXYXXXYxy
+XXYXYXXXYXXXy YXyxxxyxx
+yxxxyxxYX XXXXyxxYXXXY
+yxxxyXXYxxxx XXXXXyxxxxY
+yXXXXYxxxxx XXXXXXXYxyxxY
+XXXXXXXYxyxxY yXXYXXYx
+XXYXYXXXX YXyxxyxx
+xYXyxxyx XYxyxxxxy
+XXXXYXXXYxyXY yxYXXXXYX
+XXXXXYXXXYXXXY yXYxyxxxx
+yxYXyxxxxyxxx XXXYXyxYX
+yXYxyXYXXXYx XXXXYXyxY
+XXXXYXXXY yXYxyxxxx
+XXXXYXyxY yxxx
+End: X XXXY
+
+R(8,4,3)
+The second relator has residues (-4 mod 8, 3 mod 9) = (4,3).
+Start: XyyyyyyyyxYYYYYYYYY XXYYYYxyyy
+YYYXyyyyyyyyxYYYYYY XXYYYYxyyy
+YYYXXyyyyxYYY XXYYYYxyyy
+XYYYYxyyyyxxyyy xYYYXyyyyx
+yyyyxxYYYX XXYXYYY
+XXYxyxxxyyy xyyyxyx
+XXXYXyxYXYYYXYYY yyyxyxx
+XXYXYYY yyxyXYxyx
+YXyxYXYYX XYxyXYXYxy
+XYYXYYXXYxy YXyxyxYXyx
+yXYxyXYXYx XYXYYXyxY
+XYXYYXY yyxyxyXYx
+XYYXyxYXY yyxYXYXYxyyx
+XYYXyxyxyXYY yXYxyyx
+End: XYYXyxY Y
+
+R(9,3,5)
+Apply y -> Y. The second relator has residues (-3 mod 9, 5 mod 10) = (6,5).
+Start: XyyyyyyyyyxYYYYYYYYYY XXYYYxyyyyy
+YYYYYXyyyyyyyyyxYYYYY XXYYYxyyyyy
+XXYYYxyyyyy YYYYYXXyyyyyyx
+XXyyyyyyxYYYYY yyyyyXYYYXy
+YYYYYYxyyyx XyXXyyy
+XyyyxxYYYY yyyXyXX
+XXyyyxxYXyX YxYYYxx
+XXyxYxyX YxYYYxx
+XyyyXyX YxyXYxYYx
+XYxYYxYxy YXyxYXyxYx
+XXyyXyyXYxy YXyxYXyxYx
+YXyxYxYXyx XYxYxYYxy
+YYxYxYx XyXyxYXyy
+xYYxyXYxY Xy
+XYxyXyxYXyy Yx
+End: Xy Y

@@ -3,7 +3,7 @@
 `submission_description.md`: draft text for the required description field.
 
 `main.tex` / `main.pdf`: *Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the
-Akbulut–Kirby family* (draft, 7 pages).
+Akbulut–Kirby family* (draft).
 
 Build (TeX Live with `amsart`, `booktabs`, `enumitem`, `hyperref`):
 
@@ -16,10 +16,14 @@ cd proof-track && latexmk -pdf main.tex
 1. Introduction and summary of results (A)–(D)
 2. One-sided moves, automorphisms, primitive relators (Lemmas 2.1–2.3)
 3. Classification of one-sided classes via BS(n, n+1) (Theorem 3.3); x-length 1 (Theorem 3.5)
-4. Two-step reductions: the families (1, n) and (⌊n/2⌋, ⌈n/2⌉) (Theorems 4.2, 4.4)
+4. Two-step reductions, three divisibility criteria, and a local conjugacy obstruction
 5. R(n,1,1) and AK(n) (Theorem 5.1, Corollary 5.2); AK-like families
 6. Data from the challenge pool
 7. Questions
+
+`ac-paths.txt` records three representative paths used to check the reduction method. Before
+committing manuscript changes, check the hypotheses and proof steps, replay any new paths,
+verify updated counts against the frozen data, and rebuild the PDF.
 
 ## Before submitting
 

@@ -1,9 +1,7 @@
 # Proof Track submission — draft description
 
 Fields: **Conjecture:** AC. **Direction:** proof (partial results). **Paper:** `proof-track/main.pdf`
-(link to be added). Status of this draft: written with Claude; not yet checked by a team member; five rounds of Codex
-adversarial review (2026-11-27), their findings addressed in the paper (the last two rounds found
-only minor issues).
+(link to be added). Draft prepared with Claude and Codex, awaiting independent team review.
 
 ---
 
@@ -21,11 +19,11 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    (n(n+1))^((k−1)/2). For k = 3 the complete invariant is (a₂ mod n, a₃ mod n+1), so every such
    problem is AC-equivalent to one of the short presentations
    R(n,α,β) = ⟨x,y | x⁻¹yⁿxy^−(n+1), x⁻²y^α x y^β⟩.
-2. **AC-trivial families.** Every class with k = 1 is AC-trivial, for all n (the case n = 1, i.e.
-   all MS(1,w), is due to Shehper et al.). For every n ≥ 2, R(n,1,n) is AC-trivial (equivalent, via
-   item 1, to Shehper et al.'s theorem on MS(n, y⁻¹xyx⁻¹)), and R(n,⌊n/2⌋,⌈n/2⌉) is AC-trivial
-   (new as far as we know), by a two-step argument that makes F/⟨⟨r₁⟩⟩ a group where r₀ becomes
-   primitive.
+2. **AC-trivial families.** All classes with k = 1 are AC-trivial, including the n = 1 case
+   due to Shehper et al. For k = 3 we prove divisibility criteria for R(n,d,n+1−d),
+   R(2m,m,d), and R(2m−1,d,m). Two proofs change which relator is fixed to obtain a
+   power-conjugacy relation. We give a syllable-length obstruction to the final
+   conjugacy step in that quotient.
 3. **AK(n).** For n ≥ 2, the automorphism x ↦ xy, y ↦ y maps R(n,1,1) to a presentation AC-equivalent to
    AK(n) (an explicit calculation), so the two have the same AC-triviality status. The genuine
    AC-equivalence comes from Myasnikov–Myasnikov–Shpilrain's AK(n) ~ MS(n, y⁻¹x⁻¹yxy) and item 1;
@@ -37,9 +35,8 @@ problems, the one-sided class separates solved from unsolved problems exactly (1
 2026-11-26). The 524 unsolved problems with k = 3 fall into 149 classes (83 orbits under the
 automorphism y ↦ y⁻¹), each AC-equivalent to a short R(n,α,β); the 159 problems in the orbits
 (n,1,1), n = 3,…,10, are AC-equivalent to AK(3),…,AK(10) (by item 3; this also follows from Panteleev–Ushakov's
-result on automorphism moves for AK(n)). A bounded search for further two-step trivialisations
-found none in any unsolved class, but it also missed 35 of the 42 solved y ↦ y⁻¹ orbits with k = 3
-and all solved classes with k = 5, so this says little about difficulty.
+result on automorphism moves for AK(n)). General proofs cover 36 of the 42 solved orbits with
+k = 3 (718 problems). The three paths in `ac-paths.txt` cover another three orbits (54 problems).
 
 *What remains open:* AC-triviality of AK(n) for n ≥ 3 and of the other unsolved classes
 R(n,α,β); classes with k ≥ 5; whether other families of representatives admit a closed form like
@@ -51,4 +48,4 @@ Shehper et al., arXiv:2408.15332 (MS(1,w) and MS(n,y⁻¹xyx⁻¹) AC-trivial; M
 equivalent); Carreras, arXiv:2607.23611 (n = 3 certificates); Fagan et al., arXiv:2606.21611
 (benchmark and class counts); Panteleev–Ushakov, arXiv:1609.00325 (ACM-moves; automorphism moves
 for AK(n)); the SAIR snapshot and official problem files. AI assistance: the
-analysis, proofs and paper were prepared with Claude.
+analysis, proofs and paper were prepared with Claude and Codex.

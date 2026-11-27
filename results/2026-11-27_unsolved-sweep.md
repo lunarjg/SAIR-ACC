@@ -17,7 +17,7 @@ implementations on 6,000 random cases.
 
 L is the starting total cyclic length. The unsolved targets are a shortest problem in each unsolved
 σ-orbit of Miller–Schupp problems, excluding the eight AK(n) orbits, and every unsolved problem
-labelled other. The search exhausted every state below the cap for 285 of targets 1–400, 104 of
+labelled other. The search ran out of queued states (under the deduplication and the pre-reduction cutoff L+16) for 285 of targets 1–400, 104 of
 551–700 and 118 of 1171–1403 (counts for the other ranges were not collected), and for 33 targets
 also below L+16. Targets 401–1403 ran in separate cloud sessions with `code/cpp/sweep_chunk.sh`;
 the summaries for targets 1–400, the L+16 run and the calibration are in

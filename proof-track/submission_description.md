@@ -18,11 +18,11 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    the cyclic x-length k, a sign pattern, and an exponent vector modulo an explicit lattice of index
    (n(n+1))^((k−1)/2). For k = 3 the complete invariant is (a₂ mod n, a₃ mod n+1), so every such
    problem is AC-equivalent to one of the short presentations
-   R(n,α,β) = ⟨x,y | x⁻¹yⁿxy^−(n+1), x⁻²y^α x y^β⟩. For AC-triviality alone, the reduction of
-   x-length three to these residues is due to Sneiderman (ACC-P000002); the classification for
-   k ≥ 5 and the converse (distinct residues give distinct classes) are new.
-2. **AC-trivial families.** All classes with k = 1 are AC-trivial, including the n = 1 case
-   due to Shehper et al. For k = 3 we prove divisibility criteria for R(n,d,n+1−d),
+   R(n,α,β) = ⟨x,y | x⁻¹yⁿxy^−(n+1), x⁻²y^α x y^β⟩. Sneiderman (ACC-P000002) proved that
+   AC-triviality depends only on these residues; the one-sided classification (for k = 3 the
+   equivalence within a residue pair and the separation of distinct pairs, and every k ≥ 5) is new.
+2. **AC-trivial families.** All classes with k = 1 are AC-trivial (n = 1: Shehper et al.; all n:
+   also a consequence of Sneiderman's explicit family, which contains every x⁻¹yᶜ). For k = 3 we prove divisibility criteria for R(n,d,n+1−d),
    R(2m,m,d), and R(2m−1,d,m); they contain R(n,1,n) and R(n,⌊n/2⌋,⌈n/2⌉) as special cases.
    The criteria for R(2m,m,d) and R(2m−1,d,m), and hence R(n,⌊n/2⌋,⌈n/2⌉), were proved first by
    Sneiderman (ACC-P000002, square family G(p,s) with p | s or p | s+1); the criterion for
@@ -60,12 +60,13 @@ cases that go beyond the direct and non-increasing two-product tests. At 119 of 
 Whitehead minima every first product increases cyclic length. One of these cases
 has least peak 17 from length 14 in the move model allowing common basis changes.
 
-*The unsolved problems:* 80% of them (2,146 of 2,672) are blocked: after basis reduction every
-first product increases cyclic length, against 4% of the solved problems. A best-first search
-modulo Aut(F₂) with all the endpoints above reaches an endpoint for 400 of 400 sampled solved
-problems and for none of 1,403 unsolved targets within length cap L+10. Every solved k = 3 orbit
-not covered by the general theorems lies on the boundary of the criterion for R(n,d,n+1−d)
-(d ∤ n, d ∤ n+1), where the unsolved family R(n,1,n−1), n ≠ 5, also lies.
+*The unsolved problems:* for 80% of the unsolved problems in the snapshot (2,146 of 2,672) and 4% of
+the solved ones, every product of signed rotations at every simultaneous Whitehead minimum increases
+the total cyclic length. A best-first search modulo Aut(F₂) with all the endpoints above reaches an
+endpoint for 400 of 400 sampled solved problems and for none of the 1,403 unsolved targets tested,
+within length cap L+10. The solved k = 3 orbits covered neither by our theorems nor by Sneiderman's
+are exactly four orbits on the boundary of the criterion for R(n,d,n+1−d) (d ∤ n, d ∤ n+1); in the
+snapshot the classes R(n,1,n−1), n = 4, 6, …, 10, on the same boundary are unsolved.
 
 *What remains open:* AC-triviality of the unsolved classes, including AK(n) for n ≥ 3,
 and whether additional families admit uniform reductions.

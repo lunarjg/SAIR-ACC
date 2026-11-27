@@ -46,6 +46,9 @@ replace `data/snap_ac.json` with `results/data/snapshot_ac_2026-11-26T0705Z.json
 | `run_acsearch_k3.py` | runs `acsearch.py` on the canonical representative of every k=3 sigma-orbit |
 | `export_acsearch_paths.py` | writes acsearch paths, with every automorphism used, for given R(n,a,b) |
 | `verify_acsearch_paths.py` | independent replay of those paths (shares no code with `acsearch.py`) |
+| `inspect_solved.py` | direct and one-product reductions for solved problems labelled other |
+| `inspect_length_barriers.py` | two-product audit, weighted overlaps, and blocked Whitehead minima |
+| `verify_solved_coverage.py` | replays the paths and checks that they cover the remaining solved other problems |
 
 ## Modules
 
@@ -55,3 +58,5 @@ replace `data/snap_ac.json` with `results/data/snapshot_ac_2026-11-26T0705Z.json
 | `bs.py` | Britton reduction and cyclic reduction in BS(n, n+1) |
 | `lattice.py` | the y-exponent lattice, Hermite normal form, class keys |
 | `twostep.py` | free-by-cyclic fibre data and the twisted-conjugacy search |
+| `abelian_pair.py` | basis-change key for pairs with unimodular exponent-sum matrices |
+| `torus_quotient.py` | cyclic signatures and exact primitive-target test in torus-knot quotients |

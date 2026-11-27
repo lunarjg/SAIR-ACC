@@ -13,13 +13,15 @@ cd proof-track && latexmk -pdf main.tex
 
 ## Contents
 
-1. Introduction and summary of results (A)–(D)
+1. Introduction and summary of results (A)–(E)
 2. One-sided moves, automorphisms, primitive relators (Lemmas 2.1–2.3)
 3. Classification of one-sided classes via BS(n, n+1) (Theorem 3.3); x-length 1 (Theorem 3.5)
-4. Two-step reductions, three divisibility criteria, and a local conjugacy obstruction
+4. Two-step reductions, three divisibility criteria, and an exact power-quotient test
 5. R(n,1,1) and AK(n) (Theorem 5.1, Corollary 5.2); AK-like families
-6. Data from the challenge pool
-7. Questions
+6. Alternating classes and other fixed-relator reductions
+7. Basis changes, overlap, and constant-length paths
+8. Frozen challenge data and solved-pool coverage
+9. Questions
 
 `ac-paths.txt` records three representative paths used to check the reduction method.
 `acsearch-paths.txt` records three paths found by `code/acsearch.py`, which interleave AC-moves with
@@ -27,6 +29,11 @@ automorphisms; check them with
 `python3 -I code/verify_acsearch_paths.py proof-track/acsearch-paths.txt 6,2,4 8,2,6 9,3,6`. Before
 committing manuscript changes, check the hypotheses and proof steps, replay any new paths,
 verify updated counts against the frozen data, and rebuild the PDF.
+
+The [solved-pool audit](../results/2026-11-27_solved-coverage.md) documents coverage of the
+7,443 solved problems and gives the command to replay the 4,390 archived cases.
+The [length-barrier audit](../results/2026-11-27_length-barriers.md) gives the finite
+length-cap example and its path.
 
 ## Before submitting
 

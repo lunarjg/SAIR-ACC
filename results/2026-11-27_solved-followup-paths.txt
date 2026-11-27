@@ -1,0 +1,223 @@
+Follow-up AC paths from five solved Miller--Schupp orbits
+
+X and Y denote x^-1 and y^-1. A line "M a b" uses signed cyclic forms a
+and b of the two current relators, in the given order. Replace the
+relator represented by a with the cyclic reduction of ab. A line
+"A a b" applies the automorphism x -> a, y -> b to both relators.
+Free and cyclic reduction, inversion and order are implicit between
+lines. The automorphisms are signed permutations and elementary
+Nielsen transformations. They preserve AC-triviality; they can be
+transported back through an AC-trivialisation.
+
+Each path starts from a representative selected by the one-sided
+class key; the problem ID is a corresponding normalised example
+in the frozen CSV. The original submitted paths were not used.
+
+At the end, YXXyx is a cyclic rotation of XXyxY, giving
+y x Y = x^2. Write x_j = y^j x y^-j. The other relator YYXyX =
+Y x_(-1)^-1 x^-1 becomes Y x_(-1)^-3, conjugate by y^2 to x^-3 Y.
+It can be replaced by that primitive word while holding XXyxY fixed.
+
+R(6,2,4) (ac-00316)
+Start: XyyyyyyxYYYYYYY XyXyyxYYY
+A xy y
+M XYYYYYYxyyyyyyy YYYXXyyx
+A x Y
+M XXyyyyxYYYY yyyXXYYx
+A X Y
+M XXYxyyyyXYY yyxYYXXy
+A X y
+M XYYxxyyy xyxxYXyyx
+A X Y
+M XYYYXYXXy YYXXYXXyx
+A x yX
+A xY y
+A Y X
+M XYxxYxyyXy Yxxyyyx
+M XYYYXXy Yxyyxyyxx
+A xY y
+A xY y
+A x Y
+M XXXYYYXYY yyyXYYxx
+A X Y
+M XYYYxyyX Yxyyxyyyx
+A xY y
+A xY y
+A X y
+M XXYYXyyxY yXYYYXX
+A Y X
+M XXYxYYX yxyyyyxx
+A xY y
+M XYYXYxyy Yxxyyyx
+M XYYYXXy YXXYXyx
+A x yX
+A y x
+M XXyXYYY yXYXYx
+A xY y
+A Y X
+M XXyxyyy YXyyx
+A xy y
+A xy y
+M XXyxyy YXyyx
+A xy y
+A xy y
+A y X
+End: YYXyX YXXyx
+
+R(8,2,6) (ac-01909)
+Start: XyyyyyyyyxYYYYYYYYY XyXyyxYYY
+A xy y
+M XYYYYYYYYxyyyyyyyyy YYYXXyyx
+A x Y
+M XYYYYYYxxyyyyyy YYYXyyxx
+A X y
+M XYYYxxyyyyyyxYY xYYXyyyx
+A X Y
+M XYYYYYYXyyXyy YYYXXyyx
+A X Y
+M XYYYxyyX YYxyxxyyyyx
+A xY y
+A X y
+M XYYYXXYXyyy YYXXYXXyyx
+A x yX
+A x yX
+A X Y
+M XXYYxxYxyXXy Yxxyyyx
+M XYYxxYxyyyy Yxxyyyx
+A X Y
+M XXYXXyXYYY yyyxxYx
+A X Y
+M XXyXYYY yXXYXYx
+A xY y
+A x yx
+A Y x
+M XYYXYxYXy YYXXyx
+A x yX
+M XXyyxyy yXyXYxx
+A xy y
+M XYxyxyX yyyXXyx
+A x Y
+M XYxYYYX yyyxyXyx
+A xY y
+A xY y
+A xY y
+A X y
+M XyxyX yyyXYYx
+A xy y
+A xy y
+A xy y
+A x Y
+M XYYxyyy YXXyx
+A Y x
+M XYxxyy YXyyx
+A y x
+End: YYXyX YXXyx
+
+R(9,3,6) (ac-00579)
+Start: XyyyyyyyyyxYYYYYYYYYY XyXyyyxYYYY
+A xy y
+M XYYYYYYYYYxyyyyyyyyyy YYYYXXyyyx
+A x Y
+M XXyyyyyyxYYYYYY yyyyXXYYYx
+A X Y
+M XXYYxyyyyyyXYYY yyyxYYYXXy
+A X y
+M XYYYxxyyyy xyxxYYXyyyx
+A X Y
+M XYYYYXYXXyy YYYXXYXXyyx
+A x yX
+M XYxYxxyxyXyXy yxyxyyXyx
+A xY y
+A Y x
+M XXYXyyxyyyXXY yxYYYxx
+M XYYYYXyyxyyy YYYxxyx
+A Y x
+M XXXyxxYYY yXyyxxx
+A y x
+M XXXyxxYY yyyxYxx
+M XXyXYYY yXYXXYx
+A xY y
+A x yx
+A x yx
+A Y X
+M XYxyyxxYY YXXyx
+A x Y
+M XYYxxyyy xYXyx
+M XYxxyyyxY xYXyx
+A X Y
+M XYYYXyXy YXXyx
+A Y x
+M XXyxyyy YXyyx
+A xy y
+A xy y
+M XXyxyy YXyyx
+A xy y
+A xy y
+A y X
+End: YYXyX YXXyx
+
+k=5, n=2 (ac-04263)
+Start: XyyxYYY XXYxyXYxy
+A x Y
+M XYYxyyy YXyxYXXyx
+A x Y
+M XXyxYYXYxy YXyxxYXyx
+A xy y
+A Y X
+M XYxyXYXYxy YYXyXyx
+A xy y
+M XYYXYxYXy YYXXyx
+A x yX
+M XXyyxyy yXyXYxx
+A xy y
+M XYxyxyX yyyXXyx
+A x Y
+M XYxYYYX yyyxyXyx
+A xY y
+A xY y
+A xY y
+A X y
+M XyxyX yyyXYYx
+A xy y
+A xy y
+A xy y
+A x Y
+M XYYxyyy YXXyx
+A Y x
+M XYxxyy YXyyx
+A y x
+End: YYXyX YXXyx
+
+k=5, n=4 (ac-03833)
+Start: XyyyyxYYYYY XXYYxYXYYxy
+A x Y
+M XXyyxyXyyxY yXYYYYxyyyy
+A x Y
+M XXYYxYXyyxYYYY yyyyyXYYYYx
+A xY y
+A xY y
+A xY y
+A xY y
+A x Y
+M XYYYYxyyyyy YXYYxxyXyyx
+M XXyyxYYYYXyyxY yXYYxYXXyyx
+M XXyyxyXYYxY yXyyxYYYYYXXy
+M XYYxYYxxyyyyy YYYYXXyXXyyx
+M XXyyxYYYYXXy yXXyXYYxx
+A X Y
+M XXYxxYxyy YYxxyyyxx
+A y X
+M XXyyxxyyX YYYXYYxx
+M XXyyxyyy YYXyyyx
+A xy y
+A xy y
+A xy y
+A X Y
+M XXyxyy YYYXyyx
+A xy y
+A xy y
+M XYYxyyy YXXyx
+A Y x
+M XYxxyy YXyyx
+A y x
+End: YYXyX YXXyx

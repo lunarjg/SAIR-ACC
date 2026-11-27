@@ -35,19 +35,16 @@ computations are reproducible from the team repository. Awaiting independent tea
 \begin{document}
 
 \begin{abstract}
-For the Miller--Schupp presentations $\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}$ of the trivial
-group, fixing the first relator makes Andrews--Curtis moves on the second act by conjugacy up to
-inversion in $\BS(n,n+1)$. We classify the resulting one-sided classes: read off from a cyclically
-reduced representative with $k$ letters $x^{\pm1}$, the sign pattern up to rotation and the exponent
-vector modulo a lattice of index $(n(n+1))^{(k-1)/2}$ determine the class. All classes with $k=1$ are
-AC-trivial. For $k=3$ we prove three divisibility criteria for AC-triviality, based on the relation
-$y^{\pm d}xy^{\mp d}=x^2$, and an obstruction to the last step of this method. For $n\ge2$ the
-automorphism $x\mapsto xy$ carries $R(n,1,1)=\pres{x,y}{x^{-1}y^nxy^{-(n+1)},\ x^{-2}yxy}$ to a
-presentation AC-equivalent to the Akbulut--Kirby presentation $\AK(n)$. In a snapshot of the SAIR
-Andrews--Curtis Challenge, each one-sided class of the $3{,}363$ Miller--Schupp problems is entirely
-solved or entirely unsolved. Up to $y\mapsto y^{-1}$, our criteria cover $36$ of the $42$ solved
-classes with $k=3$ and explicit paths cover the other six, while $159$ unsolved problems are
-AC-equivalent to $\AK(3),\dots,\AK(10)$.
+For Miller--Schupp presentations, fixing one relator gives a conjugacy problem in
+$\BS(n,n+1)$. We classify the resulting one-sided classes by an exponent lattice.
+All classes of cyclic $x$-length one are AC-trivial, and three divisibility criteria
+give AC-trivial families of $x$-length three. We give exact tests for reaching a
+primitive relator in power-conjugacy and torus-knot quotients, and an overlap
+criterion for a product to preserve or decrease cyclic length. The
+reductions and explicit paths prove AC-triviality for all $7{,}443$
+solved presentations in the November 26, 2026 snapshot of the SAIR challenge.
+Another $159$ presentations in that snapshot are unsolved and AC-equivalent to
+Akbulut--Kirby presentations $\AK(3),\dots,\AK(10)$.
 \end{abstract}
 
 \maketitle
@@ -115,9 +112,13 @@ divisibility criteria, and Proposition~\ref{prop:local-obstruction} locates a li
 automorphism $x\mapsto xy$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. With
 $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} this gives $R(n,1,1)\sim\AK(n)$ and
 $\theta(\AK(n))\sim\AK(n)$ for every $\theta\in\Aut(F)$.
-\item \emph{The challenge} (Section~\ref{sec:data}). Each one-sided class of problems is entirely
-solved or entirely unsolved, and $159$ unsolved problems are AC-equivalent to
-$\AK(3),\dots,\AK(10)$.
+\item \emph{Reduction tests} (Sections~\ref{sec:other-quotients} and~\ref{sec:length}).
+We give a primitive-target test in torus-knot quotients, an exact key modulo common
+basis changes, and criteria for when the first product must increase cyclic length.
+\item \emph{The challenge} (Section~\ref{sec:data}). The reductions and saved paths cover all
+$7{,}443$ solved problems in the frozen snapshot. Every one-sided Miller--Schupp
+class is entirely solved or entirely unsolved, and $159$ unsolved problems are
+AC-equivalent to $\AK(3),\dots,\AK(10)$.
 \end{enumerate}
 
 \subsection*{Prior work}
@@ -441,27 +442,37 @@ For $i=1$ it becomes $x^{-1}yx^{-2^q}$, a cyclic rotation of the same primitive 
 Lemmas~\ref{lem:onesided}, \ref{lem:primitive}, and \ref{lem:aut} finish the proof.
 \end{proof}
 
-\begin{proposition}\label{prop:local-obstruction}
-Let $d\ge 2$, $\delta\in\{1,-1\}$, and
-$H=\pres{x,y}{y^{\delta d}xy^{-\delta d}=x^2}$. If $t\not\equiv0,1\pmod d$,
-then $x^{-1}x_t^{-1}y$ is not conjugate in $H$ to any $x^py$.
+\begin{proposition}[Exact local test]\label{prop:local-obstruction}
+Let $d\ge2$, $\delta=\pm1$ and $H=\pres{x,y}{y^{\delta d}xy^{-\delta d}=x^2}$.
+For $w$ of $y$-exponent sum $\varepsilon=\pm1$, write $w=g y^\varepsilon$, with $g$ in the
+kernel of the $y$-exponent map. Reduce $g$ in the free product of its $d$ dyadic factors, indexed
+by $x_j$ with $j\bmod d$. Whenever the last factor is the shift by $\varepsilon$ of the first,
+move the first syllable to the end with that shift and combine. Then $w$ is conjugate in $H$
+to the image of a primitive word exactly when at most one syllable remains.
 \end{proposition}
 
 \begin{proof}
-The kernel of the map $H\to\Z$ given by $y\mapsto1$, $x\mapsto0$ has generators $x_j$ and
-relations $x_{j+\delta d}=x_j^2$ for $j\in\Z$, by Reidemeister--Schreier rewriting.
-Relations involve only indices in a single residue class modulo $d$. Each such class
-defines a copy of the additive group $\Z[1/2]$, so the kernel is their free product.
-Write $\ell$ for syllable length in this product and $\theta$ for conjugation by $y$,
-which permutes the factors and preserves $\ell$.
+Reidemeister--Schreier rewriting gives the kernel the presentation with generators $x_j$ and
+relations $x_{j+\delta d}=x_j^2$, so each residue gives a copy of $\Z[1/2]$ and the kernel is their
+free product. For $\theta=\operatorname{conj}_y$, conjugating $gy^\varepsilon$ by the inverse of
+its first syllable has the stated effect on $g$, decreasing its length whenever the factors
+combine. With a remaining syllable one may conjugate by a power of $y$ to move it to the
+factor of $x$ and clear its power-of-two denominator. With zero syllables the result is
+$y^\varepsilon$. In each case the resulting $x^p y^\varepsilon$ is primitive.
 
-For an element $w$ of $y$-exponent sum $1$, write $w^N=U_Ny^N$. For
-$w=x^{-1}x_t^{-1}y$, the residues in $U_N$ are $0,t,1,t+1,\ldots,N-1,t+N-1$.
-Successive residues differ, so $\ell(U_N)=2N$. For $w=x^py$, the corresponding syllable
-length is at most $N$. Under conjugation by $h y^s$, with $h$ in the kernel, $U_N$ changes
-to $h\theta^s(U_N)\theta^N(h^{-1})$. The difference in syllable length is at most
-$2\ell(h)$, independent of $N$. This precludes conjugacy.
+In rank two primitive words with the same exponent vector are conjugate: complete them to
+bases, adjust the second element by inversion and multiplication by powers of the first to
+get the same matrix, then use that the kernel of $\Aut(F)\to\mathrm{GL}_2(\Z)$ is inner (Nielsen).
+Thus a primitive word of this $y$-exponent sum is conjugate to $x^p y^\varepsilon$.
+If $\ell\ge2$ syllables remain, the kernel part of $w^N$ has length $N\ell$, since the shifted
+boundaries do not cancel. Conjugation by $h y^s$ alters this length by at most $2|h|_{\rm syll}$:
+it shifts the factors and multiplies the kernel part at either end by shifts of $h^{\pm1}$.
+The corresponding length for $(x^p y^\varepsilon)^N$ is at most $N$, so it cannot be conjugate
+to $w$.
 \end{proof}
+
+For example, $x^{-1}x_t^{-1}y$ fails the test if $t\not\equiv0,1\pmod d$.
+
 
 \begin{remark}\label{rem:repeated}
 A word $x^{-1}y^ax^{-1}y^bxy^c$ with $a+b+c=0$ in a class $(\alpha,\beta)$ has a repeated height only if
@@ -540,6 +551,181 @@ of Theorem~\ref{thm:ak} shows that $(1,1)$ has this property ($\theta=\varphi$, 
 whether any other pair has it.
 \end{remark}
 
+\section{Other fixed-relator reductions}\label{sec:other-quotients}
+
+\begin{proposition}[Alternating classes]\label{prop:alternating-residues}
+For the cyclic pattern $(-1,-1,+1,\ldots,-1,+1)$ of length $2s+1$ ($s\ge1$), a class is
+specified by the $s$ pairs $(a_{2i}\bmod n,a_{2i+1}\bmod(n+1))$. All residues must be nonzero.
+\end{proposition}
+\begin{proof}
+At each opposite-sign gap the two adjacent lattice generators have coefficients divisible
+by the corresponding modulus. The residue map kills the lattice and is onto a group of
+order $(n(n+1))^s$, the index in Theorem~\ref{thm:classification}. The unique pair of consecutive
+negative signs fixes the rotation. Britton's pinch criterion gives the nonzero condition.
+\end{proof}
+
+For $n\ge2$ such a pattern with $s\ge2$ cannot contain a basis image of the power-conjugacy
+relator $x^{-2}y^dxy^{-d}$ up to conjugation and inversion. For $d=0$ the basis image is
+primitive and the argument below gives cyclic $x$-length one. For $d\ne0$, orient the
+second relator to $x$-exponent sum $-1$, and remove its $y$-exponent sum $b$ by $x\mapsto xy^b$.
+This preserves $r_0$ up to conjugacy and leaves opposite-sign gaps unchanged. By the
+primitive-word fact in Proposition~\ref{prop:local-obstruction}, the new base generator is
+conjugate to $x^\gamma$, $\gamma=\pm1$. After this conjugation, the complementary basis word
+is $x^c y^\varepsilon$ up to conjugation by a power of $x$: compare the basis matrices and use
+the same inner-kernel fact. Absorb the sign of $d$ in $\varepsilon$. The cyclic word is
+\[
+ x^{-2\gamma}y^\varepsilon(x^c y^\varepsilon)^{d-1}
+ x^\gamma(y^{-\varepsilon}x^{-c})^{d-1}y^{-\varepsilon},\qquad d\ge1.
+\]
+For $c\ne0$ and $d>1$ this has one block of each sign and every opposite-sign gap is
+$\pm1$, so it has no pinches. Otherwise its cyclic Britton length is at most three.
+Neither can give the stated alternating pattern.
+
+A different obstruction occurs for $r_1=x^{-1}(x^{-1}yxy^{-1})^b$, $b\ge2$. In
+$F/\ncl{r_1}$, put $t=x^{-1}yxy^{-1}$, so $x=t^b$. Substitution in both directions
+identifies the quotient with $\pres{t,y}{yt^by^{-1}=t^{b+1}}$. The image of $r_0$ is
+$t^{-b}y^{n-1}t^{b+1}y^{-n}$, with cyclic Britton length $2n-1$ for $n\ge2$:
+neither $b\mid b+1$ nor $b+1\mid b$. Every primitive word of $y$-exponent sum $-1$ in
+$F(x,y)$ is conjugate to $x^p y^{-1}$, whose image has stable-letter length one.
+Thus this representative cannot be reduced to a primitive first relator while holding
+the second fixed. The $n=b=2$ example is solved by changing the fixed relator.
+
+\paragraph{A common quotient for $R(3a,a,2a)$.}
+Write $X=x^{-1}$ and $Y=y^{-1}$. In the $\sigma$-partner, take $r_1=x^{-2}y^{2a}xy^{-2a}$.
+Then $x_{3a}=x_a^2$ in the quotient and we may replace $r_0$ by $x^{-1}x_a^2Y$.
+In each row, choose the displayed signed cyclic forms, replace the left one by their
+product, and apply the indicated generator inversions to both relators.
+\[
+\begin{array}{c|c|c}
+\text{Left word}&\text{Right word}&\text{Invert}\\ \hline
+X^2y^{2a}xY^{2a}&y^{a+1}X^2Y^a x&x,y\\
+X^2Y^{a-1}xy^{2a}XY^a&y^a xY^aX^2y&x\\
+XY^a x^2 y^{a+1}&xyx^2Y^{a-1}Xy^a x&x,y
+\end{array}
+\]
+Free and cyclic reduction give $Z^{-1} P Z X,\ Z^{-1} Q Z x$, with $Z=y^{a-1}$,
+$U=YX^2$, $P=Y^2 XU$, and $Q=U^2$. Multiplying the first by $x Z^{-1} Q Z$ makes
+its cyclic form $PQ=Y^2 XU^3$. Only the second relator then depends on $a$. This common
+quotient applies to all $a\ge1$. Complete paths are known here for $a=1,2,3$.
+
+\begin{proposition}[Torus-knot test]\label{prop:torus}
+In $T=\pres{x,y}{x^p=y^q}$ with coprime $p>q\ge2$, give $x,y$ degrees $q,p$ respectively.
+For a degree-one word let $v$ be its cyclically reduced image in $C_p*C_q$.
+If $v$ has $2t\ge2$ syllables, the possible exponent vectors of a primitive word whose image
+is conjugate in $T$ to the given word are
+\[
+ ((1-pb)/q,b),\qquad b=\pm t,\qquad q\mid 1-pb .
+\]
+The word has a primitive target exactly when one of these primitive words has cyclic
+image $v$ up to rotation. For other syllable lengths there is no primitive target.
+\end{proposition}
+
+\begin{proof}
+The central element $z=x^p=y^q$ has degree $pq$ and $T/\langle z\rangle=C_p*C_q$.
+Conjugacy in this quotient, together with equality of degree, implies conjugacy in $T$:
+the discrepancy after lifting is a power of $z$, with degree zero. Use the ordinary
+cyclic conjugacy test in the free product of cyclic groups.
+For a primitive exponent vector $(a,b)$ of degree one the signs are opposite, $b\ne0$,
+and $1\le |a|/|b|\le p-1$, since $q|a|=p|b|\pm1$. The positive primitive word of
+counts $(|a|,|b|)$ can be chosen with one $y$ per block and with $x$ runs of lengths
+$\lfloor |a|/|b|\rfloor$ or $\lceil |a|/|b|\rceil$. Indeed, writing $|a|=k|b|+r$, first
+use the Euclidean Nielsen construction of a positive primitive word of counts $(r,|b|)$:
+its $x$ letters are isolated since $r<|b|$. Then send $y\mapsto yx^k$ and apply the
+required signs. The primitive-word fact makes this choice sufficient.
+No block disappears modulo $p$ or $q$, so the cyclic syllable length is $2|b|$.
+This proves the test.
+\end{proof}
+
+The three presentations \texttt{ac-05823}, \texttt{ac-06073}, and \texttt{ac-03433}
+reduce to the same degree-one class in $T(5,2)$, with successive $x$ residues $(1,4,2,2,4)$.
+A primitive target would instead have $|b|=5$ and all its $x$ residues in $\{2,3\}$.
+The saved proofs bypass the fixed-relator obstruction. More generally the test identifies
+when a quotient still allows a primitive target, without searching infinitely many slopes.
+
+
+\section{Basis changes and length restrictions}\label{sec:length}
+
+\begin{proposition}[Exact basis key]\label{prop:basis-key}
+For a rank-two pair with unimodular exponent-sum matrix, apply a common automorphism
+taking that matrix to the identity and replace each relator by its cyclic word. The
+result depends only on the ordered, oriented pair up to common automorphism and
+independent conjugation. Taking the least result over sign and order choices gives an
+exact key for that relation with inversion and reordering allowed.
+\end{proposition}
+\begin{proof}
+Lift integer row reduction by Nielsen transformations. Two lifts of the inverse matrix
+differ by an inner automorphism, which does not affect cyclic words. A common
+automorphism on the input is canceled on abelianisation by the corresponding inverse
+matrix for the transformed pair, so gives the same key. Equality of keys conversely
+exhibits the basis changes and allowed word operations. Relator sign and order choices
+before matrix reduction induce only signed basis and relator changes afterwards.
+\end{proof}
+
+The basis key also gives a useful way to search. If the columns are the standard basis,
+multiplying the first relator by a cyclic form of the second to sign $\varepsilon=\pm1$
+is compensated by $x\mapsto xy^{-\varepsilon}$; the analogous second-relator step uses
+$y\mapsto yx^{-\varepsilon}$. These transformations preserve AC-triviality
+(Lemma~\ref{lem:aut}). For recognition without this normalisation, one can minimise a single
+relator by Whitehead moves~\cite[Ch.~I]{LS77}. In rank two the four right transvections
+suffice up to signed changes and inner maps. For the standard $\BS(n,n+1)$ relator the $x$-transvections preserve
+its cyclic class and the $y$-transvections give length $4n+2>2n+3$. For the power relation
+$x^{-2}y^dxy^{-d}$ with $d\ge2$, the increases give lengths $2d+4$ and $4d+1$.
+Peak reduction then implies that any minimal representative in these orbits is a signed
+cyclic form of the standard relator. This allows exact recognition after basis change.
+
+\begin{proposition}[Overlap test]\label{prop:overlap}
+Assign positive weights to generators and their inverses. For a pair of nontrivial cyclic
+relators of weights $m,n$, let $\lambda$ be the greatest weight of a shared contiguous
+cyclic segment, in either orientation and traversing at most one turn of each word.
+A product can preserve or decrease total weight exactly when $2\lambda\ge\min(m,n)$.
+If $\lambda<\min(m,n)$, the least change is $\min(m,n)-2\lambda$.
+\end{proposition}
+\begin{proof}
+Cyclically align a maximal overlap against its inverse to cancel at least $2\lambda$.
+Conversely, if both factors survive, the two junction cancellations have the form
+$A U B\cdot B^{-1} V A^{-1}$ and together give the shared cyclic segment $BA$.
+If a factor vanishes the overlap contains the whole shorter factor. Otherwise the best
+product has weight $m+n-2\lambda$, and the least total retains the shorter relator.
+In the full-overlap case cancel that whole word while replacing the longer one.
+Allowing arbitrary conjugates yields the same minimum: if their axes meet in the Cayley
+tree, move a common vertex to the identity and use signed rotations. If disjoint, the
+product reads $u h v h^{-1}$ with bridge $h$, in cyclically reduced form of weight
+$m+n+2|h|$. This is no improvement.
+\end{proof}
+
+For a segment $s$ let $c(s)$ count unsigned occurrences of each generator. At a fixed
+representative, some positive weighting opens a non-increasing product exactly when
+some $2c(s)-c(r_j)$ has a positive coordinate or is zero, where $r_j$ is either multiplier.
+This is the feasibility test for $w\cdot(2c(s)-c(r_j))\ge0$. It applies to any pair in
+any finite rank. On a weight cap $B$, the same axis argument gives a finite successor
+description even when arbitrary conjugates are allowed: the additional disjoint-axis
+products have bridge weight at most $(B-L-|r_j|)/2$, where $L$ is the current tuple
+weight. The weights are strictly positive, so these bridges can be enumerated.
+
+\begin{proposition}[Constant-weight paths]\label{prop:parity}
+For integer weights in a fixed basis, let $N$ be the normal closure of the even-weight
+relators. On a constant-weight AC path, $N$ and the conjugacy classes up to inversion
+of the odd relators in $F/N$ are preserved. In rank two with unimodular exponent matrix,
+if the weight character modulo two is nonzero and the total weight is even, no product
+preserves total weight, even after common basis changes on that level.
+\end{proposition}
+\begin{proof}
+Cyclic cancellation preserves weight modulo two. A product changes total parity by
+the multiplier's parity, hence permits only even multipliers on the level. An even
+relator changing by another even relator preserves $N$, and the image of an odd
+relator is unchanged by an even multiplier. Inversion and conjugation preserve the
+same data. In rank two the parity character on the two relators is a nonzero vector,
+since the exponent vectors form a basis mod two. Even total weight forces this vector
+to be $(1,1)$, regardless of a common basis change preserving that total.
+\end{proof}
+
+These data need not determine constant-weight connectivity. In ordinary length take
+$e=x^{11}y$ and $o_\pm=x^2 y^{\pm1}x^{-1}y^{\mp1}$. The two odd words have length five,
+are distinct as signed cyclic words and both map to $x$ in $F/\ncl{e}$. A level product
+must use $e$ as the multiplier. Even full cancellation of the odd factor leaves at
+least seven letters of the constant-sign even factor, so there is no such product.
+
+
 \section{The challenge}\label{sec:data}
 
 All data refer to the public snapshot of 2026-11-26, 07:05 UTC, and the official problem
@@ -614,6 +800,17 @@ preserve AC-triviality (Lemma~\ref{lem:aut}), and each path ends at a relator of
 \texttt{code/verify\_acsearch\_paths.py}, which shares no code with the search, replays the paths.
 So every solved $\sigma$-orbit with $k=3$ is accounted for.
 
+The four solved one-sided classes with $k=5$ form two $\sigma$-orbits. Representatives
+have second relators $x^{-1}(x^{-1}y^{-1}xy)^2$ at $n=2$ ($15$ problems) and
+$x^{-2}y^{-2}xy^{-1}x^{-1}y^{-2}xy$ at $n=4$ ($2$ problems). Their alternating residue
+pairs are $((1,1),(1,1))$ and $((2,4),(2,1))$. The last three $k=3$ orbits and
+both $k=5$ orbits admit paths to the common pair $(Y^2 XyX,YX^2yx)$.
+The paths appear in \path{results/2026-11-27_solved-followup-paths.txt}.
+The second relator gives $yxy^{-1}=x^2$.
+Conjugating the first by $y^2$ gives $x^{-1}x_1^{-1}y^{-1}$, which equals the primitive
+word $x^{-3}y^{-1}$ in the quotient. Together these results cover all $1{,}172$
+solved Miller--Schupp problems.
+
 In the $\sigma$-orbit of the class $(1,n)$ the smallest best-known lengths are $206,358,604,1084$
 for $n=7,8,9,10$, against $2^n-1=127,255,511,1023$ from Remark~\ref{rem:length}.
 
@@ -650,6 +847,53 @@ They found none in the $83$ unsolved $\sigma$-orbits with $k=3$ and none in the 
 classes with $k=5$. The search also missed $35$ solved $\sigma$-orbits with $k=3$ and all four
 solved classes with $k=5$.
 
+\subsection{Reduction of the remaining solved presentations}
+
+For the $6{,}268$ solved presentations labelled \emph{other}, the four rows below
+give disjoint coverage. The short-pair theorem is applied after common basis reduction.
+All products in the second and third rows are non-increasing in cyclic length.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+Reduction & Problems\\
+\midrule
+Direct primitive, short-pair, or fixed-relator test & 899\\
+One product followed by a primitive or fixed-relator test & 694\\
+Additional hits with at most two products & 285\\
+Saved paths, allowing length increases and basis changes & 4{,}390\\
+\midrule
+Total & 6{,}268\\
+\bottomrule
+\end{tabular}
+\caption{AC-triviality proofs for solved problems labelled \emph{other}.}
+\end{table}
+
+The direct tests include $875$ Miller--Schupp reductions after a basis change and
+two power-conjugacy reductions by Proposition~\ref{prop:local-obstruction}.
+Of the additional $285$, one uses a single product and the short-pair theorem.
+The other $284$ use two products. The pass identifies $k=1$ endpoints in $251$ of them.
+The archive \path{results/2026-11-27_solved-coverage-paths.json.gz} gives paths
+from representatives covering the remaining $4{,}390$ IDs.
+Of these, $3{,}047$ reach a $\BS(1,2)$ quotient, $1{,}331$ reach a primitive
+relator, and $12$ join verified paths using the key in Proposition~\ref{prop:basis-key}.
+The verifier \path{code/verify_solved_coverage.py} checks these paths and their
+coverage on the frozen input. The $1{,}172$ Miller--Schupp cases and the three
+$\AK(2)$ cases give the total of $7{,}443$ solved problems.
+
+For $119$ of the $4{,}390$ presentations, every simultaneous Whitehead minimum
+has a positive first-product length gap. At least one of these minima allows a
+decreasing product under some positive generator weights for $76$ of the $119$.
+The other $43$ are blocked for every such weighting at every unweighted minimum.
+Among the $119$, $53$ have even total length and hence admit no length-preserving
+product by Proposition~\ref{prop:parity}. For example, the normalised
+\texttt{ac-01359} has length $14$. Its reachable graph at cap $16$ has five states
+up to signed cyclic forms and signed generator permutations. Whitehead peak reduction
+keeps the basis changes within the cap. A path at cap $17$
+reaches a generator, so $17$ is the least peak in the move model allowing common
+basis changes. The enumeration and paths are in \path{results/2026-11-27_length-barriers.md}
+and its companion path file.
+
 \section{Questions}
 
 \begin{question}\label{q:aktype}
@@ -659,8 +903,8 @@ property?
 \end{question}
 
 \begin{question}
-For $k=5$ and $7$, which classes are AC-trivial, and do they form families uniform in $n$, like
-Theorems~\ref{thm:onen} and~\ref{thm:half}?
+Which unsolved classes with $k\ge5$ form AC-trivial families uniform in $n$?
+Does the common quotient for $R(3a,a,2a)$ give a uniform trivialisation for $a\ge4$?
 \end{question}
 
 \begin{question}

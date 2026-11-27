@@ -1,0 +1,158 @@
+Verified paths across cyclic-length barriers
+
+X=x^-1, Y=y^-1. Read the pair in sorted order after reducing each relator
+freely and cyclically and choosing its least signed rotation.
+A a b s t applies x -> a, y -> b to both words, then x -> s, y -> t.
+The first map is elementary Nielsen (or identity) and the second is a
+signed permutation. M i a b s t uses the signed cyclic forms a,b of the
+current pair in that order, replaces relator i (1-based) by their product
+up to cyclic rotation, then applies the signed map. The other relator
+is retained up to its signed cyclic form.
+
+Input is from the official manifest up to signed cyclic form and order.
+The initial A rows give the basis reduction. The quoted length bound
+starts at Start. End has a generator and the other relator's exponent
+in the remaining generator is +/-1, so deletion of the fixed generator
+and inversion complete the solution without increasing length.
+These are reconstructed paths, not the submitted sequences.
+
+ac-00041
+Input: XYXYYXYXYxy XYYXyyxY
+A xY y x y
+A x yX x y
+Start: XXYXYxy XYxYxyy
+A x yX X y
+M 1 XYxyxxyXY xYYXyx x Y
+A x yX x y
+M 2 XXYYxy YXXyxYx Y X
+A x yX x y
+A xY y y X
+M 1 XYxyxxyXY YYXyx Y x
+M 1 XYYxyX YXXyx X Y
+M 2 XYxyxxy xYXyx x y
+M 2 XXXY yxxyXYx X Y
+End: X XXXY
+Peak from Start: 15
+
+ac-01860
+Input: XXXyXYXXY XXYXyxyxY
+A x yX x y
+A x yX x y
+A x y x Y
+Start: XXXYXyy XYXYxyy
+M 2 XyyXXXY yyXYXYx X y
+A x yX X y
+A x yx x y
+A x yx x y
+M 1 XYXyxxxyXX YYxyx X Y
+M 1 XyxxxYX yxYYx x Y
+M 2 XXXYXyxY yXYYX x y
+M 1 XXXXYXY yXYxyxxx x y
+M 2 XXXYXyxY yXYXXYx x y
+M 1 XXXYXXY yXYxyxxx x y
+M 2 XXXYXyxY yxx x y
+End: X XXXYXyxY
+Peak from Start: 15
+
+ac-05402
+Input: XXXYY XXYXXYXYXXYXYXYXXYXYXY
+A xY y x y
+A x yx x y
+A x yx x y
+A x yx x y
+A x y y X
+Start: XXYXYXy XYxYXyy
+A x yX X y
+M 2 XYXyyX yxYXXYxyx x Y
+A x yX x Y
+A x yx x y
+M 1 XXYXyxxy YXXyxyx Y X
+M 1 XXYXyxy YXYxyyX X y
+M 2 XXXY yXyXYYx X Y
+M 2 XXXY Yxyyxxx X Y
+End: X XXXY
+Peak from Start: 15
+
+ac-07932
+Input: XXXXXyXyXXy XXyXXyXXyxY
+A x yx x y
+A x yx x y
+A x y X y
+Start: XXXYYxY XXyxYYY
+M 1 XXXYYxY yyyXYxx y x
+A x yX x y
+M 1 XXYxYxyX YYXXyxx y x
+A x yX X y
+M 1 XXYXYxyxy YXyXyx y X
+A xY y X y
+M 1 XXYXYxyyxy YXXyx y X
+M 1 XXYXYxYxy YXyxY x y
+M 1 XYXYxxYX YYXyx Y X
+M 1 XYYXXYXyy YXXyx x y
+M 1 XXYXXYXy YXXyx X Y
+M 1 XXXYXXYXy YxyXX x y
+M 2 XXXXXXXY yxxYX X Y
+M 2 XXXXXXXY yxxxxxx X Y
+End: X XXXXXXXY
+Peak from Start: 15
+
+ac-01359
+Input: XXyXyXYxxYxYxyXy XXyXyxYxYxYxy
+A xy y x y
+A x yX x y
+A x yX x y
+A x yX x y
+A x y X Y
+Start: XXYXyxy XXyyxYY
+M 2 XyxyXXY xyyXYYx x y
+M 2 XYxyxxY xYXyxYYXyx X y
+A x yX Y X
+A x yX x Y
+M 1 XXYXYxyxyxY yXYYxx y x
+A xy y Y X
+M 1 XXYXYxyxY YXYXyxx y x
+M 1 XXYXYYXyxy YXYxyyX x y
+M 2 XXXXY yxyxYYX X Y
+M 2 XXXXY YXyyxxxx X Y
+End: X XXXXY
+Peak from Start: 17
+
+ac-00264
+Input: XXXXyXXXyXY XXXyxYxxYxy
+A x yx x y
+A x yx x y
+A x yx x y
+A x y X Y
+Start: XXXXYXyy XYYXyxy
+M 2 XyyXXXXY yyxYXYx X y
+A x yX X y
+A x yx x y
+A x yx x y
+A x yx x y
+M 1 XXXXYXyxxxxy YXyyx x y
+M 1 XXXYXyxxxyy YXyyx X Y
+M 1 XXXYxYYxxyxY yXYxy x Y
+M 1 XXXYYXYxxxy YXyxY x y
+M 1 XYxxyxYXXXYY YYXyx Y X
+A x yX X y
+M 1 XXXXYYXyxyxy YXXyx X y
+A x yX X y
+M 1 XXYxyxyxxxYY yXYxx x y
+M 1 XXXYXYXyyxy YXXyx x y
+A x yx x y
+M 1 XXYXXYXyxyy YXXyx x Y
+M 1 XXYXyXXyXYxY yXXYx X y
+A x yx x y
+M 1 XXXYXyyyXY yXXYx x y
+M 1 XXXYXXYXyyy YXyxx y X
+A xY y Y x
+M 1 XXXYXyxyyXY yXXYx x y
+M 1 XXXYXXYXyxyy YXyxx X Y
+M 1 XXYXyXyxyXY yxYXX X y
+M 1 XXXYXYXy YXXyx x Y
+M 1 XXyXyXXXY yXXYx X y
+M 1 XXXXXYXYXy YxyXX x y
+M 2 XXXXXXXXY yxxYX X Y
+M 2 XXXXXXXXY yxxxxxxx X Y
+End: X XXXXXXXXY
+Peak from Start: 17

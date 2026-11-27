@@ -5,8 +5,8 @@ Fields: **Conjecture:** AC. **Direction:** proof (partial results). **Paper:** `
 
 ---
 
-**Partial results on the Andrews–Curtis conjecture for Miller–Schupp presentations, with an
-explanation of which challenge problems are unsolved.**
+**Partial results on the Andrews–Curtis conjecture for Miller–Schupp presentations and
+AC-triviality proofs for a frozen solved benchmark.**
 
 We study the Miller–Schupp presentations MS(n,w) = ⟨x,y | x⁻¹yⁿx = y^(n+1), x = w⟩ (w of
 x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge pool.
@@ -22,15 +22,19 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
 2. **AC-trivial families.** All classes with k = 1 are AC-trivial, including the n = 1 case
    due to Shehper et al. For k = 3 we prove divisibility criteria for R(n,d,n+1−d),
    R(2m,m,d), and R(2m−1,d,m); they contain R(n,1,n) and R(n,⌊n/2⌋,⌈n/2⌉) as special cases.
-   Two proofs change which relator is fixed to obtain a power-conjugacy relation. We give a
-   syllable-length obstruction to the final conjugacy step in that quotient, and show that for
-   words of x-length three, two-step reductions with a repeated height give exactly the first
-   criterion.
+   Two proofs change which relator is fixed to obtain a power-conjugacy relation. An exact
+   primitive-target test in that quotient also shows that for words of x-length three,
+   two-step reductions with a repeated height give exactly the first criterion.
 3. **AK(n).** For n ≥ 2, the automorphism x ↦ xy, y ↦ y maps R(n,1,1) to a presentation AC-equivalent to
    AK(n) (an explicit calculation), so the two have the same AC-triviality status. The genuine
    AC-equivalence comes from Myasnikov–Myasnikov–Shpilrain's AK(n) ~ MS(n, y⁻¹x⁻¹yxy) and item 1;
    together they show that the AC-class of AK(n) is invariant under Aut(F₂), as Panteleev–Ushakov
    proved.
+4. **Further reduction tests.** An explicit residue invariant covers the alternating
+   sign pattern in every odd x-length. A finite primitive-target test applies in torus-knot
+   quotients. The exponent-sum matrix gives an exact key modulo common basis changes.
+   A cyclic-overlap criterion characterises when one product can preserve or decrease
+   length, including for positive generator weights.
 
 *Computations on the pool (code and frozen data in the team repository):* on the Miller–Schupp
 problems, the one-sided class separates solved from unsolved problems exactly (1,536 one-sided classes, none mixed, snapshot
@@ -41,11 +45,18 @@ result on automorphism moves for AK(n)). General proofs cover 36 of the 42 solve
 k = 3 (718 problems). The three paths in `ac-paths.txt` cover another three orbits (54 problems),
 and the three paths in `acsearch-paths.txt` (AC-moves interleaved with automorphisms, replayed by
 `code/verify_acsearch_paths.py`) cover the last three, so every solved orbit with k = 3 is
-accounted for.
+accounted for. Both solved orbits with k = 5 have paths to the same power-conjugacy
+quotient as the last three k = 3 orbits.
 
-*What remains open:* AC-triviality of AK(n) for n ≥ 3 and of the other unsolved classes
-R(n,α,β); classes with k ≥ 5; whether other families of representatives admit a closed form like
-the one for R(n,1,1), which would give generalised Akbulut–Kirby families.
+These proofs cover all 1,172 solved Miller–Schupp problems. With the three AK(2)
+problems and the 6,268 presentations labelled “other”, they cover all 7,443 solved
+problems in the snapshot. The archive provides replayable paths for the 4,390 “other”
+cases that go beyond the direct and non-increasing two-product tests. At 119 of their
+Whitehead minima every first product increases cyclic length. One of these cases
+has least peak 17 from length 14 in the move model allowing common basis changes.
+
+*What remains open:* AC-triviality of the unsolved classes, including AK(n) for n ≥ 3,
+and whether additional families admit uniform reductions.
 
 *Work by others that we use:* Miller–Schupp (the family; triviality of the group); Collins' lemma
 and Britton's lemma (Lyndon–Schupp); Myasnikov–Myasnikov–Shpilrain 2002 (AK(n) ~ MS(n,y⁻¹x⁻¹yxy));

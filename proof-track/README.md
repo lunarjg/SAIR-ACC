@@ -10,6 +10,9 @@ paper on the repeated-height reduction. It proves the infinite AC-trivial
 families and characterises exactly when this reduction reaches a primitive relator.
 [PDF](divisibility.pdf) · [LaTeX](divisibility.tex)
 
+The fixed-relator lemma and the constructive divisibility theorem (4.6(i)) are
+formalized in Lean. [Lean project and verification commands](../lean/README.md)
+
 Build (TeX Live with `amsart`, `booktabs`, `enumitem`, `hyperref`):
 
 ```bash

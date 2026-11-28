@@ -625,6 +625,10 @@ powers by a bounded amount, as in Proposition~\ref{prop:local-obstruction}.
 The conjugacy required by the property is impossible for those $n$.
 \end{proof}
 
+So the property does not single out the Akbulut--Kirby presentations: it holds for every
+pair with $\alpha=1$ or $\beta=1$, and the open part concerns coprime $\alpha,\beta>1$
+(Section~\ref{sec:questions}).
+
 \section{Other fixed-relator reductions}\label{sec:other-quotients}
 
 \begin{proposition}[Torus-knot entry]\label{prop:torus-entry}
@@ -795,6 +799,10 @@ neither $b\mid b+1$ nor $b+1\mid b$. Every primitive word of $y$-exponent sum $-
 $F(x,y)$ is conjugate to $x^p y^{-1}$, whose image has stable-letter length one.
 Thus this representative cannot be reduced to a primitive first relator while holding
 the second fixed. The $n=b=2$ example is solved by changing the fixed relator.
+
+Two presentations are \emph{stably AC-equivalent} if they are joined by AC-moves together with
+\emph{stabilisation}, which adds a new generator $t$ and the relator $t$, and its inverse
+\emph{destabilisation}, which removes a generator that occurs only as a relator equal to it.
 
 \begin{proposition}[A stable reduction for commutator powers]\label{prop:stable-dual}
 For $n,b\ge2$, $\MS(n,(x^{-1}yxy^{-1})^b)$ is stably AC-equivalent,
@@ -1025,6 +1033,9 @@ reaches a primitive relator precisely in the cases below.
 \]
 \end{corollary}
 \begin{proof}
+Proposition~\ref{prop:torus} is stated for $p>q$; when the first exponent of the power
+relation is the smaller one, apply it with the roles of the two generators exchanged, and
+test a word of degree $-1$ through its inverse, inverting the primitive candidates back.
 In the first case put $p=n/\alpha$, $q=n+1$. The second word has degree $-1$
 and six syllables in $C_p*C_q$. By Proposition~\ref{prop:torus}, a primitive
 target has $u$-exponent $j=\pm3$, with $qj\equiv-1\pmod p$. As $q\equiv1\pmod p$,
@@ -1115,9 +1126,10 @@ For $n,p\ge2$ consider the two Baumslag--Solitar relators
 \[
 (x^{-1}y^nxy^{-(n+1)},\quad x^{-(p+1)}y x^py^{-1}).
 \]
-Their total cyclic length is $L=2n+2p+6$. The least first-product
-increase is $2\min(n,p)-1$, and any AC-trivialisation, allowing common
-basis changes, has peak cyclic length at least $L+2\min(n,p)-1$.
+Since $x^{-(p+1)}yx^py^{-1}=x^{-1}w$ with $w=x^{-p}yx^py^{-1}$ of $x$-exponent sum zero,
+the pair is $\MS(n,w)$ and presents the trivial group~\cite{MS99}. Its total cyclic length is
+$L=2n+2p+6$. The least first-product increase is $2\min(n,p)-1$, and any AC-trivialisation,
+allowing common basis changes, has peak cyclic length at least $L+2\min(n,p)-1$.
 \end{proposition}
 \begin{proof}
 A common cyclic segment avoids two consecutive letters of either generator.
@@ -1583,6 +1595,10 @@ existence of another solved $R(n,1,n-1)$ with $n\ge4$, remain unresolved here.
 
 \subsection{Higher \texorpdfstring{$x$}{x}-length and the diagonal family}
 
+We call $R((b+1)a,a,ba)$, $a,b\ge1$, the \emph{diagonal family}. For its $b=2$ subfamily
+$R(3a,a,2a)$ we call $(PQ,\ Z^{-1}QZx)$, obtained in Section~\ref{sec:other-quotients}, the
+\emph{common pair}.
+
 Theorem~\ref{thm:adjacent-powers} excludes the first-switch method through
 adjacent powers for every $k\ge5$. Proposition~\ref{prop:stable-dual} gives
 a stable reduction for a subfamily. We have no uniform ordinary
@@ -1636,8 +1652,8 @@ $L$ gives a positive semidecision procedure.
 The implementation in \path{code/bounded_ac.py} exhausts $261$ states
 at cap $18$ from the shortened $n=4$ pair $(A_{1,1},s_3)$, allowing basis changes,
 without reaching a generator. At cap $17$ it reaches a generator from
-$(A_{1,1},s_4)$, recovering the solved $n=5$ case. For the common diagonal pair
-at $a=4$, it exhausts $14$ states at cap $26$ without reaching a generator.
+$(A_{1,1},s_4)$, recovering the solved $n=5$ case. For the common pair at $a=4$,
+that is for $R(12,4,8)$, it exhausts $14$ states at cap $26$ without reaching a generator.
 These bounds apply from the indicated intermediate pairs. A decision
 procedure for unbounded ordinary AC-triviality of the three-letter classes
 remains open here.

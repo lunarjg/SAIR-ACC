@@ -26,7 +26,10 @@ cd proof-track && latexmk -pdf main.tex divisibility.tex
 6. Torus-knot reductions, sign patterns, adjacent powers, and a stable reduction to AK(b)
 7. Basis changes, overlap, and length bounds for two Baumslag–Solitar relators
 8. Frozen challenge data and solved-pool coverage
-9. Questions
+9. Answers to the extent established, with finite conjugacy obstructions and exact bounded search
+
+Run `python3 -I code/verify_question_quotients.py` to replay the finite quotient calculations
+in Section 9.
 
 `ac-paths.txt` records three representative paths used to check the reduction method.
 `acsearch-paths.txt` records three paths found by `code/acsearch.py`, which interleave AC-moves with

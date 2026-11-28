@@ -1302,32 +1302,165 @@ $(n,d)=(5,4),(6,4),(8,6),(9,6)$, the orbits of $R(5,1,4)$, $R(6,2,4)$, $R(8,2,6)
 unsolved for $d=n-1$ with $n=4,6,7,8,9,10$ and for $(n,d)=(7,5),(9,7),(10,8)$. In fact these four are exactly the solved orbits with $k=3$ covered neither by
 Theorem~\ref{thm:power-families} nor by~\cite{Sne26}.
 
-\section{Questions}
+\section{Questions and partial answers}\label{sec:questions}
 
-\begin{question}\label{q:aktype}
-(a) For which of the $75$ unsolved $\sigma$-orbits of Table~\ref{tab:unsolved-k3} other than those of $(1,1)$ is
-$R(n,\alpha,\beta)$ AC-trivial? (b) Does any coprime pair $\alpha,\beta>1$ have the
-Akbulut--Kirby property?
-\end{question}
+\subsection{The remaining three-letter classes and the Akbulut--Kirby property}
 
-\begin{question}
-For which $(n,d)$ with $1\le d\le n-1$, $d\nmid n$ and $d\nmid n+1$ is $R(n,d,n+1-d)$ AC-trivial?
-In particular, is $R(n,1,n-1)\sim\sigma(R(n,n-1,2))$ AC-trivial for some $n\ge4$ other than $5$, and what do the solved cases
-$(n,d)=(5,4),(6,4),(8,6),(9,6)$ have in common?
-\end{question}
+The $75$ unsolved $\sigma$-orbits other than those of $(1,1)$ contain $365$ problems.
+Their ordinary AC-triviality remains undetermined here. For the separate question of
+the Akbulut--Kirby property, the $37$ coprime pairs $\alpha,\beta>1$ occurring among
+the unsolved $k=3$ classes in the frozen table all fail the property.
 
-\begin{question}
-Which unsolved classes with $k\ge5$ form AC-trivial families uniform in $n$?
-Does the common quotient for $R(3a,a,2a)$ give a uniform trivialisation for $a\ge4$?
-\end{question}
+Here is a finite-quotient test that proves the latter assertion.
+For a prime $\ell$, a nonzero $\lambda\in\mathbb F_\ell$ and a degree bound $h$,
+form the group of pairs $(a,P)$ in $\mathbb F_\ell\times\mathbb F_\ell[T]_{\le h}$ with
+\[
+(a,P)(b,Q)=(a+b,P(T)+Q(T+a)).
+\]
+Adjoin $\tau$ of order $\operatorname{ord}(\lambda)$ acting by
+$(a,P)\mapsto(\lambda a,P(T/\lambda))$. For $\lambda^j\ne1$ a conjugacy invariant
+of $(a,P)\tau^j$ is
+\begin{equation}\label{eq:polynomial-invariant}
+I_j((a,P)\tau^j)=P\bigl(a/(\lambda^j-1)\bigr).
+\end{equation}
+Indeed, conjugate by the translation $a/(\lambda^j-1)$ to make the first
+coordinate zero. A further base-group conjugation between words with first
+coordinate zero has zero translation, so preserves the constant term.
+Conjugation by $\tau$ rescales $T$ and also preserves that term.
 
-\begin{question}
-For any $(r_0,r_1)$, Lemma~\ref{lem:onesided} gives two local invariants: the conjugacy classes of
-the images of $r_1^{\pm1}$ in $F/\ncl{r_0}$, unchanged by moves on $r_1$, and those of $r_0^{\pm1}$ in
-$F/\ncl{r_1}$, unchanged by moves on $r_0$. Changing the fixed relator changes the group carrying the invariant. Which such changes
-bypass the obstruction of Proposition~\ref{prop:local-obstruction}? Can the resulting sequence of
-quotients yield an obstruction or an algorithm for $\MS(n,w)$ with $x$-length $3$?
-\end{question}
+Use $t=xy^{-(\alpha+\beta)}$ and $t_i=y^ity^{-i}$ as in
+Proposition~\ref{prop:aktype}. Mapping $t$ to $g=(1,P)$ and $y$ to $\tau$
+gives a homomorphism from the fixed quotient if $g\,\tau^{\alpha+\beta}g\tau^{-(\alpha+\beta)}
+=\tau^\alpha g\tau^{-\alpha}$.
+If the property holds, its positive degree basis can be written
+$(t^p y,t^q y)$ up to common conjugation, with $|p-q|=1$.
+In any finite quotient the powers in the property depend only on $n$ modulo
+a common period. Use large $n$ congruent to $0$ and $-1$ modulo that period.
+At $n=0$ the comparison is between $y^{-1}$ and the inverse of the second
+basis word. At $n=-1$ it is between $x^{-1}y^{-1}x$ and the inverse of the
+first basis word. Both basis words must therefore have invariant $I_1=0$.
+
+For $(\alpha,\beta)=(2,3)$ take $\ell=73$, $\lambda=31$, $P=T^2+65T+52$.
+The recurrence holds, $g^{73}=1$, and the exponents $e$ for which $I_1(g^e\tau)=0$
+are $0,15,34$ modulo $73$. None are consecutive. The same verification,
+with the field and polynomial specified for each pair in
+\path{code/verify_question_quotients.py}, covers all $37$ observed pairs.
+Each certificate also applies to parameters congruent to its pair modulo
+$\operatorname{ord}(\lambda)$. The question for arbitrary coprime
+$\alpha,\beta>1$ remains open here.
+
+\subsection{The off-divisibility classes}
+
+In the frozen table, $13$ orbits of $R(n,d,n+1-d)$ have $d\nmid n$ and $d\nmid n+1$.
+The four with complete proofs have $(n,d)=(5,4),(6,4),(8,6),(9,6)$. All $13$ have
+$q=1$ in $n=qd+r$. This gives the same type of change of fixed relator
+$A_{q,r}=x^{-1}y^rx^{2^q}y^{-(r+1)}$ from Section~\ref{sec:other-quotients}.
+
+The auxiliary commuting-parameter quotient separates $q=1$ from $q>1$.
+Replace $y^d$ by an independent $z$ with $[y,z]=1$. In the quotient by
+$A_{q,r}$ and $zxz^{-1}=x^2$, put $m=2^q$. Conjugating
+$y^rx^m y^{-r}=xy$ by $z$ gives $(xy)^2=x^2y$, hence $y=1$.
+The remaining presentation is $C_{m-1}\rtimes_2\Z$, with $z$ acting by doubling.
+Conversely those relations imply the two relators and $[y,z]=1$.
+For $q=1$ the quotient is $\Z$, whereas for $q>1$ it has torsion. As in
+Proposition~\ref{prop:independent-parameter}, the latter case rules out reaching
+$y$ by AC-moves on the two relators in $F(x)*\Z^2_{y,z}$.
+
+For $R(n,1,n-1)$ set $d=n-1$. Pass to the $\sigma$-partner, keep
+$s_d=x^{-2}y^dxy^{-d}$ fixed and replace $r_0$ by $A_{1,1}=x^{-1}yx^2y^{-2}$.
+The following test rules out a primitive target while holding $A_{1,1}$ fixed
+for $d=3,\ldots,9$ modulo $80$. This includes the known solved $n=5$ case,
+whose saved path changes the fixed relator again.
+
+Put $t=x$ and $z=yx^{-1}$, with $z_i=t^izt^{-i}$. In the fixed quotient the relations
+are $z_{i+1}=z_i^{-1}z_{i-1}$. The degree-zero kernel is free on $z_0,z_1$ by the
+two unique extrema as in Remark~\ref{rem:fibre}. Conjugation $\phi$ by $t$
+takes $(z_0,z_1)$ to $(z_1,z_1^{-1}z_0)$.
+A primitive target of degree $-1$ is conjugate in the free group to $z^e t^{-1}$.
+In the even-degree subgroup send $(z_0,z_1,t^2)$ to the matrices over
+$\mathbb F_{41}$
+\[
+ A=\begin{pmatrix}13&0\\0&19\end{pmatrix},\quad
+ B=\begin{pmatrix}15&1\\13&31\end{pmatrix},\quad
+ D=\begin{pmatrix}19&4\\21&1\end{pmatrix}.
+\]
+The identities $DAD^{-1}=B^{-1}A$ and $DBD^{-1}=A^{-1}B^2$ verify the two
+actions of $\phi^2$, so this defines a homomorphism on that subgroup.
+For odd-degree words the trace of the image of the square is invariant under
+conjugation in the whole group. An odd-degree conjugator can be multiplied
+on the right by the original odd-degree word to obtain an even one.
+
+For $z^e t^{-1}$ this trace is $\operatorname{tr}(A^e(AB)^eD^{-1})$,
+since $\phi^{-1}(z_0)=z_0z_1$. As $A^{40}=(AB)^{40}=1$, its possible
+values are $\{6,7,8,9,12,19,22,28\}$.
+For $s_d$, put $V=y^d t^{-d}$. Conjugating $s_d$ by $t^2$ gives
+$V\phi(V)^{-1}t^{-1}$, whose square is $V\phi(V)^{-1}\phi^{-1}(V)V^{-1}t^{-2}$.
+Writing $d=2k+e$ with $e\in\{0,1\}$, the images of $V,\phi(V),\phi^{-1}(V)$ are
+$(ABD)^k A^e D^{-k}$, $(AD)^k B^e D^{-k}$ and
+$(D^{-1}AD^2)^k (AB)^e D^{-k}$, respectively. The computation gives, for
+$d=3,\ldots,9$, the traces $(38,37,18,26,2,5,38)$.
+They are disjoint from the primitive traces. The matrix powers in these
+expressions have period dividing $40$, so the test repeats modulo $80$ in $d$.
+The nine off-divisibility orbits still unsolved in the snapshot, and the
+existence of another solved $R(n,1,n-1)$ with $n\ge4$, remain unresolved here.
+
+\subsection{Higher \texorpdfstring{$x$}{x}-length and the diagonal family}
+
+Theorem~\ref{thm:adjacent-powers} excludes the first-switch method through
+adjacent powers for every $k\ge5$. Proposition~\ref{prop:stable-dual} gives
+a stable reduction for a subfamily. We have no uniform ordinary
+trivialisation of a family of the unsolved $k\ge5$ classes.
+
+For the common quotient of $R(3a,a,2a)$ there is a further fixed-relator
+obstruction. Use the notation of its common reduction, write $u=U$, and
+take the basis $w=(xu)(xu^2)^2$, $t=(xu^2)^{-1}$.
+Then $x=wt^3wt^2$, $u=t^{-2}w^{-1}t^{-1}$, $y^{-1}=ux^2$.
+The fixed relator is cyclically $x^2uxu^4$, of degree zero in $t$, and the
+other relator $y^{-(a-1)}u^2y^{a-1}x$ has degree $-1$.
+In the polynomial group above, use $\ell=23$, $\lambda=7$, $h=8$,
+and send $w$ to $(1,P)$ and $t$ to $\tau$, where
+\[
+P(T)=4+21T+19T^2+7T^3+T^5+T^6+10T^7+T^8.
+\]
+The fixed relator maps to $1$. The image of $w$ has order dividing $23$ and that
+of $y$ has order dividing $506$. The primitive candidates $w^e t^{-1}$ have
+$I_{-1}$ values in
+$\{0,1,2,3,4,5,6,7,8,9,11,12,15,17,19,22\}$, by checking $e\bmod 23$.
+The second relator has values $14,14,20$ for $a=4,5,8$, respectively.
+The common quotient therefore fails to give a primitive target with its
+relator fixed for those residues of $a$ modulo $506$, including $R(12,4,8)$.
+A uniform path with further changes of fixed relator remains open here.
+
+\subsection{Further switches and a bounded decision procedure}
+
+The five paths in \path{results/2026-11-27_solved-followup-paths.txt}
+exhibit changes of fixed relator that reach the common quotient $yxy^{-1}=x^2$.
+In that quotient the other relation is conjugate to $x^{-3}y^{-1}$, a
+primitive word. These paths give a bypass for those classes.
+
+For rank-two pairs with unimodular exponent-sum matrix, the axis argument of
+Proposition~\ref{prop:overlap} gives an exact decision procedure at any specified
+cap $L$ on total cyclic length. Form the finite graph on pairs of signed cyclic
+words. Enumerate rotation products for
+intersecting axes. For disjoint axes with current total length $l$, donor
+length $b$ and bridge length $j$, the successor length is $l+b+2j$, so only
+bridges with $2j\le L-l-b$ need be considered. If common basis changes are
+allowed, add the four right transvections and identify signed permutations.
+Peak reduction covers common automorphisms whose endpoints lie under the cap.
+A state with a generator can finish under the cap by deleting the occurrences
+of that generator from the other relator. Correcting the final order needs
+cyclic length at most $3$. This decides ordinary trivialisation at a cap
+$L\ge3$, and likewise in the model with common basis changes. Increasing
+$L$ gives a positive semidecision procedure.
+
+The implementation in \path{code/bounded_ac.py} exhausts $261$ states
+at cap $18$ from the shortened $n=4$ pair $(A_{1,1},s_3)$, allowing basis changes,
+without reaching a generator. At cap $17$ it reaches a generator from
+$(A_{1,1},s_4)$, recovering the solved $n=5$ case. For the common diagonal pair
+at $a=4$, it exhausts $14$ states at cap $26$ without reaching a generator.
+These bounds apply from the indicated intermediate pairs. A decision
+procedure for unbounded ordinary AC-triviality of the three-letter classes
+remains open here.
 
 \begin{thebibliography}{99}
 

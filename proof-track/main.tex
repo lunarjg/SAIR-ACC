@@ -899,6 +899,89 @@ was excluded. Coprimality also forces nonzero $y$-exponent sum, so the cyclic
 length is at least $M+1$.
 \end{proof}
 
+\begin{proposition}[An iterated substitution for the proportional parameters]\label{prop:diagonal-substitution}
+For $a,b\ge1$, the $\sigma$-partner of $R((b+1)a,a,ba)$ has a representative
+AC-equivalent to
+\[
+ \bigl(x^{-1}y^ax^2y^{-(a+1)},\ W_b\bigr),\qquad
+ W_b=x^{-1}\rho^b(x)^2,\quad \rho(x)=x^2y^{-1},\quad \rho(y)=y .
+\]
+In the independent-parameter group of Proposition~\ref{prop:independent-parameter},
+the same moves replace the pair by
+$(x^{-1}zx^2z^{-1}y^{-1},W_b)$.
+For $b\ge2$, with this first relator fixed, no single target word in that group
+specialises to a primitive relator for arbitrarily large $a$.
+\end{proposition}
+\begin{proof}
+In the independent-parameter group, hold $x^{-2}z^bxz^{-b}$ fixed.
+Then $z^{b+1}xz^{-(b+1)}=zx^2z^{-1}$, giving the new first relator.
+Fixing it gives $z^{-1}xz=x^2y^{-1}$, so conjugating the second relator by
+$z^{-b}$ and inverting yields $W_b$ in the quotient. The moves follow from the
+normal-closure calculation of Lemma~\ref{lem:onesided}. They specialise to
+ordinary AC-moves under $z=y^a$.
+
+The first relator together with $[y,z]=1$ gives the ascending HNN extension of
+$F(x,y)$ with $z^{-1}$ acting by $\rho$. This endomorphism is injective since its
+images freely generate $\langle x^2,y\rangle$. Two conjugate base words become
+conjugate within $F(x,y)$ after applying possibly different nonnegative powers
+of $\rho$ to them. Indeed, the height-zero subgroup is the increasing union of
+$z^jF(x,y)z^{-j}$ for $j\ge0$. Write a conjugator as a height-zero element times
+a power of $z$, then conjugate the equality far enough by $z^{-1}$ to put all
+height-zero factors in the base.
+
+If a fixed target word specialises to a primitive word for arbitrarily large
+$a$, its cyclic representative lies in $F(x,y)$ by the sign argument of
+Proposition~\ref{prop:independent-parameter}. Orient it to have degree $1$ for
+the character $\deg x=\deg y=1$, $\deg z=0$, as does $W_b$.
+If it is conjugate to $W_b$ in the quotient, its $x$-exponent $e$ satisfies
+$2^i(2^{b+1}-1)=2^j e$ for some $i,j\ge0$, since $\rho$ doubles the
+$x$-exponent. In particular $e\ge2^{b+1}-1$. A primitive with that exponent
+vector is conjugate to $x(xy^{-1})^{e-1}$.
+
+Work now with cyclic words using only $x$ and $y^{-1}$. The word $W_b$ has
+one $x$-run of length one and $2^b-1$ of length two, whereas the proposed
+primitive has only one run of length two. Applying $\rho$ makes every
+$x$-run length two. To invert the substitution on these cyclic words,
+replace each run $x^2$ by $x$ and delete the first $y^{-1}$ after each such run.
+Thus if two substituted words agree cyclically, cancel the common iterations.
+If only one word has been further substituted its runs all have length two.
+If neither has been further substituted the counts of length-two runs differ
+for $b\ge2$. Both possibilities contradict conjugacy.
+\end{proof}
+
+\begin{remark}[A determinant obstruction in the independent-parameter group]
+\label{rem:relative-determinant}
+For $b\ge2$ and $M=2^{b+1}-1$, the pair
+$(x^M y^{-1},x^{-1}zx^2z^{-1})$ normally generates the same subgroup of
+$F(x)*\Z^2_{y,z}$ as the pair of Proposition~\ref{prop:independent-parameter}.
+The two pairs lie in distinct AC-classes in this ambient group.
+\end{remark}
+\begin{proof}
+In the quotient by the proposed pair, $y=x^M$ commutes with $z$.
+Conjugating $x^{2M}$ by $z$ gives $x^M$, hence $x^M=1$ and $y=1$.
+The remaining relation is equivalent to $zxz^{-1}=x^{2^b}$, giving the same
+normal subgroup as in Proposition~\ref{prop:independent-parameter}.
+
+Abelianise the kernel of the $z$-exponent map in the ambient group.
+As a module over $\Lambda=\Z[T,T^{-1}]$, with $T$ acting by conjugation by $z$,
+it is $\Lambda x\oplus\Z y$ with $Ty=y$. The original relators have coordinates
+$(P,-1),(Q,0)$ with $P=T^{b+1}-1$ and $Q=T^b-2$. An AC-sequence acts on these
+rows by a matrix with determinant $\pm T^k$. Conjugation scales a row by a
+power of $T$, and inversion and multiplication give the ordinary row operations.
+
+If its rows are $(a_1,b_1)$ and $(a_2,b_2)$, the proposed target requires
+$a_1P+b_1Q=M$ and $a_2P+b_2Q=2T-1$, with $a_1(1)=1$ and $a_2(1)=0$
+from the $y$-coordinates. At $T=1$ we have $b_2(1)=-1$, so
+$\det=-T^k$. Since $P=TQ+(2T-1)$ and $Q$ is monic and coprime to $2T-1$,
+$a_2-1$ is divisible by $Q$ in $\Lambda$.
+At $T=1/2$ the two equations give
+$a_1/2+b_1=-2^b$ and $a_2/2+b_2=0$, so the determinant there equals
+$2^b a_2(1/2)\equiv 2^b\pmod M$.
+Here $a_2(1/2)\equiv1$ because $Q(1/2)=-M/2^b$.
+Thus $-1$ would be a power of $2$ modulo $M$. The powers are represented by
+$1,2,4,\ldots,2^b$ with exponents $0,1,\ldots,b$, and none equals $M-1$.
+\end{proof}
+
 \begin{proposition}[Torus-knot test]\label{prop:torus}
 In $T=\pres{x,y}{x^p=y^q}$ with coprime $p>q\ge2$, give $x,y$ degrees $q,p$ respectively.
 For a degree-one word let $v$ be its cyclically reduced image in $C_p*C_q$.
@@ -1368,39 +1451,133 @@ $y$ by AC-moves on the two relators in $F(x)*\Z^2_{y,z}$.
 
 For $R(n,1,n-1)$ set $d=n-1$. Pass to the $\sigma$-partner, keep
 $s_d=x^{-2}y^dxy^{-d}$ fixed and replace $r_0$ by $A_{1,1}=x^{-1}yx^2y^{-2}$.
-The following test rules out a primitive target while holding $A_{1,1}$ fixed
-for $d=3,\ldots,9$ modulo $80$. This includes the known solved $n=5$ case,
-whose saved path changes the fixed relator again.
+The following test decides whether this new fixed relator allows a primitive
+target. For $n\ge4$, a solution along this route must change the fixed relator again.
+The saved path for $n=5$ takes this extra step.
 
-Put $t=x$ and $z=yx^{-1}$, with $z_i=t^izt^{-i}$. In the fixed quotient the relations
-are $z_{i+1}=z_i^{-1}z_{i-1}$. The degree-zero kernel is free on $z_0,z_1$ by the
-two unique extrema as in Remark~\ref{rem:fibre}. Conjugation $\phi$ by $t$
-takes $(z_0,z_1)$ to $(z_1,z_1^{-1}z_0)$.
+\begin{theorem}[Primitive targets at the near edge]\label{thm:near-edge}
+In the quotient $H=F(x,y)/\ncl{x^{-1}yx^2y^{-2}}$, let $d\ge0$.
+The image of $s_d$ is conjugate, up to inversion, to the image of a primitive
+word exactly for $d=0,1,2$. The images of $s_d$ for distinct $d\ge3$ are
+pairwise nonconjugate up to inversion.
+\end{theorem}
+\begin{proof}
+Put $t=x$ and $z=yx^{-1}$, with $z_i=t^izt^{-i}$.
+Rewriting the relator gives $z_{-1}z_1^{-1}z_0^{-1}=1$, so
+$z_{i+1}=z_i^{-1}z_{i-1}$. The degree-zero kernel is free on $z=z_0$ and $w=z_1$
+by Remark~\ref{rem:fibre}. Write $\phi$ for conjugation by $t$, so
+$\phi(z)=w$, $\phi(w)=w^{-1}z$, $\phi^{-1}(z)=zw$, $\phi^{-1}(w)=z$.
 A primitive target of degree $-1$ is conjugate in the free group to $z^e t^{-1}$.
-In the even-degree subgroup send $(z_0,z_1,t^2)$ to the matrices over
-$\mathbb F_{41}$
-\[
- A=\begin{pmatrix}13&0\\0&19\end{pmatrix},\quad
- B=\begin{pmatrix}15&1\\13&31\end{pmatrix},\quad
- D=\begin{pmatrix}19&4\\21&1\end{pmatrix}.
-\]
-The identities $DAD^{-1}=B^{-1}A$ and $DBD^{-1}=A^{-1}B^2$ verify the two
-actions of $\phi^2$, so this defines a homomorphism on that subgroup.
-For odd-degree words the trace of the image of the square is invariant under
-conjugation in the whole group. An odd-degree conjugator can be multiplied
-on the right by the original odd-degree word to obtain an even one.
 
-For $z^e t^{-1}$ this trace is $\operatorname{tr}(A^e(AB)^eD^{-1})$,
-since $\phi^{-1}(z_0)=z_0z_1$. As $A^{40}=(AB)^{40}=1$, its possible
-values are $\{6,7,8,9,12,19,22,28\}$.
-For $s_d$, put $V=y^d t^{-d}$. Conjugating $s_d$ by $t^2$ gives
-$V\phi(V)^{-1}t^{-1}$, whose square is $V\phi(V)^{-1}\phi^{-1}(V)V^{-1}t^{-2}$.
-Writing $d=2k+e$ with $e\in\{0,1\}$, the images of $V,\phi(V),\phi^{-1}(V)$ are
-$(ABD)^k A^e D^{-k}$, $(AD)^k B^e D^{-k}$ and
-$(D^{-1}AD^2)^k (AB)^e D^{-k}$, respectively. The computation gives, for
-$d=3,\ldots,9$, the traces $(38,37,18,26,2,5,38)$.
-They are disjoint from the primitive traces. The matrix powers in these
-expressions have period dividing $40$, so the test repeats modulo $80$ in $d$.
+If $V=y^dt^{-d}$, conjugating $s_d$ by $t^2$ gives
+$V\phi(V)^{-1}t^{-1}$. For $d=0$ this is $t^{-1}$.
+For $d=1,2$ the kernel words are $zw^{-1}$ and $zwz^{-1}$ respectively.
+Conjugation by $w^{-2}z^{-1}wz^{-1}$ in the first case and $w^{-2}z^{-1}$
+in the second takes the relator to $z^2t^{-1}$, using $\phi^{-1}$ at the
+last junction.
+
+To exclude the remaining $d$, use an indeterminate $L$ and set
+$q=L^{-1}$, $\gamma=(L+L^{-1})/(L+L^{-1}-1)$, $h=\gamma/(1+L)$.
+Represent the even-degree subgroup over $\mathbb Q(L)$ by
+\[
+\begin{gathered}
+ z\mapsto A=\begin{pmatrix}L&0\\0&L^{-1}\end{pmatrix},\qquad
+ w\mapsto B=\begin{pmatrix}h&1\\Lh^2-1&Lh\end{pmatrix},\\
+ t^2\mapsto D=\begin{pmatrix}
+ L^{-1}&(L^3+1)/(L^5-1)\\
+ (L^2-L)/(L^3+1)&1
+ \end{pmatrix}.
+\end{gathered}
+\]
+The identities $DAD^{-1}=B^{-1}A$ and $DBD^{-1}=A^{-1}B^2$ follow by
+multiplication and implement $\phi^2$.
+For odd-degree words the trace of the image of the square is a conjugacy
+invariant in $H$. Multiply any odd-degree conjugator on the right by the
+original word to get an even-degree conjugator of its square.
+In comparisons of degree-$-1$ words the orientation is forced by the degree.
+
+Put $K=AB$ and $\Delta=\det D$. The matrices give
+$\det K=1$, $\operatorname{tr}K=\gamma$ and
+$\operatorname{diag}(KD^{-1})=(\gamma-1)\operatorname{diag}(D^{-1})$.
+With $f_0=0$, $f_1=1$ and $f_{e+1}=\gamma f_e-f_{e-1}$ for $e\in\Z$,
+the trace for the primitive candidate is
+\begin{equation}\label{eq:near-edge-primitive-trace}
+ T_e=\operatorname{tr}(A^eK^eD^{-1})
+ =\frac{q^{-e}+q^{e+1}}{\Delta}\,(f_{e+1}-f_e).
+\end{equation}
+This uses $K^e=f_eK-f_{e-1}I$. Since $f_{-e}=-f_e$, we have $T_{-e-1}=T_e$.
+For $e\ge1$ and $e=6j+r$, the constant and linear coefficients of
+$q^{e+1}T_e$ are
+\[
+\begin{array}{c|rrrrrr}
+r&0&1&2&3&4&5\\ \hline
+\text{constant}&1&0&-1&-1&0&1\\
+\text{linear}&2j&4j+1&2j+1&-2j-1&-4j-3&-2j-2
+\end{array}
+\]
+Indeed $\Delta=q+O(q^3)$, $\gamma=1+q+O(q^2)$, and applying the
+recurrence for $f_{e+1}-f_e$ at $\gamma=1$ and to its first derivative gives
+the two rows. Also $T_0$ has pole order one at $q=0$.
+
+Write $S_d$ for the trace for $s_d$, $d=2k+\epsilon$, $\epsilon\in\{0,1\}$.
+Set $E=KD$, $F=AD$ and $G=D^{-1}FD$.
+The images of $V,\phi(V),\phi^{-1}(V)$ are, respectively,
+$E^k A^\epsilon D^{-k}$, $F^k B^\epsilon D^{-k}$ and
+$G^kK^\epsilon D^{-k}$.
+Using the square $V\phi(V)^{-1}\phi^{-1}(V)V^{-1}t^{-2}$ gives
+\[
+S_d=\operatorname{tr}\bigl(
+ E^k(AB^{-1})^\epsilon F^{-k} G^k(KA^{-1})^\epsilon E^{-k}D^{-1}
+\bigr).
+\]
+For the Laurent expansion, simultaneously conjugate all the matrices by
+$\operatorname{diag}(1,L)$. In these coordinates $E,F,G$ are regular at $q=0$,
+with trace $1+q$ and determinant $\Delta$. Their eigenvalues in the formal
+series field are $u=1+O(q^3)$ and $v=q+O(q^3)$.
+Write $P_M=(M-vI)/(u-v)$, $Q_M=I-P_M$ for their spectral projectors and
+put $J=qD^{-1}$, $C=qAB^{-1}$, $C'=qKA^{-1}$, also regular at zero.
+The required coefficients are
+\[
+\begin{aligned}
+\operatorname{tr}(P_EQ_F P_G Q_E J)&=-1-q+O(q^2),\\
+\operatorname{tr}(P_E C Q_F P_G C' Q_E J)&=-q-q^2+O(q^3).
+\end{aligned}
+\]
+They follow by using $P_M=(M-qI)/(1-q)+O(q^3)$ and the following
+matrix entries modulo $q^3$:
+\[
+\begin{array}{lll}
+ E=\begin{pmatrix}1&1\\0&q\end{pmatrix},&
+ F=\begin{pmatrix}1&q^2\\q-q^2&q\end{pmatrix},&
+ G=\begin{pmatrix}1+q&q+q^2\\-1+q+q^2&0\end{pmatrix},\\[3pt]
+ J=\begin{pmatrix}1+q^2&0\\-1+q-q^2&q\end{pmatrix},&
+ C=\begin{pmatrix}1+q^2&-q\\q-q^2&0\end{pmatrix},&
+ C'=\begin{pmatrix}q^2&1\\-q^2&q\end{pmatrix}.
+\end{array}
+\]
+In the power expansion of $S_d$, choose the eigenvalue $u$ for the positive
+powers and $v^{-1}$ for the inverse powers. The remaining terms have an
+extra factor of order at least $q^k$. Since $(qu/v)^{2k}=1+O(q^2)$,
+the displayed coefficients give $q^{d+1}S_d=-1-q+O(q^2)$ for even $d\ge4$
+and odd $d\ge7$. In the odd case the two extra factors $q^{-1}$ from
+$AB^{-1}$ and $KA^{-1}$ give an error of order $q^{k-1}$ after normalising.
+Direct multiplication for $k=1,2$, with $\epsilon=1$, gives
+$q^4 S_3=-2+O(q)$ and $q^6 S_5=-1+O(q)$.
+
+In particular $S_d$ has pole order $d+1$ for every $d\ge3$, so these
+images are pairwise distinct up to conjugacy and inversion. To match the
+pole order with a $T_e$ for $e\ge0$, the table allows only $e=d$ with
+$e\not\equiv1\pmod3$, or $e=d+1$ with $e\equiv1\pmod3$.
+In the latter case the leading coefficient has absolute value at least three.
+In the former case the leading coefficient is $+1$ or $-1$, ruling out $d=3$.
+At $d=5$ it is $+1$. For the remaining $d$ the only matching leading coefficient
+is $-1$ at $e\equiv2,3\pmod6$. The linear coefficient there is $2j+1$ or
+$-2j-1$, neither equal to $-1$ in the matching range $d\ge4$.
+This excludes every primitive target.
+\end{proof}
+
+The earlier finite trace certificate in \path{code/verify_question_quotients.py}
+independently checks $d=3,\ldots,9$ modulo $80$.
 The nine off-divisibility orbits still unsolved in the snapshot, and the
 existence of another solved $R(n,1,n-1)$ with $n\ge4$, remain unresolved here.
 
@@ -1412,7 +1589,10 @@ a stable reduction for a subfamily. We have no uniform ordinary
 trivialisation of a family of the unsolved $k\ge5$ classes.
 
 For the common quotient of $R(3a,a,2a)$ there is a further fixed-relator
-obstruction. Use the notation of its common reduction, write $u=U$, and
+obstruction. Proposition~\ref{prop:diagonal-substitution} gives a second
+uniform reduction and excludes a primitive finish through one fixed
+relator with an independent parameter. For the common quotient, use the
+notation of its reduction, write $u=U$, and
 take the basis $w=(xu)(xu^2)^2$, $t=(xu^2)^{-1}$.
 Then $x=wt^3wt^2$, $u=t^{-2}w^{-1}t^{-1}$, $y^{-1}=ux^2$.
 The fixed relator is cyclically $x^2uxu^4$, of degree zero in $t$, and the

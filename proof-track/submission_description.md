@@ -34,10 +34,12 @@ x-exponent sum 0), which make up 3,363 of the 10,115 problems in the challenge p
    AK(n) (an explicit calculation), so the two have the same AC-triviality status. The genuine
    AC-equivalence comes from Myasnikov–Myasnikov–Shpilrain's AK(n) ~ MS(n, y⁻¹x⁻¹yxy) and item 1;
    together they show that the AC-class of AK(n) is invariant under Aut(F₂), as Panteleev–Ushakov
-   proved.
+   proved. The power relation uⁿ = vⁿ⁺¹ is accessible for every class with α = 1 or β = 1. When
+   gcd(α, β) > 1, no fixed basis gives this relation for all sufficiently large n with the second relator fixed.
 4. **Further reduction tests.** An explicit residue invariant covers the alternating
    sign pattern in every odd x-length. A finite primitive-target test applies in torus-knot
-   quotients. The exponent-sum matrix gives an exact key modulo common basis changes.
+   quotients and gives exact conditions for a primitive target after the torus-knot reductions
+   at α | n or β | n + 1. The exponent-sum matrix gives an exact key modulo common basis changes.
    A cyclic-overlap criterion characterises when one product can preserve or decrease
    length, including for positive generator weights. For two opposed Baumslag–Solitar
    relators with parameters n,p ≥ 2, every trivialisation allowing common basis

@@ -22,8 +22,8 @@ cd proof-track && latexmk -pdf main.tex divisibility.tex
 2. One-sided moves, automorphisms, primitive relators (Lemmas 2.1–2.3)
 3. Classification of one-sided classes via BS(n, n+1) (Theorem 3.3); x-length 1 (Theorem 3.5)
 4. Two-step reductions, three divisibility criteria, and an exact power-quotient test
-5. R(n,1,1) and AK(n) (Theorem 5.1, Corollary 5.2); AK-like families
-6. Sign patterns, reductions through adjacent powers, and a stable reduction to AK(b)
+5. R(n,1,1) and AK(n) (Theorem 5.1, Corollary 5.2); the Akbulut–Kirby property (Proposition 5.4)
+6. Torus-knot reductions, sign patterns, adjacent powers, and a stable reduction to AK(b)
 7. Basis changes, overlap, and length bounds for two Baumslag–Solitar relators
 8. Frozen challenge data and solved-pool coverage
 9. Questions

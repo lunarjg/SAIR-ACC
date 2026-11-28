@@ -30,7 +30,7 @@
 \thanks{SAIR-ACC is the authors' team; names will be added. Draft for the Proof Track of the SAIR
 Andrews--Curtis Conjecture Challenge, prepared with the assistance of Claude and Codex. The
 computations are reproducible from the team repository. Awaiting independent team review.}
-\date{November 27, 2026}
+\date{November 28, 2026}
 
 \begin{document}
 
@@ -114,6 +114,8 @@ when the two-step method reaches a primitive relator in the quotient $y^{\pm d}x
 automorphism $x\mapsto xy$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. With
 $\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} this gives $R(n,1,1)\sim\AK(n)$ and
 $\theta(\AK(n))\sim\AK(n)$ for every $\theta\in\Aut(F)$.
+The power relation $u^n=v^{n+1}$ is also accessible for every class with
+$\alpha=1$ or $\beta=1$ (Proposition~\ref{prop:torus-entry}).
 \item \emph{Reduction tests} (Sections~\ref{sec:other-quotients} and~\ref{sec:length}).
 We give a primitive-target test in torus-knot quotients, an exact key modulo common
 basis changes, and a sharp first-move length gap for a family with two Baumslag--Solitar
@@ -573,17 +575,81 @@ permutation of $x^{-2}yxy$. For $n=2$, Theorem~\ref{thm:half} concerns $R(2,1,1)
 Theorem~\ref{thm:ak} it gives a short proof that $\AK(2)$ is AC-trivial, first found by computer
 search~\cite{Mya99}.
 
-\begin{remark}[Akbulut--Kirby property]\label{rem:aktype}
+\begin{definition}[Akbulut--Kirby property]\label{def:aktype}
 Say a pair $(\alpha,\beta)$ of positive integers has the \emph{Akbulut--Kirby property} if, for some
 $\theta\in\Aut(F)$ and $n_0\ge\max(\alpha+1,\beta)$, with $u=\theta(x^{-2}y^{\alpha}xy^{\beta})$, the image
 of $\theta(r_0)$ in $F/\ncl{u}$ is conjugate to that of $(x^ny^{-(n+1)})^{\pm1}$ for every $n\ge n_0$.
-Then $\theta(R(n,\alpha,\beta))\sim\pres{x,y}{x^ny^{-(n+1)},\ u}$ for $n\ge n_0$ by
-Lemma~\ref{lem:onesided}: a family like $\AK(n)$ with the braid relator replaced by $u$. The proof
-of Theorem~\ref{thm:ak} shows that $(1,1)$ has this property ($\theta=\varphi$, $n_0=2$). We do not know
-whether any other pair has it.
-\end{remark}
+Then $\theta(R(n,\alpha,\beta))\sim\pres{x,y}{x^ny^{-(n+1)},\ u}$ for $n\ge n_0$
+by Lemma~\ref{lem:onesided}.
+\end{definition}
+
+\begin{proposition}\label{prop:aktype}
+Every pair with $\alpha=1$ or $\beta=1$ has the Akbulut--Kirby property. No pair with
+$\gcd(\alpha,\beta)>1$ has it.
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:torus-entry} gives the fixed bases $(xy^{-\beta},y)$ for $\alpha=1$
+and $(y,y^{-\alpha}x)$ for $\beta=1$.
+
+For the obstruction, put $c=\alpha+\beta$, $g=\gcd(\alpha,\beta)$ and $t=xy^{-c}$.
+The abelianisation of $G_1=F/\ncl{x^{-2}y^\alpha xy^\beta}$ gives $t$ degree zero
+and $y$ degree one. With $t_i=y^ity^{-i}$, the kernel $K$ has the relations
+$t_{i+c}=t_i^{-1}t_{i+\alpha}$ for all $i\in\Z$, by Reidemeister--Schreier rewriting.
+They separate by $i\bmod g$, so $K$ is a free product of $g$ factors. In each factor
+the argument of Remark~\ref{rem:fibre} gives a free basis on any $c/g$ consecutive
+indices in that residue. In particular each $t_i$ has infinite order. Conjugation
+by $y$ shifts factors by one.
+
+If the property holds, pull back the putative power relation to $U^nV^{-(n+1)}$ in
+a fixed free basis $(U,V)$. Comparing degrees to that of $r_0$, which is $-1$,
+gives $\deg U=\deg V=\pm1$. If both degrees are $-1$, invert $U,V$ and use the cyclic
+rotation of $(U^nV^{-(n+1)})^{-1}$. We may thus compare with a basis of degree-one words.
+Up to common conjugation this basis is $(t^p y,t^q y)$ with $|p-q|=1$, by Nielsen's
+theorem since the two bases have the same exponent matrix in $(t,y)$.
+The kernel part of the resulting power relation is
+\[
+t_0^p\cdots t_{n-2}^p\,t_{n-1}^{p-q}\,t_{n-2}^{-q}\cdots t_{-1}^{-q}.
+\]
+If $pq\ne0$, move the first syllable to the end with shift $-1$, as in
+Proposition~\ref{prop:local-obstruction}. The last syllable becomes $t_{-1}^{p-q}$.
+For $g>1$ successive syllables of the resulting $2n-1$ syllables lie in distinct factors,
+and the last factor, indexed by $-1$, differs from the shift of the first, indexed by $0$.
+If $p=0$, the kernel part has $n+1$ syllables with this boundary property whenever
+$g\nmid n-1$. If $q=0$, it has $n$ such syllables whenever $g\nmid n$.
+Thus in each case there are arbitrarily large $n$ for which the $N$th power
+has more than $2N$ kernel syllables, with a gap growing linearly in $N$.
+In contrast $r_0$ is conjugate to $t_0^{-1}t_ny^{-1}$, whose $N$th power has
+at most $2N$ kernel syllables. Conjugation changes the syllable count of these
+powers by a bounded amount, as in Proposition~\ref{prop:local-obstruction}.
+The conjugacy required by the property is impossible for those $n$.
+\end{proof}
 
 \section{Other fixed-relator reductions}\label{sec:other-quotients}
+
+\begin{proposition}[Torus-knot entry]\label{prop:torus-entry}
+Let $n\ge2$, $1\le\alpha<n$ and $1\le\beta\le n$. In each row,
+$R(n,\alpha,\beta)$ is AC-equivalent to the displayed pair in the indicated basis.
+\[
+\begin{array}{c|c|l}
+\text{Condition}&(u,v)&\text{Pair in }(u,v)\\ \hline
+\alpha\mid n&(xy^{-\beta},y)&
+(u^{n/\alpha}v^{-(n+1)},\ u^{-1}v^{-\beta}u^{-1}v^\alpha u v^\beta)\\
+\beta\mid n+1&(y,y^{-\alpha}x)&
+(u^n v^{-(n+1)/\beta},\ u^\alpha v u^\beta v^{-1}u^{-\alpha}v^{-1}) .
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+The second relator gives $x^2=y^\alpha xy^\beta$, hence
+\[
+x^{-1}y^\alpha x=xy^{-\beta},\qquad xy^\beta x^{-1}=y^{-\alpha}x.
+\]
+Apply the first identity to $r_0$ when $\alpha\mid n$, and the second to
+$xr_0x^{-1}$ when $\beta\mid n+1$. This gives the stated first words
+by Lemma~\ref{lem:onesided}. The second words are cyclic forms of the original
+second relator in the indicated bases. Both pairs have coprime exponents in the power relation.
+\end{proof}
 
 \begin{proposition}[Alternating classes]\label{prop:alternating-residues}
 For the cyclic pattern $(-1,-1,+1,\ldots,-1,+1)$ of length $2s+1$ ($s\ge1$), a class is
@@ -791,6 +857,48 @@ $U=YX^2$, $P=Y^2 XU$, and $Q=U^2$. Multiplying the first by $x Z^{-1} Q Z$ makes
 its cyclic form $PQ=Y^2 XU^3$. Only the second relator then depends on $a$. This common
 quotient applies to all $a\ge1$. Complete paths are known here for $a=1,2,3$.
 
+\begin{proposition}[Independent parameter]\label{prop:independent-parameter}
+Let $a\ge1$ and $b\ge2$ be integers. For the family $R((b+1)a,a,ba)$, take the $\sigma$-partner and write
+$z=y^a$. If $z$ is instead independent with the sole relation $[y,z]=1$, the
+pair becomes
+\[
+(x^{-1}z^{b+1}xz^{-(b+1)}y^{-1},\ x^{-2}z^bxz^{-b})
+\quad\text{in } G=F(x)*\Z^2_{y,z}.
+\]
+The quotient of $G$ by this pair is $C_M\rtimes\Z$ with $M=2^{b+1}-1$, where
+$z$ acts on $C_M=\langle x\rangle$ by $x\mapsto x^{2^b}$. No AC-sequence in $G$
+can produce $y$ as one of its relators. For any fixed sequence in $G$, after
+specialising by $z=y^a$ every primitive endpoint relator has cyclic length
+at least $M+1$ for all sufficiently large $a$.
+\end{proposition}
+\begin{proof}
+Write $u_j=z^jxz^{-j}$. The pair gives $u_{j+b}=u_j^2$ and $u_{j+b+1}=u_jy$
+for all $j$. Thus $u_{j+1}^2=u_jy$, and taking $j=b$ gives
+$(xy)^2=x^2y$, so $y=1$. The recurrence reduces to $u_j=u_{j+1}^2$.
+Since $u_b=x^2$, we get $x^M=1$ and $zxz^{-1}=u_1=x^{2^b}$.
+Conversely these relations, with $y=1$, imply the pair, since
+$2^{b+1}\equiv1\pmod M$ and $b^2\equiv1\pmod{b+1}$.
+
+If one relator were $y$, killing it would leave a one-relator presentation
+on $x,z$ for the same quotient. That group has torsion and abelianisation
+$\Z$ because $\gcd(M,2^b-1)=1$. The one-relator torsion theorem~\cite[Ch.~IV]{LS77}
+would force the remaining relator to be a proper power, which cannot give
+abelianisation $\Z$ on two generators.
+
+Every relator reached in $G$ has $z$-exponent sum zero. In the free-product
+cyclic form, each nontrivial abelian block $y^i z^j$ becomes a nonzero power
+of $y$ for sufficiently large $a$, with sign given by $j$ if $j\ne0$.
+If any $j$ is nonzero both signs occur, ruling out primitivity because
+in rank two the cyclic word of a primitive element uses one sign per generator.
+This follows by constructing a positive primitive with the prescribed absolute
+exponents by Euclidean Nielsen moves, then applying the primitive-word fact.
+Thus a primitive endpoint must come from a cyclic form in $F(x,y)$. The quotient
+description now implies that its $x$-exponent sum is divisible by $M$, since
+$y=1$ there. Zero $x$-exponent sum would force a conjugate of $y^{\pm1}$, which
+was excluded. Coprimality also forces nonzero $y$-exponent sum, so the cyclic
+length is at least $M+1$.
+\end{proof}
+
 \begin{proposition}[Torus-knot test]\label{prop:torus}
 In $T=\pres{x,y}{x^p=y^q}$ with coprime $p>q\ge2$, give $x,y$ degrees $q,p$ respectively.
 For a degree-one word let $v$ be its cyclically reduced image in $C_p*C_q$.
@@ -820,6 +928,46 @@ required signs. The primitive-word fact makes this choice sufficient.
 No block disappears modulo $p$ or $q$, so the cyclic syllable length is $2|b|$.
 This proves the test.
 \end{proof}
+
+\begin{corollary}\label{cor:torus-entry-test}
+Holding the new power relation of Proposition~\ref{prop:torus-entry} fixed
+reaches a primitive relator precisely in the cases below.
+\[
+\begin{array}{c|l}
+\text{Entry condition}&\text{When a primitive target exists}\\ \hline
+\alpha\mid n &n=2\alpha,\quad\beta\in\{\alpha,\alpha+1\}\\
+\beta\mid n+1 &n+1=2\beta,\quad\alpha\in\{\beta-1,\beta\},\quad
+                  \text{or }(n,\alpha,\beta)=(2,1,1).
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+In the first case put $p=n/\alpha$, $q=n+1$. The second word has degree $-1$
+and six syllables in $C_p*C_q$. By Proposition~\ref{prop:torus}, a primitive
+target has $u$-exponent $j=\pm3$, with $qj\equiv-1\pmod p$. As $q\equiv1\pmod p$,
+we get $p=2$ or $4$. For $p=4$ the $u$ syllables of a target would be three
+copies of the same signed letter, whereas the given word uses both signs
+and they give different residues. For $p=2$ the $v$ residues of either
+candidate are the multiset $(\alpha,\alpha,\alpha+1)$ by the primitive run
+lengths. The given residues $(-\beta,\alpha,\beta)\bmod q$ agree up to rotation
+exactly when $\beta=\alpha$ or $\alpha+1$.
+
+In the second case with $\beta>1$ put $q=(n+1)/\beta<n$. The degree is $1$ and
+the six syllables force $v$-exponent $j=\pm3$, with $nj\equiv1\pmod q$. Since
+$n\equiv-1\pmod q$, again $q=2$ or $4$. The $v$ signs exclude $q=4$. For $q=2$
+the $u$ residues of either candidate are $(\beta-1,\beta,\beta)$, so
+$(\alpha,\beta,-\alpha)\bmod n$ matches exactly when $\alpha=\beta-1$ or
+$\beta$. If $\beta=1$ the smaller factor is instead $C_n$, and the
+$u$-exponent $j=\pm3$ satisfies $(n+1)j\equiv1\pmod n$. The only possibilities
+are $n=2,4$. The residues $(\alpha,1,-\alpha)$ cannot all agree modulo $4$.
+For $n=2$ we have $\alpha=1$ and the $v$ residues $(1,-1,-1)\bmod3$
+match those of a primitive word of exponents $(3,-4)$.
+\end{proof}
+
+The entry of Proposition~\ref{prop:torus-entry} applies to $514$ unsolved problems in the
+frozen snapshot, allowing the $\sigma$-partner. For example, \texttt{ac-01979} and
+\texttt{ac-07546} belong to the orbits of $R(8,2,3)$ and $R(9,3,2)$ respectively.
+Both entries apply to each orbit and fail the fixed-relator test.
 
 The three presentations \texttt{ac-05823}, \texttt{ac-06073}, and \texttt{ac-03433}
 reduce to the same degree-one class in $T(5,2)$, with successive $x$ residues $(1,4,2,2,4)$.
@@ -1158,8 +1306,8 @@ Theorem~\ref{thm:power-families} nor by~\cite{Sne26}.
 
 \begin{question}\label{q:aktype}
 (a) For which of the $75$ unsolved $\sigma$-orbits of Table~\ref{tab:unsolved-k3} other than those of $(1,1)$ is
-$R(n,\alpha,\beta)$ AC-trivial? (b) Does any pair $(\alpha,\beta)\neq(1,1)$ have the Akbulut--Kirby
-property?
+$R(n,\alpha,\beta)$ AC-trivial? (b) Does any coprime pair $\alpha,\beta>1$ have the
+Akbulut--Kirby property?
 \end{question}
 
 \begin{question}

@@ -44,7 +44,7 @@ theorem changeSecond {r s w : Word} (h : FixedReachable r s w) :
   have hr : FixedReachable ((pair r s) 0) ((pair r s) 1) w := h
   simpa using FixedReachable.toAC (pair r s) (i := 1) (j := 0) (by decide) hr
 
-private theorem swapPair (r s : Word) : AC.Reachable (pair r s) (pair s r) := by
+theorem swapPair (r s : Word) : AC.Reachable (pair r s) (pair s r) := by
   have h₁ := changeFirst (ReflTransGen.single (FixedStep.mul (r := s) r))
   have h₂ := changeSecond (append_normalClosure
     (r := r * s) (w := (r * s)⁻¹) (Subgroup.inv_mem _ (Subgroup.subset_normalClosure rfl)) s)
@@ -92,7 +92,7 @@ private theorem conjugation_doubles {G : Type*} [Group G] {a t : G}
         _ = (t * a * t⁻¹) ^ (2 ^ k) := by rw [ih, conj_pow]
         _ = a ^ (2 ^ (k + 1)) := by rw [h, pow_succ' 2 k, pow_mul]
 
-private theorem power_relation (d : ℕ) :
+theorem power_relation (d : ℕ) :
     (project (powerRel d) y) ^ d * project (powerRel d) x *
         ((project (powerRel d) y) ^ d)⁻¹ =
       (project (powerRel d) x) ^ (2 : ℕ) := by
@@ -320,22 +320,22 @@ theorem R_divisibility (n d : ℕ) (h : d ∣ n ∨ d ∣ n + 1) :
     AC.Reachable (R n d ((n : ℤ) + 1 - d)) (AC.standard 2) :=
   (changeSecond (repeated_height_representative n d)).trans (power_pair_AC_trivial n d h)
 
-private def invertY : Word →* Word := FreeGroup.lift (pair x y⁻¹)
+def invertY : Word →* Word := FreeGroup.lift (pair x y⁻¹)
 
-@[simp] private theorem invertY_x : invertY x = x := by simp [invertY, x]
-@[simp] private theorem invertY_y : invertY y = y⁻¹ := by simp [invertY, y]
+@[simp] theorem invertY_x : invertY x = x := by simp [invertY, x]
+@[simp] theorem invertY_y : invertY y = y⁻¹ := by simp [invertY, y]
 
-private theorem map_pair (f : Word →* Word) (r s : Word) :
+theorem map_pair (f : Word →* Word) (r s : Word) :
     f ∘ pair r s = pair (f r) (f s) := by
   apply funext
   rw [Fin.forall_fin_two]
   exact ⟨rfl, rfl⟩
 
-private theorem invertY_threeRel (α β : ℤ) :
+theorem invertY_threeRel (α β : ℤ) :
     invertY (threeRel α β) = threeRel (-α) (-β) := by
   simp only [threeRel, map_mul, map_inv, map_zpow, invertY_x, invertY_y, inv_zpow']
 
-private theorem fixed_invertY_bs (n : ℕ) (s : Word) :
+theorem fixed_invertY_bs (n : ℕ) (s : Word) :
     FixedReachable s (bsRel n) (invertY (bsRel n)) := by
   have h₁ := ReflTransGen.single (FixedStep.inv (r := s) (bsRel n))
   have h₂ := ReflTransGen.single

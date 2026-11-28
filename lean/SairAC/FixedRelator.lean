@@ -38,7 +38,7 @@ theorem FixedReachable.toAC (R : AC.Relators n) {i j : Fin n} (hij : i ≠ j)
     | tail _ hab ih => exact ReflTransGen.tail ih (liftStep hab)
   simpa using liftPath h
 
-private theorem append_conj (r u g : AC.Word n) :
+theorem append_conj (r u g : AC.Word n) :
     FixedReachable r u (u * (g * r * g⁻¹)) := by
   have h₁ := ReflTransGen.single (FixedStep.conj (r := r) u g⁻¹)
   have h₂ := ReflTransGen.single (FixedStep.mul (r := r) (g⁻¹ * u * g⁻¹⁻¹))
@@ -104,7 +104,7 @@ theorem fixed_of_quotient_conj {r u v : AC.Word n} (h : IsConj (project r u) (pr
   exact (ReflTransGen.single (FixedStep.conj u g)).trans
     (fixed_of_quotient_eq (by simpa only [map_mul, map_inv] using hc))
 
-private theorem conj_of_inverses {G : Type*} [Group G] {a b : G} (h : IsConj a b) :
+theorem conj_of_inverses {G : Type*} [Group G] {a b : G} (h : IsConj a b) :
     IsConj a⁻¹ b⁻¹ := by
   obtain ⟨g, hg⟩ := isConj_iff.mp h
   exact isConj_iff.mpr ⟨g, by rw [← conj_inv, hg]⟩
@@ -132,6 +132,18 @@ theorem fixed_iff_quotient_conj {r u v : AC.Word n} :
     · exact fixed_of_quotient_conj h
     · exact (ReflTransGen.single (FixedStep.inv (r := r) u)).trans
         (fixed_of_quotient_conj (by simpa using h))
+
+/-- A substitution transports one-sided paths to paths with the substituted donor. -/
+theorem FixedReachable.map (f : AC.Word n →* AC.Word n) {r u v : AC.Word n}
+    (h : FixedReachable r u v) : FixedReachable (f r) (f u) (f v) := by
+  induction h with
+  | refl => exact ReflTransGen.refl
+  | @tail a _ _ step ih =>
+    apply ReflTransGen.tail ih
+    cases step with
+    | inv => simpa only [map_inv] using FixedStep.inv (r := f r) (f a)
+    | mul => simpa only [map_mul] using FixedStep.mul (r := f r) (f a)
+    | conj g => simpa only [map_mul, map_inv] using FixedStep.conj (r := f r) (f a) (f g)
 
 /-- Applying a free-group endomorphism sends each official move to an official move. -/
 theorem map_reachable (f : AC.Word n →* AC.Word n) {R S : AC.Relators n}

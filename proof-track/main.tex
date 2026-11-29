@@ -1,8 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amssymb}
-\usepackage{booktabs}
-\usepackage{array}
 \usepackage{enumitem}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \setlength{\emergencystretch}{2em}
@@ -14,7 +12,6 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
-\newtheorem{question}[theorem]{Question}
 
 \newcommand{\BS}{\mathrm{BS}}
 \newcommand{\MS}{\mathrm{MS}}
@@ -27,145 +24,75 @@
 \title[Miller--Schupp presentations and the Akbulut--Kirby family]{Miller--Schupp presentations, Baumslag--Solitar conjugacy,\\ and the Akbulut--Kirby family}
 \author{SAIR-ACC team}
 % TODO: author names
-\thanks{SAIR-ACC is the authors' team; names will be added. Draft for the Proof Track of the SAIR
-Andrews--Curtis Conjecture Challenge, prepared with the assistance of Claude and Codex. The
-computations are reproducible from the team repository. Awaiting independent team review.}
-\date{November 28, 2026}
+\thanks{Prepared with assistance from Claude and Codex.}
+\date{November 29, 2026}
 
 \begin{document}
 
 \begin{abstract}
-For Miller--Schupp presentations, fixing one relator gives a conjugacy problem in
-$\BS(n,n+1)$. We classify the resulting one-sided classes for every $x$-length by an
-exponent lattice; for $x$-length three this refines a residue reduction of Sneiderman.
-The classes $R(n,d,n+1-d)$ with $d\mid n$ or $d\mid n+1$ are AC-trivial, and for $d\ge2$ an
-exact test decides when a word of $y$-exponent sum $\pm1$ is conjugate to a primitive element in
-the quotient $y^dxy^{-d}=x^2$. With these and Sneiderman's results and machine-checked
-paths we reprove AC-triviality of all $7{,}443$ solved presentations in the November 26, 2026
-snapshot of the SAIR challenge. Of the unsolved ones, $159$ are AC-equivalent to
-$\AK(3),\dots,\AK(10)$. For $80\%$ of the unsolved and $4\%$ of the solved ones, every product
-of signed rotations at every simultaneous Whitehead minimum increases the total cyclic length.
+We classify Miller--Schupp presentations under Andrews--Curtis moves that fix
+the first relator, using a lattice of exponents in $\BS(n,n+1)$. Changing which
+relator is fixed gives divisibility criteria for AC-triviality and exact tests
+for primitive targets in power-conjugacy and torus-knot quotients. We relate
+the class $R(n,1,1)$ to the Akbulut--Kirby presentation and give obstructions
+for fixed-relator reductions and for paths of bounded cyclic length.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-A presentation $\pres{x_1,\dots,x_m}{r_1,\dots,r_m}$ with as many relators (freely reduced words) as
-generators is \emph{balanced}, of \emph{rank} $m$. The \emph{AC-moves} replace one relator $r_i$ by
-$r_i^{-1}$, by $r_ir_j^{\pm1}$ ($j\neq i$), or by $gr_ig^{-1}$ with $g\in\{x_1^{\pm1},\dots,x_m^{\pm1}\}$.
-Each move can be undone, so presentations joined by an \emph{AC-sequence} (a finite sequence of
-moves; its \emph{length} is the number of moves) are \emph{AC-equivalent}, written $P\sim Q$. A
-presentation is \emph{AC-trivial} if it is AC-equivalent to $\pres{x_1,\dots,x_m}{x_1,\dots,x_m}$,
-and an AC-sequence to that presentation is an \emph{AC-trivialisation}. The Andrews--Curtis
-conjecture~\cite{AC65} asserts that every balanced presentation of the trivial group is AC-trivial.
-A relation $u=v$ stands for the relator $u^{-1}v$ or $uv^{-1}$; these differ by inversion and
-conjugation, which are compositions of AC-moves.
+A presentation $\pres{x_1,\ldots,x_m}{r_1,\ldots,r_m}$ with as many relators as
+generators is \emph{balanced} of rank $m$. An \emph{AC-move} replaces $r_i$ by
+$r_i^{-1}$, $r_ir_j^{\pm1}$ for $j\ne i$, or $gr_ig^{-1}$ for a generator
+letter $g$. An \emph{AC-sequence} is a finite sequence of such moves, with
+length the number of moves. Write $P\sim Q$ if $P,Q$ are \emph{AC-equivalent},
+that is, joined by an AC-sequence. A presentation is \emph{AC-trivial} if it
+is AC-equivalent to $\pres{x_1,\ldots,x_m}{x_1,\ldots,x_m}$. A sequence to
+this pair is an \emph{AC-trivialisation}. The Andrews--Curtis conjecture asserts
+that every balanced presentation of the trivial group is AC-trivial~\cite{AC65}.
+A relation $u=v$ denotes the relator $u^{-1}v$ up to inversion and conjugation.
 
-The open core of the conjecture is rank two. Presentations of the trivial group of rank two with
-total relator length at most $12$ are AC-trivial~\cite{MM03}, and at length $13$ each is AC-trivial
-or AC-equivalent to $\AK(3)$~\cite{HR03}, where
-\[
-\AK(n)=\pres{x,y}{xyx=yxy,\ x^n=y^{n+1}}
-\]
-are the Akbulut--Kirby presentations~\cite{AK85}; $\AK(2)$ is AC-trivial~\cite{Mya99}, and $\AK(n)$
-is open for $n\ge3$. Bridson~\cite{Bri15} constructs AC-trivial presentations of rank at least four
-whose AC-trivialisations must be extremely long, and Lishak~\cite{Lis17} presentations of rank two in
-which showing that a generator is trivial needs extremely many applications of relators; so bounded
-search alone cannot settle the question.
+Let $F=F(x,y)$ and let $\ncl{r}$ denote the normal closure of $r$ in $F$. We
+write a rank-two presentation as $(r_0,r_1)$ and write $\theta(P)$ for the
+simultaneous image of both relators under $\theta\in\Aut(F)$. A \emph{signed
+permutation} permutes the generators and may invert either. A \emph{cyclic word}
+is a cyclically freely reduced word up to rotation. Its \emph{signed cyclic
+forms} are the rotations of it and its inverse. A \emph{normalised representative}
+of either family below is its displayed form obtained by a signed generator
+permutation, relator reordering and passage to signed cyclic forms.
 
-Miller and Schupp~\cite{MS99} showed that
+For $n\ge1$ and $w$ of $x$-exponent sum zero, the Miller--Schupp presentation
 \[
-\MS(n,w)=\pres{x,y}{x^{-1}y^nx=y^{n+1},\ x=w}
+\MS(n,w)=(r_0,x^{-1}w),\qquad r_0=x^{-1}y^nxy^{-(n+1)}
 \]
-presents the trivial group for every $n\ge1$ and every word $w$ whose exponent sum in $x$ is $0$.
-These presentations are a main source of benchmarks~\cite{SMM24,FTS26,Car26}. In the SAIR
-Andrews--Curtis Challenge~\cite{SAIR}, $3{,}363$ of the $10{,}115$ \emph{problems} (presentations of
-the trivial group of rank two) have this form up to signed permutations of the generators and
-cyclic reduction, inversion and reordering of relators (Section~\ref{sec:data}); a problem is \emph{solved} once an AC-trivialisation of it has been
-accepted by the official verifier.
-
-Throughout, $F=F(x,y)$, a presentation of rank two is written $(r_0,r_1)$, $\theta(P)$ is the result
-of applying $\theta\in\Aut(F)$ to both relators of $P$, and $\ncl{r}$ is the normal closure of $r$ in
-$F$. For $\MS(n,w)$ we put
+presents the trivial group~\cite{MS99}. Set $G_0=F/\ncl{r_0}=\BS(n,n+1)$.
+We also use the Akbulut--Kirby presentations~\cite{AK85}
 \[
-r_0=x^{-1}y^nxy^{-(n+1)},\qquad r_1=x^{-1}w,\qquad G_0=F/\ncl{r_0}=\BS(n,n+1).
+\AK(n)=\pres{x,y}{xyx=yxy,\ x^n=y^{n+1}}.
 \]
-
-\subsection*{Results}
-AC-moves that keep $r_0$ fixed can replace $r_1$ by exactly the words whose image in $G_0$ is
-conjugate to that of $r_1^{\pm1}$ (Lemma~\ref{lem:onesided}). We call the conjugacy class of the
-image of $r_1$ the \emph{one-sided class} of $\MS(n,w)$.
-\begin{enumerate}[label=(\Alph*)]
-\item \emph{Classification} (Theorem~\ref{thm:classification}). By Britton's lemma the image of $r_1$
-is conjugate to a cyclically reduced word $x^{e_1}y^{a_1}\cdots x^{e_k}y^{a_k}$. The one-sided class
-is determined by $k$, the signs $(e_i)$ and the exponents $(a_i)$ modulo an explicit lattice of index
-$(n(n+1))^{(k-1)/2}$, up to rotation. For $k=3$ every class contains exactly one
-\[
-R(n,\alpha,\beta)=\pres{x,y}{r_0,\ x^{-2}y^{\alpha}xy^{\beta}},\qquad 1\le\alpha\le n-1,\ 1\le\beta\le n.
-\]
-\item \emph{AC-trivial families}. Every class with $k=1$ is AC-trivial (Theorem~\ref{thm:k1}). For
-$n\ge2$, $R(n,1,n)$ and $R(n,\lfloor n/2\rfloor,\lceil n/2\rceil)$ are AC-trivial
-(Theorems~\ref{thm:onen} and~\ref{thm:half}). Theorem~\ref{thm:power-families} gives three
-divisibility criteria; parts~(ii) and~(iii), and with them Theorem~\ref{thm:half}, were proved first
-by Sneiderman~\cite{Sne26}, and part~(i) is new. Proposition~\ref{prop:local-obstruction} decides
-when the two-step method reaches a primitive relator in the quotient $y^{\pm d}xy^{\mp d}=x^2$.
-\item \emph{Akbulut--Kirby} (Theorem~\ref{thm:ak}, Corollary~\ref{cor:akinv}). For $n\ge2$, the
-automorphism $x\mapsto xy$ carries $R(n,1,1)$ to a presentation AC-equivalent to $\AK(n)$. With
-$\AK(n)\sim\MS(n,y^{-1}x^{-1}yxy)$~\cite{MMS02} this gives $R(n,1,1)\sim\AK(n)$ and
-$\theta(\AK(n))\sim\AK(n)$ for every $\theta\in\Aut(F)$.
-The power relation $u^n=v^{n+1}$ is also accessible for every class with
-$\alpha=1$ or $\beta=1$ (Proposition~\ref{prop:torus-entry}).
-\item \emph{Reduction tests} (Sections~\ref{sec:other-quotients} and~\ref{sec:length}).
-We give a primitive-target test in torus-knot quotients, an exact key modulo common
-basis changes, and a sharp first-move length gap for a family with two Baumslag--Solitar
-relators. Theorem~\ref{thm:adjacent-powers} classifies reductions through conjugacy of
-adjacent powers, including arbitrary common basis changes. Proposition~\ref{prop:stable-dual}
-relates a family of unbounded $x$-length to $\AK(b)$ by one stabilisation and one
-destabilisation.
-\item \emph{The challenge} (Section~\ref{sec:data}). The reductions, together with saved paths checked by an independent
-verifier, reprove AC-triviality of all $7{,}443$ solved problems in the frozen snapshot. Every one-sided Miller--Schupp
-class is entirely solved or entirely unsolved, and $159$ unsolved problems are
-AC-equivalent to $\AK(3),\dots,\AK(10)$. For most unsolved problems every first product at a Whitehead
-minimum increases the length, and a search that solves all sampled solved problems finds no
-endpoint for the $1{,}403$ unsolved targets we tested.
-\end{enumerate}
+The case $\AK(2)$ is AC-trivial~\cite{Mya99}. AC-triviality remains open for $n\ge3$.
 
 \subsection*{Prior work}
-Shehper et al.~\cite[Thm.~B]{SMM24} prove that every $\MS(1,w)$ and every $\MS(n,y^{-1}xyx^{-1})$ is
-AC-trivial, and, using~\cite{MMS02}, that the $\MS(n,y^{-k}x^{-1}yxy)$, $k\in\Z$, are AC-equivalent to
-$\AK(n)$. In our terms these are Theorem~\ref{thm:k1} for $n=1$, the image of the class of
-Theorem~\ref{thm:onen} under $y\mapsto y^{-1}$, and the class of Theorem~\ref{thm:ak} (the last two
-for $n\ge2$). The moves of
-Lemma~\ref{lem:onesided} are the ACM-moves of Panteleev and Ushakov~\cite{PU16}, who also showed
-that $\theta(\AK(n))\sim\AK(n)$. Fagan et al.~\cite[App.~F]{FTS26} group $550$ unsolved
-Miller--Schupp presentations with $n\le7$ into $261$ classes, without an invariant.
 
-Sneiderman~\cite{Sne26} (Lean-checked, September 2026) studies the presentations
-$P(n,a,b,c)=(r_0,\ x^{-1}y^axy^bx^{-1}y^c)$, which have $x$-length three when $a\not\equiv0\pmod n$
-and $b\not\equiv0\pmod{n+1}$ and $x$-length one otherwise. He proves that
-their AC-triviality depends only on $(a\bmod n,\ b\bmod n+1)$, that every $P(2,a,b,c)$ is
-AC-trivial, that an explicit family containing every $x^{-1}y^c$ is AC-trivial for every $n$ (with
-Lemma~\ref{lem:onesided} this gives Theorem~\ref{thm:k1}), and that his
-\emph{square family} $G(p,s)$, which contains $P(2s,s,p,c)$ and $P(2s+1,p,s+1,c)$, is AC-trivial
-when $p\mid s$ or $p\mid s+1$, when $p=2$, and for every $p$ when $s\in\{3,4,5\}$. In our notation
-$P(n,a,b,c)$ lies in the class $(a\bmod n,\ b\bmod n+1)$ when both residues are nonzero. Via his
-reductions of $P(2s,s,p,c)$ and $P(2s+1,p,s+1,c)$ to $G(p,s)$, his divisibility theorem gives
-Theorem~\ref{thm:power-families}(ii)--(iii) and Theorem~\ref{thm:half}, and his height theorems
-contain $R(8,4,3)$ and $R(9,3,5)$. The repository~\cite{Sui26} proves special cases of
-Theorems~\ref{thm:k1}, \ref{thm:power-families} and~\ref{thm:ak} for $n\le4$. His residue reduction gives the equivalence of AC-triviality within a residue pair; as far as we
-know, the one-sided classification of Theorem~\ref{thm:classification} (for $k=3$ the equivalence
-within a residue pair and the separation of distinct pairs, and every $k\ge5$),
-Theorem~\ref{thm:power-families}(i), Proposition~\ref{prop:local-obstruction},
-and the challenge counts of Section~\ref{sec:data} are new in the stated form.
-The extensions in Sections~\ref{sec:other-quotients} and~\ref{sec:length}
-apply normal forms and peak reduction to the families specified there.
+Lemma~\ref{lem:onesided} is the ACM move of Panteleev and Ushakov~\cite{PU16},
+who also proved the invariance of the AC-class of $\AK(n)$ under
+$\Aut(F)$. Shehper et al.~\cite{SMM24} treat $\MS(1,w)$ and
+$\MS(n,y^{-1}xyx^{-1})$, and use~\cite{MMS02} to relate
+$\MS(n,y^{-k}x^{-1}yxy)$ to $\AK(n)$. Sneiderman~\cite{Sne26} proves
+residue invariance of AC-triviality for
+$P(n,a,b,c)=(r_0,x^{-1}y^axy^bx^{-1}y^c)$, and his square-family
+divisibility theorem gives Theorem~\ref{thm:power-families}(ii)--(iii). Related special cases
+for $n\le4$ appear in~\cite{Sui26}. We use Britton reduction and Collins'
+lemma to determine the one-sided conjugacy classes themselves, including
+those of higher $x$-length.
 
 \section{Moves that keep one relator fixed}\label{sec:moves}
 
-In rank two the AC-moves are the moves allowed in the challenge. Left multiplication
-$r_i\mapsto r_jr_i=(r_i^{-1}r_j^{-1})^{-1}$ and conjugation by any word are compositions of
-AC-moves. An element of $F$ is \emph{primitive} if it belongs to a basis of $F$.
+Conjugation by any word and left multiplication by another relator are
+compositions of AC-moves. A word in $F$ is \emph{primitive} if it belongs
+to a free basis. A \emph{primitive target} in a fixed-relator quotient is
+the image of a primitive word in the required conjugacy class up to inversion.
 
 \begin{lemma}[one-sided moves]\label{lem:onesided}
 Let $\{i,j\}=\{0,1\}$. AC-moves that change only $r_i$ can turn $r_i$ into $r_i'$ if and only if the
@@ -173,10 +100,16 @@ image of $r_i'$ in $F/\ncl{r_j}$ is conjugate to the image of $r_i$ or of $r_i^{
 \end{lemma}
 
 \begin{proof}
-The moves $r_i\mapsto g^{-1}r_ig\mapsto g^{-1}r_igr_j^{\pm1}\mapsto r_i\,gr_j^{\pm1}g^{-1}$ fix $r_j$
-and realise $r_i\mapsto r_ic$ for every $c\in\ncl{r_j}$; conjugation and inversion of $r_i$ are moves.
-Conversely, each move on $r_i$ preserves its image in $F/\ncl{r_j}$ up to conjugacy and inversion.
+Conjugate by $g^{-1}$, right-multiply by $r_j^{\pm1}$, then conjugate by $g$
+to append $gr_j^{\pm1}g^{-1}$ to $r_i$ while fixing $r_j$. Iteration appends
+any element of $\ncl{r_j}$. A conjugator in the quotient lifts to $F$, so
+conjugacy up to inversion gives such a sequence. Conversely, every allowed
+move on $r_i$ preserves this signed conjugacy class.
 \end{proof}
+
+The proof also applies in any ambient group when conjugation by its
+elements is allowed. We call the replacement by a chosen normal form
+using this lemma a \emph{macro move}.
 
 \begin{lemma}[automorphisms]\label{lem:aut}
 If $P$ is AC-trivial and $\varphi\in\Aut(F)$, then $\varphi(P)$ is AC-trivial.
@@ -206,6 +139,12 @@ $r_0\in y^{\pm1}\ncl{x}$; by Lemma~\ref{lem:onesided} we can replace $r_0$ by $y
 inversion and a swap give $(x,y)$.
 \end{proof}
 
+We use the rank-two primitive-word fact throughout. Primitive words with
+the same exponent vector are conjugate: complete each to a basis, adjust
+the second elements by inversion and multiplication by powers of the first
+until their matrices agree, and apply Nielsen's theorem that the kernel
+of $\Aut(F)\to\mathrm{GL}_2(\Z)$ consists of inner automorphisms.
+
 \section{One-sided classes in \texorpdfstring{$\BS(n,n+1)$}{BS(n,n+1)}}\label{sec:classes}
 
 $G_0$ is an HNN extension of $\langle y\rangle$ with stable letter $x$. A \emph{pinch} is a subword
@@ -226,11 +165,11 @@ the \emph{$x$-length}, $e=(e_i)$ the \emph{pattern} and $a=(a_i)\in\Z^k$ the \em
 \end{enumerate}
 \end{definition}
 
-By Theorem~\ref{thm:classification}, $k$ depends only on $C$, the pair $(e,a)$ is determined up to a
-simultaneous rotation and, for fixed $e$, translation of $a$ by the lattice $L$ below, and for $k=3$
-the residues depend only on $C$. As $g$ has $x$-exponent sum $-1$, $e$ has $(k+1)/2$ entries $-1$ and
-$(k-1)/2$ entries $+1$, so $k$ is odd. By Lemma~\ref{lem:onesided}, the presentations reachable from
-$\MS(n,w)$ by moves that fix $r_0$ are exactly the $(r_0,r)$ that lie in $C$.
+The exponent sum forces $(k+1)/2$ negative signs and $(k-1)/2$ positive
+signs. For $n\ge2$, $1\le\alpha<n$ and $1\le\beta\le n$, put
+\[
+R(n,\alpha,\beta)=(r_0,x^{-2}y^\alpha xy^\beta).
+\]
 
 \subsection{The exponent lattice}\label{sec:lattice}
 For a pattern $e$ put $(p_i,q_i)=(n+1,n)$ if $e_i=-1$ and $(p_i,q_i)=(n,n+1)$ if $e_i=+1$, and let
@@ -306,17 +245,16 @@ pinches are $x^{-1}y^{a_2}x$ and, cyclically, $xy^{a_3}x^{-1}$. The vector $(0,\
 $R(n,\alpha,\beta)$ has residues $(\alpha,\beta)$; existence and uniqueness follow from (ii).
 \end{proof}
 
-We call $R(n,\alpha,\beta)$ the \emph{canonical representative} of its class, and call this class
-the \emph{class $(\alpha,\beta)$}.
+We call $R(n,\alpha,\beta)$ the \emph{canonical representative} of the
+\emph{class $(\alpha,\beta)$}.
 
 \begin{remark}\label{rem:sigma}
-The automorphism $\sigma\colon x\mapsto x$, $y\mapsto y^{-1}$ maps $r_0$ to a conjugate of $r_0^{-1}$,
-so it induces an automorphism of $G_0$ and permutes the one-sided classes; $\sigma(\MS(n,w))$ is
-AC-equivalent to $\MS(n,\sigma(w))$, which lies in the image class. For $k=3$, $\sigma$ maps
-$x^{-2}y^{\alpha}xy^{\beta}$ to $x^{-2}y^{-\alpha}xy^{-\beta}$, so
-$\sigma(R(n,\alpha,\beta))\sim R(n,n-\alpha,n+1-\beta)$. By Lemma~\ref{lem:aut}, $P$ and $\sigma(P)$ are
-both AC-trivial or both not; we do not claim $P\sim\sigma(P)$. A class together with its image under
-$\sigma$ is a \emph{$\sigma$-orbit}.
+The automorphism $\sigma\colon x\mapsto x$, $y\mapsto y^{-1}$ sends $r_0$
+to a conjugate of $r_0^{-1}$. It induces an automorphism of $G_0$, and
+$\sigma(\MS(n,w))\sim\MS(n,\sigma(w))$. A \emph{$\sigma$-orbit} consists of
+a class and its image under $\sigma$. For $k=3$, the image has residues
+$(n-\alpha,n+1-\beta)$. AC-triviality is constant on the orbit by
+Lemma~\ref{lem:aut}.
 \end{remark}
 
 \begin{theorem}\label{thm:k1}
@@ -333,14 +271,52 @@ $\BS(1,2)$ is $\{x^ay^mx^{-a}\}\cong\Z[1/2]$ and contains $w$, so $x^{-1}w$ is c
 $x^{-1}y^m$.
 \end{proof}
 
+\subsection{Sign patterns}
+
+\begin{proposition}[Alternating classes]\label{prop:alternating-residues}
+For the cyclic pattern $(-1,-1,+1,\ldots,-1,+1)$ of length $2s+1$ ($s\ge1$), a class is
+specified by the $s$ pairs $(a_{2i}\bmod n,a_{2i+1}\bmod(n+1))$. All residues must be nonzero.
+\end{proposition}
+\begin{proof}
+At each opposite-sign gap the two adjacent lattice generators have coefficients divisible
+by the corresponding modulus. The residue map kills the lattice and is onto a group of
+order $(n(n+1))^s$, the index in Theorem~\ref{thm:classification}. The unique pair of consecutive
+negative signs fixes the rotation. Britton's pinch criterion gives the nonzero condition.
+\end{proof}
+
+\begin{proposition}[One block of each sign]\label{prop:block-residues}
+For $n\ge2$ and $p\ge1$, each one-sided class with $p+1$ cyclically consecutive
+negative and $p$ cyclically consecutive positive $x$ letters has a unique representative
+\[
+ (r_0,x^{-(p+1)}y^\alpha x^p y^\beta),\qquad
+ 0\le\alpha<n^p,\quad 0\le\beta<(n+1)^p,\quad
+ n\nmid\alpha,\quad n+1\nmid\beta .
+\]
+It also contains $x^{-(p+1)}y^d x^p y^{-d}$ as second relator exactly for
+$d\equiv\alpha\pmod{n^p}$ and $-d\equiv\beta\pmod{(n+1)^p}$.
+\end{proposition}
+\begin{proof}
+In $\Z^{2p+1}/L$ of Theorem~\ref{thm:classification}, denote the gap at the
+end of the negative block by $A$ and that at the end of the positive block by $B$,
+using the images of the corresponding standard basis vectors. Put $N=n+1$.
+Following the positive and negative chains of lattice relations gives
+$n^p A=N^p B$ and $n^{p+1}A=N^{p+1}B$. Hence $n^p A=N^p B=0$.
+Along either chain, suitable powers of $n$ and $N$ times each intermediate
+gap lie in the subgroup generated by $A,B$, so coprimality puts the gap itself
+in that subgroup. The order of the quotient is $n^pN^p$, so the two
+orders and residues are exact. The rotation is fixed by the first negative letter
+after the positive block. Britton's lemma gives the two nonzero conditions.
+The two congruences for $d$ follow, and are soluble by coprimality.
+\end{proof}
+
 \section{Two-step reductions}\label{sec:twostep}
 
 A \emph{two-step reduction} first replaces $r_1$ by a convenient word in its one-sided class
 (keeping $r_0$) and then simplifies $r_0$ by conjugation in $G_1=F/\ncl{r_1}$ (keeping $r_1$). Put
-$x_j=y^jxy^{-j}$, so that $yx_jy^{-1}=x_{j+1}$ and $r_0=s\,y^{-1}$ with the \emph{seed}
-$s=x_0^{-1}x_n$. Conjugating $uy^{-1}$ by $h$ gives $hu\,(y^{-1}h^{-1}y)\,y^{-1}$, where
-$y^{-1}x_jy=x_{j-1}$. If $a+b+c=0$, then $x^{-1}y^ax^{-1}y^bxy^c=x_0^{-1}x_a^{-1}x_{a+b}$, so for this
-$r_1$ we have $x_{j+a+b}=x_{j+a}x_j$ in $G_1$ for all $j$.
+$x_j=y^jxy^{-j}$ and write $r_0=s\,y^{-1}$ with \emph{seed} $s=x_0^{-1}x_n$.
+For $d\in\Z$ set $s_d=x^{-2}y^dxy^{-d}$.
+If $r_1=x^{-1}y^ax^{-1}y^bxy^c$ and $a+b+c=0$, then
+$r_1=x_0^{-1}x_a^{-1}x_{a+b}$ gives $x_{j+a+b}=x_{j+a}x_j$ in $G_1$.
 
 \begin{lemma}\label{lem:twostep}
 If $r_1$ lies in the one-sided class of $\MS(n,w)$ and $r_0$ is conjugate in $G_1$ to $x^my^{-1}$ for
@@ -358,16 +334,14 @@ Remark~\ref{rem:sigma}, in the class $(n-1,1)$.
 \end{theorem}
 
 \begin{proof}
-Take $r_1=x^{-2}yxy^{-1}$, with vector $(0,1,-1)$ and residues $(1,n)$. In $G_1$, $yxy^{-1}=x^2$, so
-$x_j=x^{2^j}$ for $j\ge0$ and $r_0=x^{2^n-1}y^{-1}$. Apply Lemma~\ref{lem:twostep}.
+Use Theorem~\ref{thm:power-families}(i) with $d=1$.
 \end{proof}
 
 \begin{remark}\label{rem:length}
-For $n\ge2$, the second relator of $\MS(n,y^{-1}xyx^{-1})$ has the cyclic permutation
-$x^{-1}\cdot x^{-1}y^{-1}xy$ with residues $(n-1,1)$, so Theorem~\ref{thm:onen} is equivalent
-to~\cite[Thm.~3]{SMM24}. Its proof uses $2^n-1$ substitutions $yxy^{-1}\to x^2$, each a
-multiplication by a conjugate of $r_1^{\pm1}$, so the resulting AC-trivialisation has length at least
-$2^n-1$; we know no lower bound for all AC-trivialisations.
+The second relator of $\MS(n,y^{-1}xyx^{-1})$ rotates to $s_{-1}$, with
+residues $(n-1,1)$, giving the case from~\cite[Thm.~3]{SMM24}. For $s_1$
+the literal doubling expansion of $x_n$ into $x^{2^n}$ uses
+$1+2+\cdots+2^{n-1}=2^n-1$ substitutions.
 \end{remark}
 
 \begin{theorem}\label{thm:half}
@@ -376,17 +350,8 @@ of the divisibility theorem of~\cite{Sne26}\textup{)}.
 \end{theorem}
 
 \begin{proof}
-Let $m=\lfloor n/2\rfloor\ge1$ and $r_1=x^{-1}yx^{-1}y^mxy^{-(m+1)}$, with vector $(1,m,-(m+1))$ and
-residues $(m,\lceil n/2\rceil)$. Then $r_1=x_0^{-1}x_1^{-1}x_{m+1}$, so $x_{j+m+1}=x_{j+1}x_j$ in $G_1$;
-for $j=-1$, $x_{-1}=x_0^{-1}x_m$.
-
-If $n=2m$, then $x_n=x_mx_{m-1}$ and $r_0=x_0^{-1}x_mx_{m-1}y^{-1}$. Conjugating by $y$, then by $x_0$:
-\[
-x_1^{-1}x_{m+1}x_m\,y^{-1}=x_0x_m\,y^{-1},\qquad x_0\cdot x_0x_m\cdot x_{-1}^{-1}y^{-1}=x_0^3y^{-1}.
-\]
-If $n=2m+1$, then $x_n=x_{m+1}x_m=x_1x_0x_m$ and $r_0=x_0^{-1}x_1x_0x_my^{-1}$. Conjugating by $x_0$
-gives $x_1x_0x_m\cdot x_{-1}^{-1}y^{-1}=x_1x_0^2y^{-1}$, and then by $x_1^{-1}$ gives $x_0^3y^{-1}$.
-In both cases $r_0$ is conjugate in $G_1$ to $x^3y^{-1}$; apply Lemma~\ref{lem:twostep}.
+Use Theorem~\ref{thm:power-families}(ii) with $d=m$ for $n=2m$, and (iii)
+with $d=m-1$ for $n=2m-1$.
 \end{proof}
 
 \begin{remark}[free-by-cyclic case]\label{rem:fibre}
@@ -426,11 +391,8 @@ $1\le\beta\le n$ is AC-trivial, and so is its image under $\sigma$:
 \end{enumerate}
 \end{theorem}
 
-Part~(i) with $d=1$ is Theorem~\ref{thm:onen}, and parts~(ii) with $d=m$ and~(iii) with $d=m-1$ give
-Theorem~\ref{thm:half} by a different route. Parts~(ii) and~(iii) follow from Sneiderman's divisibility
-theorem~\cite{Sne26} for $G(d,m)$ and $G(d,m-1)$ via his reductions of $P(2s,s,p,c)$ and
-$P(2s+1,p,s+1,c)$; our proof below differs from his and also gives part~(i), which we have not
-found in the literature.
+Parts~(ii)--(iii) follow from Sneiderman's square-family theorem~\cite{Sne26}.
+The proof below uses a change of fixed relator.
 
 \begin{proof}
 In (i), choose the representative $x^{-2}y^dxy^{-d}$ for $r_1$, using its residues
@@ -492,10 +454,8 @@ combine. With a remaining syllable one may conjugate by a power of $y$ to move i
 factor of $x$ and clear its power-of-two denominator. With zero syllables the result is
 $y^\varepsilon$. In each case the resulting $x^p y^\varepsilon$ is primitive.
 
-In rank two primitive words with the same exponent vector are conjugate: complete them to
-bases, adjust the second element by inversion and multiplication by powers of the first to
-get the same matrix, then use that the kernel of $\Aut(F)\to\mathrm{GL}_2(\Z)$ is inner (Nielsen).
-Thus a primitive word of this $y$-exponent sum is conjugate to $x^p y^\varepsilon$.
+By the primitive-word fact, every primitive word of this $y$-exponent
+sum is conjugate to $x^p y^\varepsilon$.
 If $\ell\ge2$ syllables remain, the kernel part of $w^N$ has length $N\ell$, since the shifted
 boundaries do not cancel. Conjugation by $h y^s$ alters this length by at most $2|h|_{\rm syll}$:
 it shifts the factors and multiplies the kernel part at either end by shifts of $h^{\pm1}$.
@@ -503,25 +463,24 @@ The corresponding length for $(x^p y^\varepsilon)^N$ is at most $N$, so it canno
 to $w$.
 \end{proof}
 
-For example, $x^{-1}x_t^{-1}y$ fails the test if $t\not\equiv0,1\pmod d$.
+\begin{remark}[Repeated-height reduction]\label{rem:repeated}
+A \emph{repeated-height reduction} uses in its first step a cyclically
+Britton-reduced second relator of $y$-exponent sum zero with two equal
+heights. For a class $(\alpha,\beta)$ this is $s_d$ with
+$d\equiv\alpha\pmod n$ and $-d\equiv\beta\pmod{n+1}$: in the pattern
+$x^{-1}y^ax^{-1}y^bxy^c$ the nonzero residues preclude $b=0$ and $c=0$,
+so equal heights force $a=0$. In particular $d\ne0$ in these classes.
 
-
-\begin{remark}\label{rem:repeated}
-A word $x^{-1}y^ax^{-1}y^bxy^c$ with $a+b+c=0$ in a class $(\alpha,\beta)$ has a repeated height only if
-$a=0$, since $b\not\equiv0\pmod n$ and $c\not\equiv0\pmod{n+1}$. It is then $x^{-2}y^dxy^{-d}$ with
-$d\equiv\alpha\pmod n$ and $-d\equiv\beta\pmod{n+1}$, and $x_{j+d}=x_j^2$ in its quotient. For $|d|\ge2$,
-the argument of Proposition~\ref{prop:local-obstruction}, applied to the powers of
-$r_0=x_0^{-1}x_ny^{-1}$, whose syllables have indices $0,n,-1,n-1,-2,\dots$, shows that $r_0$ is
-conjugate to some $x^my^{-1}$ only if $d\mid n$ or $d\mid n+1$. So for words of $x$-length three, a
-two-step reduction with a repeated height reaches some $x^my^{-1}$ exactly in the cases of part~(i)
-and their images under $\sigma$.
+For $|d|\ge2$, the two factors of the seed $x_0^{-1}x_n$ coincide if and
+only if $|d|\mid n$. If distinct, the cyclic junction in
+Proposition~\ref{prop:local-obstruction} combines them if and only if
+$n\equiv-1\pmod{|d|}$. Thus a primitive target exists exactly when
+$|d|\mid n$ or $|d|\mid n+1$. For $|d|=1$ the kernel is a single dyadic
+factor, and a shift of the index clears denominators. The nonzero residues
+exclude $|d|=n,n+1$, yielding precisely Theorem~\ref{thm:power-families}(i)
+and its $\sigma$-images. For $d=0$, the pair $(r_0,s_0)$ is AC-trivial by
+Lemma~\ref{lem:primitive} since $s_0=x^{-1}$.
 \end{remark}
-
-The reductions for $R(8,4,3)$ and $R(9,3,5)$ reach this obstruction with $d=3$ and
-$t\equiv2\pmod3$. Both are AC-trivial by the paths in \texttt{ac-paths.txt}, which switch
-between relators and include steps that increase the sum of their cyclically reduced lengths, and
-by Sneiderman's height-four theorem~\cite{Sne26}, which covers $R(8,4,\beta)$ and $R(9,\alpha,5)$ for
-all residues.
 
 \section{\texorpdfstring{$R(n,1,1)$}{R(n,1,1)} and the Akbulut--Kirby presentation}\label{sec:ak}
 
@@ -567,13 +526,8 @@ imply $\theta\theta'(A)\sim\theta(A)\sim A$, we get $\theta(A)\sim A$ for all $\
 $P\sim\theta(R)\sim\theta(A)\sim A$.
 \end{proof}
 
-For $n=3$, Carreras~\cite{Car26} certified that $(x^{-1}y^3xy^{-4},\ x^{-1}yx^2y)$ and
-$(x^{-1}y^3xy^{-4},\ x^{-1}y^{-1}x^2y^{-1})$ (denoted $\MS(3,yx^2y)$ and $\MS(3,y^{-1}x^2y^{-1})$
-there; the second relators are $x^{-1}w$ for these $w$, of $x$-exponent sum $2$) are AC-equivalent to $\AK(3)$. Up to inverting and cyclically permuting relators, these are
-$\sigma(R(3,1,1))$ and $R(3,1,1)$; for example, $(x^{-1}y^{-1}x^2y^{-1})^{-1}=yx^{-2}yx$ is a cyclic
-permutation of $x^{-2}yxy$. For $n=2$, Theorem~\ref{thm:half} concerns $R(2,1,1)$, so with
-Theorem~\ref{thm:ak} it gives a short proof that $\AK(2)$ is AC-trivial, first found by computer
-search~\cite{Mya99}.
+For $n=2$, Theorems~\ref{thm:half} and~\ref{thm:ak} give a short proof of
+AC-triviality of $\AK(2)$~\cite{Mya99}.
 
 \begin{definition}[Akbulut--Kirby property]\label{def:aktype}
 Say a pair $(\alpha,\beta)$ of positive integers has the \emph{Akbulut--Kirby property} if, for some
@@ -625,11 +579,9 @@ powers by a bounded amount, as in Proposition~\ref{prop:local-obstruction}.
 The conjugacy required by the property is impossible for those $n$.
 \end{proof}
 
-So the property does not single out the Akbulut--Kirby presentations: it holds for every
-pair with $\alpha=1$ or $\beta=1$, and the open part concerns coprime $\alpha,\beta>1$
-(Section~\ref{sec:questions}).
-
 \section{Other fixed-relator reductions}\label{sec:other-quotients}
+
+\subsection{Torus-knot quotients}
 
 \begin{proposition}[Torus-knot entry]\label{prop:torus-entry}
 Let $n\ge2$, $1\le\alpha<n$ and $1\le\beta\le n$. In each row,
@@ -655,41 +607,75 @@ by Lemma~\ref{lem:onesided}. The second words are cyclic forms of the original
 second relator in the indicated bases. Both pairs have coprime exponents in the power relation.
 \end{proof}
 
-\begin{proposition}[Alternating classes]\label{prop:alternating-residues}
-For the cyclic pattern $(-1,-1,+1,\ldots,-1,+1)$ of length $2s+1$ ($s\ge1$), a class is
-specified by the $s$ pairs $(a_{2i}\bmod n,a_{2i+1}\bmod(n+1))$. All residues must be nonzero.
+\begin{proposition}[Torus-knot test]\label{prop:torus}
+In $T=\pres{x,y}{x^p=y^q}$ with coprime $p>q\ge2$, give $x,y$ degrees $q,p$ respectively.
+For a degree-one word let $v$ be its cyclically reduced image in $C_p*C_q$.
+If $v$ has $2t\ge2$ syllables, the possible exponent vectors of a primitive word whose image
+is conjugate in $T$ to the given word are
+\[
+ ((1-pb)/q,b),\qquad b=\pm t,\qquad q\mid 1-pb .
+\]
+The word has a primitive target exactly when one of these primitive words has cyclic
+image $v$ up to rotation. For other syllable lengths there is no primitive target.
 \end{proposition}
+
 \begin{proof}
-At each opposite-sign gap the two adjacent lattice generators have coefficients divisible
-by the corresponding modulus. The residue map kills the lattice and is onto a group of
-order $(n(n+1))^s$, the index in Theorem~\ref{thm:classification}. The unique pair of consecutive
-negative signs fixes the rotation. Britton's pinch criterion gives the nonzero condition.
+The central element $z=x^p=y^q$ has degree $pq$ and $T/\langle z\rangle=C_p*C_q$.
+Conjugacy in this quotient, together with equality of degree, implies conjugacy in $T$:
+the discrepancy after lifting is a power of $z$, with degree zero. Use the ordinary
+cyclic conjugacy test in the free product of cyclic groups.
+For a primitive exponent vector $(a,b)$ of degree one the signs are opposite, $b\ne0$,
+and $1\le |a|/|b|\le p-1$, since $q|a|=p|b|\pm1$. The positive primitive word of
+counts $(|a|,|b|)$ can be chosen with one $y$ per block and with $x$ runs of lengths
+$\lfloor |a|/|b|\rfloor$ or $\lceil |a|/|b|\rceil$. Indeed, write $|a|=k|b|+r$ with $0\le r<|b|$.
+If $r=0$, coprimality gives $|b|=1$; start from $y$. If $r>0$, write $|b|=hr+s$ with
+$0\le s<r$ and apply $x\mapsto xy^h$ to a positive primitive word of the coprime counts
+$(r,s)$; this gives a positive primitive word of counts $(r,|b|)$ in which every $x$ is
+followed by $y^h$, $h\ge1$. Then send $y\mapsto yx^k$ and apply the
+required signs. The primitive-word fact makes this choice sufficient.
+No block disappears modulo $p$ or $q$, so the cyclic syllable length is $2|b|$.
+This proves the test.
 \end{proof}
 
-\begin{proposition}[One block of each sign]\label{prop:block-residues}
-For $n\ge2$ and $p\ge1$, each one-sided class with $p+1$ cyclically consecutive
-negative and $p$ cyclically consecutive positive $x$ letters has a unique representative
+\begin{corollary}\label{cor:torus-entry-test}
+Holding the new power relation of Proposition~\ref{prop:torus-entry} fixed
+reaches a primitive relator precisely in the cases below.
 \[
- (r_0,x^{-(p+1)}y^\alpha x^p y^\beta),\qquad
- 0\le\alpha<n^p,\quad 0\le\beta<(n+1)^p,\quad
- n\nmid\alpha,\quad n+1\nmid\beta .
+\begin{array}{c|l}
+\text{Entry condition}&\text{When a primitive target exists}\\ \hline
+\alpha\mid n &n=2\alpha,\quad\beta\in\{\alpha,\alpha+1\}\\
+\beta\mid n+1 &n+1=2\beta,\quad\alpha\in\{\beta-1,\beta\},\quad
+                  \text{or }(n,\alpha,\beta)=(2,1,1).
+\end{array}
 \]
-It also contains $x^{-(p+1)}y^d x^p y^{-d}$ as second relator exactly for
-$d\equiv\alpha\pmod{n^p}$ and $-d\equiv\beta\pmod{(n+1)^p}$.
-\end{proposition}
+\end{corollary}
 \begin{proof}
-In $\Z^{2p+1}/L$ of Theorem~\ref{thm:classification}, denote the gap at the
-end of the negative block by $A$ and that at the end of the positive block by $B$,
-using the images of the corresponding standard basis vectors. Put $N=n+1$.
-Following the positive and negative chains of lattice relations gives
-$n^p A=N^p B$ and $n^{p+1}A=N^{p+1}B$. Hence $n^p A=N^p B=0$.
-Along either chain, suitable powers of $n$ and $N$ times each intermediate
-gap lie in the subgroup generated by $A,B$, so coprimality puts the gap itself
-in that subgroup. The order of the quotient is $n^pN^p$, so the two
-orders and residues are exact. The rotation is fixed by the first negative letter
-after the positive block. Britton's lemma gives the two nonzero conditions.
-The two congruences for $d$ follow, and are soluble by coprimality.
+Proposition~\ref{prop:torus} is stated for $p>q$; when the first exponent of the power
+relation is the smaller one, apply it with the roles of the two generators exchanged, and
+test a word of degree $-1$ through its inverse, inverting the primitive candidates back.
+In the first case put $p=n/\alpha$, $q=n+1$. The second word has degree $-1$
+and six syllables in $C_p*C_q$. By Proposition~\ref{prop:torus}, a primitive
+target has $u$-exponent $j=\pm3$, with $qj\equiv-1\pmod p$. As $q\equiv1\pmod p$,
+we get $p=2$ or $4$. For $p=4$ the $u$ syllables of a target would be three
+copies of the same signed letter, whereas the given word uses both signs
+and they give different residues. For $p=2$ the $v$ residues of either
+candidate are the multiset $(\alpha,\alpha,\alpha+1)$ by the primitive run
+lengths. The given residues $(-\beta,\alpha,\beta)\bmod q$ agree up to rotation
+exactly when $\beta=\alpha$ or $\alpha+1$.
+
+In the second case with $\beta>1$ put $q=(n+1)/\beta<n$. The degree is $1$ and
+the six syllables force $v$-exponent $j=\pm3$, with $nj\equiv1\pmod q$. Since
+$n\equiv-1\pmod q$, again $q=2$ or $4$. The $v$ signs exclude $q=4$. For $q=2$
+the $u$ residues of either candidate are $(\beta-1,\beta,\beta)$, so
+$(\alpha,\beta,-\alpha)\bmod n$ matches exactly when $\alpha=\beta-1$ or
+$\beta$. If $\beta=1$ the smaller factor is instead $C_n$, and the
+$u$-exponent $j=\pm3$ satisfies $(n+1)j\equiv1\pmod n$. The only possibilities
+are $n=2,4$. The residues $(\alpha,1,-\alpha)$ cannot all agree modulo $4$.
+For $n=2$ we have $\alpha=1$ and the $v$ residues $(1,-1,-1)\bmod3$
+match those of a primitive word of exponents $(3,-4)$.
 \end{proof}
+
+\subsection{Adjacent powers and stable reductions}
 
 \begin{theorem}[Reduction through adjacent powers]\label{thm:adjacent-powers}
 Let $n\ge2$ and suppose a second relator in a one-sided Miller--Schupp class
@@ -798,7 +784,7 @@ $t^{-b}y^{n-1}t^{b+1}y^{-n}$, with cyclic Britton length $2n-1$ for $n\ge2$:
 neither $b\mid b+1$ nor $b+1\mid b$. Every primitive word of $y$-exponent sum $-1$ in
 $F(x,y)$ is conjugate to $x^p y^{-1}$, whose image has stable-letter length one.
 Thus this representative cannot be reduced to a primitive first relator while holding
-the second fixed. The $n=b=2$ example is solved by changing the fixed relator.
+the second fixed.
 
 Two presentations are \emph{stably AC-equivalent} if they are joined by AC-moves together with
 \emph{stabilisation}, which adds a new generator $t$ and the relator $t$, and its inverse
@@ -837,21 +823,37 @@ identifies the resulting AC-class with $\AK(b)$ and accounts for the
 signed change of basis.
 \end{proof}
 
-\paragraph{A change of fixed relator off the divisibility range.}
+\subsection{A change of fixed relator off the divisibility range}
 For $n=qd+r$ with $q\ge1$ and $0<r<d-1$, take the second relator
-$x^{-2}x_d$ and replace the first by $x^{-1}x_r^{2^q}y^{-1}$.
+$s_d=x^{-2}x_d$ and replace the first by
+\[
+A_{q,r}=x^{-1}y^rx^{2^q}y^{-(r+1)}=x^{-1}x_r^{2^q}y^{-1}.
+\]
 Conjugation of both by $y^{-r}$ gives
 $(x_{-r}^{-1}x^{2^q}y^{-1},x_{-r}^{-2}x_{d-r})$.
 Holding the new first relator fixed yields the second relator
 $(x^{2^q}y^{-1})^{-2}x_{d-r}$. Thus the first word depends on $q,r$
 and the second on $q,d-r$.
 
-\paragraph{A common quotient for $R(3a,a,2a)$.}
-Write $X=x^{-1}$ and $Y=y^{-1}$. In the $\sigma$-partner, take $r_1=x^{-2}y^{2a}xy^{-2a}$.
+Write $G=F(x)*\Z^2_{y,z}$ for the group in which $z$ replaces $y^d$ as an
+\emph{independent parameter} commuting with $y$. Put $m=2^q$. In the quotient
+of $G$ by $A_{q,r}$ and $zxz^{-1}=x^2$, conjugating
+$y^rx^m y^{-r}=xy$ by $z$ gives $(xy)^2=x^2y$, hence $y=1$. The remaining
+relations give $C_{m-1}\rtimes\Z$, where $C_{m-1}$ is cyclic of order
+$m-1$ and $z$ acts by doubling. These relations also imply the original
+ones. For $q>1$ the quotient has torsion and abelianisation $\Z$. A
+relator $y$ reached by AC-moves in $G$ would leave a one-relator
+presentation on $x,z$. By the one-relator torsion theorem~\cite[Ch.~IV]{LS77}
+its relator would be a proper power, which is incompatible with
+abelianisation $\Z$ on two generators.
+
+\subsection{The diagonal family}
+The \emph{diagonal family} consists of $R((b+1)a,a,ba)$ with $a,b\ge1$.
+For $b=2$ write $X=x^{-1}$ and $Y=y^{-1}$. In the $\sigma$-partner, take
+$r_1=s_{2a}$.
 Then $x_{3a}=x_a^2$ in the quotient and we may replace $r_0$ by $x^{-1}x_a^2Y$.
 In each row, choose the displayed signed cyclic forms, replace the relator represented by the
-left word by their
-product, and apply the indicated generator inversions to both relators.
+left word by their product, and apply the indicated generator inversions to both.
 \[
 \begin{array}{c|c|c}
 \text{Left word}&\text{Right word}&\text{Invert}\\ \hline
@@ -862,8 +864,8 @@ XY^a x^2 y^{a+1}&xyx^2Y^{a-1}Xy^a x&x,y
 \]
 Free and cyclic reduction give $Z^{-1} P Z X,\ Z^{-1} Q Z x$, with $Z=y^{a-1}$,
 $U=YX^2$, $P=Y^2 XU$, and $Q=U^2$. Multiplying the first by $x Z^{-1} Q Z$ makes
-its cyclic form $PQ=Y^2 XU^3$. Only the second relator then depends on $a$. This common
-quotient applies to all $a\ge1$. Complete paths are known here for $a=1,2,3$.
+its cyclic form $PQ=Y^2 XU^3$. We call $(PQ,Z^{-1}QZx)$ the \emph{common pair}.
+Only its second relator depends on $a$.
 
 \begin{proposition}[Independent parameter]\label{prop:independent-parameter}
 Let $a\ge1$ and $b\ge2$ be integers. For the family $R((b+1)a,a,ba)$, take the $\sigma$-partner and write
@@ -990,87 +992,22 @@ Thus $-1$ would be a power of $2$ modulo $M$. The powers are represented by
 $1,2,4,\ldots,2^b$ with exponents $0,1,\ldots,b$, and none equals $M-1$.
 \end{proof}
 
-\begin{proposition}[Torus-knot test]\label{prop:torus}
-In $T=\pres{x,y}{x^p=y^q}$ with coprime $p>q\ge2$, give $x,y$ degrees $q,p$ respectively.
-For a degree-one word let $v$ be its cyclically reduced image in $C_p*C_q$.
-If $v$ has $2t\ge2$ syllables, the possible exponent vectors of a primitive word whose image
-is conjugate in $T$ to the given word are
-\[
- ((1-pb)/q,b),\qquad b=\pm t,\qquad q\mid 1-pb .
-\]
-The word has a primitive target exactly when one of these primitive words has cyclic
-image $v$ up to rotation. For other syllable lengths there is no primitive target.
-\end{proposition}
-
-\begin{proof}
-The central element $z=x^p=y^q$ has degree $pq$ and $T/\langle z\rangle=C_p*C_q$.
-Conjugacy in this quotient, together with equality of degree, implies conjugacy in $T$:
-the discrepancy after lifting is a power of $z$, with degree zero. Use the ordinary
-cyclic conjugacy test in the free product of cyclic groups.
-For a primitive exponent vector $(a,b)$ of degree one the signs are opposite, $b\ne0$,
-and $1\le |a|/|b|\le p-1$, since $q|a|=p|b|\pm1$. The positive primitive word of
-counts $(|a|,|b|)$ can be chosen with one $y$ per block and with $x$ runs of lengths
-$\lfloor |a|/|b|\rfloor$ or $\lceil |a|/|b|\rceil$. Indeed, write $|a|=k|b|+r$ with $0\le r<|b|$.
-If $r=0$, coprimality gives $|b|=1$; start from $y$. If $r>0$, write $|b|=hr+s$ with
-$0\le s<r$ and apply $x\mapsto xy^h$ to a positive primitive word of the coprime counts
-$(r,s)$; this gives a positive primitive word of counts $(r,|b|)$ in which every $x$ is
-followed by $y^h$, $h\ge1$. Then send $y\mapsto yx^k$ and apply the
-required signs. The primitive-word fact makes this choice sufficient.
-No block disappears modulo $p$ or $q$, so the cyclic syllable length is $2|b|$.
-This proves the test.
-\end{proof}
-
-\begin{corollary}\label{cor:torus-entry-test}
-Holding the new power relation of Proposition~\ref{prop:torus-entry} fixed
-reaches a primitive relator precisely in the cases below.
-\[
-\begin{array}{c|l}
-\text{Entry condition}&\text{When a primitive target exists}\\ \hline
-\alpha\mid n &n=2\alpha,\quad\beta\in\{\alpha,\alpha+1\}\\
-\beta\mid n+1 &n+1=2\beta,\quad\alpha\in\{\beta-1,\beta\},\quad
-                  \text{or }(n,\alpha,\beta)=(2,1,1).
-\end{array}
-\]
-\end{corollary}
-\begin{proof}
-Proposition~\ref{prop:torus} is stated for $p>q$; when the first exponent of the power
-relation is the smaller one, apply it with the roles of the two generators exchanged, and
-test a word of degree $-1$ through its inverse, inverting the primitive candidates back.
-In the first case put $p=n/\alpha$, $q=n+1$. The second word has degree $-1$
-and six syllables in $C_p*C_q$. By Proposition~\ref{prop:torus}, a primitive
-target has $u$-exponent $j=\pm3$, with $qj\equiv-1\pmod p$. As $q\equiv1\pmod p$,
-we get $p=2$ or $4$. For $p=4$ the $u$ syllables of a target would be three
-copies of the same signed letter, whereas the given word uses both signs
-and they give different residues. For $p=2$ the $v$ residues of either
-candidate are the multiset $(\alpha,\alpha,\alpha+1)$ by the primitive run
-lengths. The given residues $(-\beta,\alpha,\beta)\bmod q$ agree up to rotation
-exactly when $\beta=\alpha$ or $\alpha+1$.
-
-In the second case with $\beta>1$ put $q=(n+1)/\beta<n$. The degree is $1$ and
-the six syllables force $v$-exponent $j=\pm3$, with $nj\equiv1\pmod q$. Since
-$n\equiv-1\pmod q$, again $q=2$ or $4$. The $v$ signs exclude $q=4$. For $q=2$
-the $u$ residues of either candidate are $(\beta-1,\beta,\beta)$, so
-$(\alpha,\beta,-\alpha)\bmod n$ matches exactly when $\alpha=\beta-1$ or
-$\beta$. If $\beta=1$ the smaller factor is instead $C_n$, and the
-$u$-exponent $j=\pm3$ satisfies $(n+1)j\equiv1\pmod n$. The only possibilities
-are $n=2,4$. The residues $(\alpha,1,-\alpha)$ cannot all agree modulo $4$.
-For $n=2$ we have $\alpha=1$ and the $v$ residues $(1,-1,-1)\bmod3$
-match those of a primitive word of exponents $(3,-4)$.
-\end{proof}
-
-The entry of Proposition~\ref{prop:torus-entry} applies to $514$ unsolved problems in the
-frozen snapshot, allowing the $\sigma$-partner. For example, \texttt{ac-01979} and
-\texttt{ac-07546} belong to the orbits of $R(8,2,3)$ and $R(9,3,2)$ respectively.
-Both entries apply to each orbit and fail the fixed-relator test.
-
-The three presentations \texttt{ac-05823}, \texttt{ac-06073}, and \texttt{ac-03433}
-reduce to the same degree-one class in $T(5,2)$, with successive $x$ residues $(1,4,2,2,4)$.
-A primitive target would instead have $|b|=5$ and all its $x$ residues in $\{2,3\}$.
-The saved proofs bypass the fixed-relator obstruction. More generally the test identifies
-when a quotient still allows a primitive target, without searching infinitely many slopes.
-
-
 \section{Basis changes and length restrictions}\label{sec:length}
+
+The \emph{total cyclic length} of a pair is the sum of the lengths of its
+cyclic words, and the \emph{peak} of a path is the maximum total cyclic
+length along the path. A \emph{simultaneous Whitehead minimum} minimises
+total cyclic length over common basis changes. The \emph{first-product gap}
+is the least change in total cyclic length under one product of independently
+conjugated signed relators. A pair is \emph{blocked} if this gap is positive
+at every simultaneous Whitehead minimum.
+
+For a rank-two presentation of the trivial group, the \emph{short-pair test}
+succeeds if a common basis change gives total cyclic length at most
+$12$~\cite{MM03}. The \emph{fixed-relator test} succeeds when a common basis
+change exhibits a first relator of Miller--Schupp form and a known
+AC-trivial one-sided class, or exhibits a power relator whose companion
+passes Proposition~\ref{prop:local-obstruction}.
 
 \begin{proposition}[Exact basis key]\label{prop:basis-key}
 For a rank-two pair with unimodular exponent-sum matrix, apply a common automorphism
@@ -1088,7 +1025,7 @@ exhibits the basis changes and allowed word operations. Relator sign and order c
 before matrix reduction induce only signed basis and relator changes afterwards.
 \end{proof}
 
-The basis key also gives a useful way to search. If the columns are the standard basis,
+If the columns are the standard basis,
 multiplying the first relator by a cyclic form of the second to sign $\varepsilon=\pm1$
 is compensated by $x\mapsto xy^{-\varepsilon}$; the analogous second-relator step uses
 $y\mapsto yx^{-\varepsilon}$. These transformations preserve AC-triviality
@@ -1184,288 +1121,123 @@ are distinct as signed cyclic words and both map to $x$ in $F/\ncl{e}$. A weight
 must use $e$ as the multiplier. Even full cancellation of the odd factor leaves at
 least seven letters of the constant-sign even factor, so there is no such product.
 
-
-\section{The challenge}\label{sec:data}
-
-All data refer to the public snapshot of 2026-11-26, 07:05 UTC, and the official problem
-repository~\cite{SAIR} at commit \texttt{a0fd6e6}. The snapshot records, for each problem, whether it
-is solved and its \emph{best-known length} (the length of the shortest accepted
-AC-trivialisation). Code, frozen data, search logs and checksums are in the team repository
-(\texttt{code/}, \texttt{results/data/}).
-
-A script tests each problem, under the eight \emph{signed permutations} of the generators
-(permuting $x,y$ and inverting either) and both orders of the relators, for being, up to cyclic
-permutation and inversion of relators, some $\AK(n)$ or a Miller--Schupp presentation
-$(r_0,x^{-1}w)$, after free and cyclic reduction; $\AK(n)$ is tried first, and the first match is
-used (see \texttt{code/common.py}, \texttt{code/01\_build\_pool.py}). The presentation found is the
-\emph{normalised} problem; it is AC-equivalent to the problem after a signed permutation. Classes
-below refer to normalised problems. A class or $\sigma$-orbit is \emph{solved} if all its problems
-are solved and \emph{unsolved} if none is.
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{lrr}
-\toprule
-Type & solved & unsolved\\
-\midrule
-$\MS(1,w)$ & 287 & 0\\
-$\MS(n,w)$, $2\le n\le 10$ & 885 & 2{,}191\\
-$\AK(2)$ & 3 & 0\\
-$\AK(3),\dots,\AK(7)$ & 0 & 9\\
-other & 6{,}268 & 472\\
-\midrule
-total & 7{,}443 & 2{,}672\\
-\bottomrule
-\end{tabular}
-\caption{The $10{,}115$ AC problems, by normalised type.}
-\end{table}
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{crr}
-\toprule
-$x$-length $k$ & solved classes (problems) & unsolved classes (problems)\\
-\midrule
-1 & 10 (355) & 0 (0)\\
-3 & 84 (800) & 149 (524)\\
-5 & 4 (17) & 662 (1{,}016)\\
-7 & 0 (0) & 586 (606)\\
-9--15 & 0 (0) & 41 (45)\\
-\bottomrule
-\end{tabular}
-\caption{One-sided classes of the $3{,}363$ Miller--Schupp problems ($1{,}536$ classes, $993$
-$\sigma$-orbits).}
-\end{table}
-
-\begin{proposition}[empirical]
-Each of the $1{,}536$ one-sided classes, and each of the $993$ $\sigma$-orbits, is solved or unsolved.
+\begin{proposition}[Bounded AC-triviality]\label{prop:bounded}
+For a rank-two pair with unimodular exponent-sum matrix and total cyclic
+length at most $L\ge3$, it is decidable whether there is an AC-trivialisation
+of peak total cyclic length at most $L$. The same holds with common basis
+changes allowed.
 \end{proposition}
 
-By Theorem~\ref{thm:classification}(ii) and Lemma~\ref{lem:aut}, a trivialisation of one problem
-yields one for every problem in its $\sigma$-orbit. Theorem~\ref{thm:k1} covers all $355$ problems
-with $k=1$. For $k=3$, Theorems~\ref{thm:onen} and~\ref{thm:half} cover $15$ of the $42$ solved
-$\sigma$-orbits ($364$ problems). The three parts of Theorem~\ref{thm:power-families} cover a
-further $8$, $8$ and $5$ orbits ($128$, $138$ and $88$ problems respectively), with no overlap
-among these additional cases. The general proofs thus cover $36$ orbits ($72$ of the $84$ solved
-one-sided classes, $718$ problems). These counts are obtained from the frozen class CSV.
+\begin{proof}
+Use the finite graph of unordered pairs of signed cyclic words under the cap.
+For intersecting axes, enumerate rotation products. For disjoint axes, if the
+current total length is $l$, the multiplying relator has length $b$, and the
+bridge has length $j$, the successor length is $l+b+2j$. Enumerate bridges with
+$2j\le L-l-b$. Proposition~\ref{prop:overlap} justifies these two cases.
+When allowing common basis changes, add the four right transvections and
+identify signed permutations. Whitehead peak reduction replaces any basis
+change between vertices by moves within the cap.
 
-The paths in \texttt{ac-paths.txt} cover another three orbits, represented by $R(5,1,4)$, $R(8,4,3)$
-and $R(9,3,5)$ ($54$ problems); the last two are also covered by~\cite{Sne26}. The remaining three solved orbits, represented by $R(6,2,4)$,
-$R(8,2,6)$ and $R(9,3,6)$, are AC-trivial by the paths in \texttt{acsearch-paths.txt}. These were
-found by \texttt{code/acsearch.py}, which alternates multiplications of one relator by a rotation of
-the other or of its inverse with Whitehead automorphisms and signed permutations; automorphisms
-preserve AC-triviality (Lemma~\ref{lem:aut}), and each path ends at a relator of length one
-(Lemma~\ref{lem:primitive}). The file lists every automorphism used, and
-\texttt{code/verify\_acsearch\_paths.py}, which shares no code with the search, replays the paths.
-So every solved $\sigma$-orbit with $k=3$ is accounted for.
+All graph moves can be realised at the same cyclic length bound, tracking
+relator order along the path. On reaching a generator, fix it and delete its
+occurrences in the other relator by products with conjugates. Unimodularity
+makes the remaining word the other generator up to inversion. The final
+swap has peak length at most $3$. Thus reaching a generator in the finite graph
+decides the question. Increasing $L$ gives a semidecision procedure.
+\end{proof}
 
-The four solved one-sided classes with $k=5$ form two $\sigma$-orbits. Representatives
-have second relators $x^{-1}(x^{-1}y^{-1}xy)^2$ at $n=2$ ($15$ problems) and
-$x^{-2}y^{-2}xy^{-1}x^{-1}y^{-2}xy$ at $n=4$ ($2$ problems). Their alternating residue
-pairs are $((1,1),(1,1))$ and $((2,4),(2,1))$. The last three $k=3$ orbits and
-both $k=5$ orbits admit paths to the common pair $(Y^2 XyX,YX^2yx)$.
-The paths appear in \path{results/2026-11-27_solved-followup-paths.txt}.
-The second relator gives $yxy^{-1}=x^2$.
-Conjugating the first by $y^2$ gives $x^{-1}x_1^{-1}y^{-1}$, which equals the primitive
-word $x^{-3}y^{-1}$ in the quotient. Together these results cover all $1{,}172$
-solved Miller--Schupp problems.
+\section{Further fixed-relator obstructions}\label{sec:questions}
 
-In the $\sigma$-orbit of the class $(1,n)$ the smallest best-known lengths are $206,358,604,1084$
-for $n=7,8,9,10$, against $2^n-1=127,255,511,1023$ from Remark~\ref{rem:length}.
-
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{>{$}c<{$}p{0.82\textwidth}}
-\toprule
-n & unsolved $\sigma$-orbits $(\alpha,\beta)$: number of problems\\
-\midrule
-3 & (1,1):42\\
-4 & (1,1):29, (1,2):18, (1,3):18\\
-5 & (1,1):19, (1,2):12, (2,1):16, (2,2):8, (2,5):16\\
-6 & (1,1):16, (1,2):10, (1,3):8, (1,4):8, (1,5):10, (2,1):12, (2,2):6, (2,3):2, (2,6):12\\
-7 & (1,1):23, (1,2):10, (1,3):6, (1,5):6, (1,6):10, (2,1):10, (2,2):6, (2,3):2, (2,5):2, (2,7):10, (3,1):8, (3,2):2, (3,6):2, (3,7):8\\
-8 & (1,1):10, (1,2):6, (1,3):2, (1,4):2, (1,5):2, (1,6):2, (1,7):6, (2,1):6, (2,2):2, (2,3):1, (2,8):6, (3,1):2, (3,2):1, (3,7):1, (3,8):2\\
-9 & (1,1):10, (1,2):6, (1,3):2, (1,4):1, (1,6):2, (1,7):2, (1,8):6, (2,1):6, (2,2):2, (2,3):1, (2,7):1, (2,9):6, (3,1):2, (3,2):1, (3,8):1, (3,9):2, (4,1):1, (4,9):1\\
-10 & (1,1):10, (1,2):6, (1,3):2, (1,4):1, (1,7):2, (1,8):2, (1,9):6, (2,1):6, (2,2):2, (2,3):1, (2,8):1, (2,10):6, (3,1):2, (3,2):1, (3,9):1, (3,10):2, (4,1):1, (4,10):1\\
-\bottomrule
-\end{tabular}
-\caption{The $83$ unsolved $\sigma$-orbits with $k=3$ ($149$ classes, $524$ problems), each named by
-the lexicographically smaller of $(\alpha,\beta)$ and $(n-\alpha,n+1-\beta)$.}\label{tab:unsolved-k3}
-\end{table}
-
-The $\sigma$-orbits of the class $(1,1)$ for $n=3,\dots,10$ contain $159$ unsolved problems ($78$ in
-the class, $81$ in its $\sigma$-image). After a signed permutation, each is AC-equivalent to
-$R(n,1,1)$ or to $R(n,n-1,n)\sim\sigma(R(n,1,1))$, hence to $\theta(R(n,1,1))$ for some
-$\theta\in\Aut(F)$, and so to $\AK(n)$ by Corollary~\ref{cor:akinv}. For $n=2$ this $\sigma$-orbit has
-$58$ problems, all solved.
-
-The bounded searches in \texttt{code/twostep.py}, with logs in \texttt{results/data/}, found
-two-step reductions in $7$ solved $\sigma$-orbits with $k=3$, all covered by Theorem~\ref{thm:half}.
-They found none in the $83$ unsolved $\sigma$-orbits with $k=3$ and none in the $666$ one-sided
-classes with $k=5$. The search also missed $35$ solved $\sigma$-orbits with $k=3$ and all four
-solved classes with $k=5$.
-
-\subsection{Reduction of the remaining solved presentations}
-
-For the $6{,}268$ solved presentations labelled \emph{other}, the four rows below
-give disjoint coverage. The \emph{short-pair test} succeeds if a common basis change brings the
-total cyclic length to at most $12$; such pairs are AC-trivial by~\cite{MM03} and
-Lemma~\ref{lem:aut}. A \emph{fixed-relator test} succeeds if, after a basis change, one
-relator is a signed cyclic form of $x^{-1}y^mxy^{-(m+1)}$ and the $\sigma$-orbit of the other
-has $x$-length one, is covered by Theorems~\ref{thm:onen}, \ref{thm:half}
-or~\ref{thm:power-families}, or is one of the $54$ solved $\sigma$-orbits accounted for above
-(the latter by a lookup in the frozen class table), or one relator is $x^{-2}y^dxy^{-d}$ ($d\ge2$) and the other passes
-Proposition~\ref{prop:local-obstruction}.
-All products in the second and third rows are non-increasing in cyclic length.
-\begin{table}[ht]
-\centering
-\begin{tabular}{lr}
-\toprule
-Reduction & Problems\\
-\midrule
-Direct primitive, short-pair, or fixed-relator test & 899\\
-One product followed by a primitive or fixed-relator test & 694\\
-Additional hits with at most two products & 285\\
-Saved paths, allowing length increases and basis changes & 4{,}390\\
-\midrule
-Total & 6{,}268\\
-\bottomrule
-\end{tabular}
-\caption{AC-triviality proofs for solved problems labelled \emph{other}.}
-\end{table}
-
-The direct tests include $875$ Miller--Schupp reductions after a basis change and
-two power-conjugacy reductions by Proposition~\ref{prop:local-obstruction}.
-Of the additional $285$, one uses a single product and the short-pair test.
-The other $284$ use two products. The pass identifies $k=1$ endpoints in $251$ of them.
-The archive \path{results/2026-11-27_solved-coverage-paths.json.gz} gives paths
-from representatives covering the remaining $4{,}390$ IDs.
-Of these, $3{,}047$ reach a pair which, after a basis change, is some $\MS(1,w)$ up to inversion
-of a relator (AC-trivial by Theorem~\ref{thm:k1}), $1{,}331$ reach a primitive
-relator, and $12$ join verified paths using the key in Proposition~\ref{prop:basis-key}.
-The verifier \path{code/verify_solved_coverage.py} checks these paths and their
-coverage on the frozen input. The $1{,}172$ Miller--Schupp cases and the three
-$\AK(2)$ cases give the total of $7{,}443$ solved problems.
-
-Call a pair minimising the total cyclic length over common basis changes a
-\emph{simultaneous Whitehead minimum}, and the least increase of total cyclic length under a
-product at a given pair (Proposition~\ref{prop:overlap}) its \emph{first-product gap}.
-For $119$ of the $4{,}390$ presentations, every simultaneous Whitehead minimum
-has a positive first-product gap. At least one of these minima allows a
-decreasing product under some positive generator weights for $76$ of the $119$.
-The other $43$ are blocked for every such weighting at every unweighted minimum.
-Among the $119$, $53$ have even total length and hence admit no length-preserving
-product by Proposition~\ref{prop:parity}. For example, the normalised
-\texttt{ac-01359} has length $14$. Consider the graph whose vertices are pairs of total cyclic length at most a cap $B$, up to
-signed cyclic forms and signed generator permutations, and whose edges are products and common
-basis changes; the two relators are unordered. For $B=16$ the component of its normalised pair has five vertices and no
-primitive relator; Whitehead peak reduction keeps the basis changes within the cap, and by the
-proof of Proposition~\ref{prop:overlap} products with disjoint axes exceed it. For $B=17$ a path
-reaches a generator. So $17$ is the least possible peak of total cyclic length along such a
-path. The enumeration and paths are in \path{results/2026-11-27_length-barriers.md}
-and its companion path file.
-
-\subsection{The unsolved presentations}\label{sec:unsolved}
-Call a pair \emph{blocked} if every simultaneous Whitehead minimum has a positive first-product gap,
-even after length-preserving basis changes. In the snapshot $297$ of the $7{,}443$ solved problems
-($4\%$) are blocked, against $2{,}146$ of the $2{,}672$ unsolved ones ($80\%$). Among unsolved
-Miller--Schupp problems the proportion grows with the $x$-length: $26\%$ for $k=3$, $94\%$ for $k=5$
-and $99\%$ for $k\ge7$. On the other side, at the stored (Whitehead-reduced) states, $4{,}167$ of the $4{,}270$ archived
-paths above never exceed the total cyclic length of their starting pair.
-
-The program \texttt{code/cpp/acs2.cpp} searches best-first modulo $\Aut(F)$: a step replaces a
-relator by the cyclic reduction of a product of signed cyclic forms of the two relators, followed by
-greedy Whitehead reduction, and the terminal states are the endpoints used above (a short pair, a
-primitive relator, some $\MS(1,w)$, a fixed-relator test, or
-Proposition~\ref{prop:local-obstruction}). States are deduplicated up to signed generator permutations, products longer than $L+16$ before
-reduction are discarded, and reduced states longer than $L+10$ are not kept, $L$ being the
-starting length. Under these rules it reached a terminal state for each of $400$ randomly chosen solved
-problems ($10$ seconds each). It reached none for $1{,}403$ unsolved targets ($30$ seconds each):
-a shortest problem in each unsolved $\sigma$-orbit of Miller--Schupp problems other than those of
-$\AK(n)$, and every unsolved problem labelled \emph{other}. For at least $507$ targets the queue ran empty ($285$ of them with logs in
-\path{results/data/sweep_2026-11-27/}), and for $33$ of these also when the caps are raised to $L+22$ before and $L+16$ after reduction. Adding \emph{macro moves}, which replace one relator by a
-normal form of its class in the quotient by the other when that one is $x^{-2}y^dxy^{-d}$ ($d\ge2$) or
-$x^{-1}y^mxy^{-(m+1)}$ ($m\ge2$) after a basis change (Lemma~\ref{lem:onesided}), changes nothing:
-again no target reaches a terminal state, and the queue runs empty for $919$ of them. Apart from
-these macro moves the search uses only products of rotations, so this does not exclude longer or
-differently shaped paths.
-
-Theorem~\ref{thm:power-families}(i) marks a boundary among the classes with $k=3$. For $n\le10$ the
-classes $(d,n+1-d)$ with $d\nmid n$ and $d\nmid n+1$ that occur are solved for
-$(n,d)=(5,4),(6,4),(8,6),(9,6)$, the orbits of $R(5,1,4)$, $R(6,2,4)$, $R(8,2,6)$ and $R(9,3,6)$, and
-unsolved for $d=n-1$ with $n=4,6,7,8,9,10$ and for $(n,d)=(7,5),(9,7),(10,8)$. In fact these four are exactly the solved orbits with $k=3$ covered neither by
-Theorem~\ref{thm:power-families} nor by~\cite{Sne26}.
-
-\section{Questions and partial answers}\label{sec:questions}
-
-\subsection{The remaining three-letter classes and the Akbulut--Kirby property}
-
-The $75$ unsolved $\sigma$-orbits other than those of $(1,1)$ contain $365$ problems.
-Their ordinary AC-triviality remains undetermined here. For the separate question of
-the Akbulut--Kirby property, the $37$ coprime pairs $\alpha,\beta>1$ occurring among
-the unsolved $k=3$ classes in the frozen table all fail the property.
-
-Here is a finite-quotient test that proves the latter assertion.
-For a prime $\ell$, a nonzero $\lambda\in\mathbb F_\ell$ and a degree bound $h$,
-form the group of pairs $(a,P)$ in $\mathbb F_\ell\times\mathbb F_\ell[T]_{\le h}$ with
+\begin{proposition}[Polynomial quotient obstruction]\label{prop:polynomial-obstruction}
+For a prime $\ell$ and $h\ge0$, use pairs $(a,P)$ in
+$\mathbb F_\ell\times\mathbb F_\ell[T]_{\le h}$ with product
 \[
 (a,P)(b,Q)=(a+b,P(T)+Q(T+a)).
 \]
-Adjoin $\tau$ of order $\operatorname{ord}(\lambda)$ acting by
-$(a,P)\mapsto(\lambda a,P(T/\lambda))$. For $\lambda^j\ne1$ a conjugacy invariant
-of $(a,P)\tau^j$ is
+Adjoin $\tau$ of order $\operatorname{ord}(\lambda)$, acting by
+$(a,P)\mapsto(\lambda a,P(T/\lambda))$, where
+$\lambda\in\mathbb F_\ell^\times$ and $\lambda\ne1$.
+For $\lambda^j\ne1$, define
 \begin{equation}\label{eq:polynomial-invariant}
 I_j((a,P)\tau^j)=P\bigl(a/(\lambda^j-1)\bigr).
 \end{equation}
-Indeed, conjugate by the translation $a/(\lambda^j-1)$ to make the first
-coordinate zero. A further base-group conjugation between words with first
-coordinate zero has zero translation, so preserves the constant term.
-Conjugation by $\tau$ rescales $T$ and also preserves that term.
+This is a conjugacy invariant. Let $\alpha,\beta>0$ and $g=(1,P)$. If
+\[
+g\,\tau^{\alpha+\beta}g\tau^{-(\alpha+\beta)}
+=\tau^\alpha g\tau^{-\alpha}
+\]
+and $\{e\in\Z:I_1(g^e\tau)=0\}$ contains no consecutive integers, then
+$(\alpha,\beta)$ lacks the Akbulut--Kirby property.
+\end{proposition}
 
-Use $t=xy^{-(\alpha+\beta)}$ and $t_i=y^ity^{-i}$ as in
-Proposition~\ref{prop:aktype}. Mapping $t$ to $g=(1,P)$ and $y$ to $\tau$
-gives a homomorphism from the fixed quotient if $g\,\tau^{\alpha+\beta}g\tau^{-(\alpha+\beta)}
-=\tau^\alpha g\tau^{-\alpha}$.
-If the property holds, its positive degree basis can be written
-$(t^p y,t^q y)$ up to common conjugation, with $|p-q|=1$.
-In any finite quotient the powers in the property depend only on $n$ modulo
-a common period. Use large $n$ congruent to $0$ and $-1$ modulo that period.
-At $n=0$ the comparison is between $y^{-1}$ and the inverse of the second
-basis word. At $n=-1$ it is between $x^{-1}y^{-1}x$ and the inverse of the
-first basis word. Both basis words must therefore have invariant $I_1=0$.
+\begin{proof}
+Conjugation by the translation $a/(\lambda^j-1)$ takes the first coordinate
+to zero and shifts the polynomial accordingly. Among elements with first
+coordinate zero a conjugator has zero translation in its base-group part,
+which changes the polynomial by $Q(T)-Q(T/\lambda^j)$ and preserves its
+constant term. Conjugation by $\tau$ also preserves that term.
 
-For $(\alpha,\beta)=(2,3)$ take $\ell=73$, $\lambda=31$, $P=T^2+65T+52$.
-The recurrence holds, $g^{73}=1$, and the exponents $e$ for which $I_1(g^e\tau)=0$
-are $0,15,34$ modulo $73$. None are consecutive. The same verification,
-with the field and polynomial specified for each pair in
-\path{code/verify_question_quotients.py}, covers all $37$ observed pairs.
-Each certificate also applies to parameters congruent to its pair modulo
-$\operatorname{ord}(\lambda)$. The question for arbitrary coprime
-$\alpha,\beta>1$ remains open here.
+Put $t=xy^{-(\alpha+\beta)}$. The displayed relation defines a homomorphism
+from $F/\ncl{x^{-2}y^\alpha xy^\beta}$ by $t\mapsto g$, $y\mapsto\tau$.
+As in Proposition~\ref{prop:aktype}, the basis required by the property can
+be chosen up to common conjugation as $(t^p y,t^q y)$ with $|p-q|=1$.
+Use sufficiently large $n$ congruent to $0$ and to $-1$ modulo a common period
+of powers in the finite quotient. The first comparison is between $y^{-1}$
+and $(t^q y)^{-1}$, the second between $x^{-1}y^{-1}x$ and $(t^p y)^{-1}$.
+It follows that $I_1(g^p\tau)=I_1(g^q\tau)=I_1(\tau)=0$, a contradiction.
+\end{proof}
 
-\subsection{The off-divisibility classes}
+\paragraph{An interior obstruction.}
+For $(\alpha,\beta)=(2,3)$ use $\ell=73$, $\lambda=31$ and
+$P=T^2+65T+52$. Here $\lambda^2=12$, $\lambda^5=11$, and
+$P(T)+P((T+1)/11)=P(T/12)$ in $\mathbb F_{73}[T]$, giving the required
+group relation. For $g=(1,P)$, the polynomial coordinate of $g^e$ is
+$\sum_{k=0}^{e-1}P(T+k)$, so $g^{73}=1$ and
+\[
+I_1(g^e\tau)=29e(e-15)(e-34)
+\qquad\text{in }\mathbb F_{73}.
+\]
+The three roots are pairwise nonconsecutive modulo $73$. The same
+obstruction applies whenever $(\alpha,\beta)$ is congruent to $(2,3)$
+modulo $\operatorname{ord}(31)$ in $\mathbb F_{73}^\times$.
 
-In the frozen table, $13$ orbits of $R(n,d,n+1-d)$ have $d\nmid n$ and $d\nmid n+1$.
-The four with complete proofs have $(n,d)=(5,4),(6,4),(8,6),(9,6)$. All $13$ have
-$q=1$ in $n=qd+r$. This gives the same type of change of fixed relator
-$A_{q,r}=x^{-1}y^rx^{2^q}y^{-(r+1)}$ from Section~\ref{sec:other-quotients}.
+\begin{corollary}[An obstruction in the common quotient]\label{cor:common-quotient}
+For $a\equiv4,5,8\pmod{506}$, the second relator of the common pair for
+$R(3a,a,2a)$ has no primitive target with its first relator fixed.
+\end{corollary}
 
-The auxiliary commuting-parameter quotient separates $q=1$ from $q>1$.
-Replace $y^d$ by an independent $z$ with $[y,z]=1$. In the quotient by
-$A_{q,r}$ and $zxz^{-1}=x^2$, put $m=2^q$. Conjugating
-$y^rx^m y^{-r}=xy$ by $z$ gives $(xy)^2=x^2y$, hence $y=1$.
-The remaining presentation is $C_{m-1}\rtimes_2\Z$, with $z$ acting by doubling.
-Conversely those relations imply the two relators and $[y,z]=1$.
-For $q=1$ the quotient is $\Z$, whereas for $q>1$ it has torsion. As in
-Proposition~\ref{prop:independent-parameter}, the latter case rules out reaching
-$y$ by AC-moves on the two relators in $F(x)*\Z^2_{y,z}$.
+\begin{proof}
+Write $u=U$ in the common pair. Then $y^{-1}=ux^2$ and its first relator is
+cyclically $x^2uxu^4$. The free basis $w=(xu)(xu^2)^2$, $t=(xu^2)^{-1}$
+has inverse expressions $x=wt^3wt^2$ and $u=t^{-2}w^{-1}t^{-1}$.
+The $t$-exponent sums of the relators are $0,-1$. By the primitive-word
+fact, a primitive target of degree $-1$ is conjugate to $w^e t^{-1}$.
 
-For $R(n,1,n-1)$ set $d=n-1$. Pass to the $\sigma$-partner, keep
-$s_d=x^{-2}y^dxy^{-d}$ fixed and replace $r_0$ by $A_{1,1}=x^{-1}yx^2y^{-2}$.
-The following test decides whether this new fixed relator allows a primitive
-target. For $n\ge4$, a solution along this route must change the fixed relator again.
-The saved path for $n=5$ takes this extra step.
+In Proposition~\ref{prop:polynomial-obstruction} use $\ell=23$, $\lambda=7$,
+$h=8$ and send $t\mapsto\tau$, $w\mapsto g=(1,P)$, where
+\[
+P=4+21T+19T^2+7T^3+T^5+T^6+10T^7+T^8 .
+\]
+Substitution sends $x^2uxu^4$ to the identity. Here
+$\operatorname{ord}(7)=22$ and the base group has exponent dividing $23$,
+by summing polynomial translates in degree at most $8$. Thus the image
+of $y$ has order dividing $506$. Substitution into~\eqref{eq:polynomial-invariant}
+gives respectively $14,14,20$ for the second relator at $a=4,5,8$.
+For a candidate the invariant is
+$J(e)=\sum_{k=0}^{e-1}P(18e+k)$ for $0\le e<23$. Summing powers gives
+\[
+J(e)=10e^9+12e^8+5e^7+13e^6+7e^5+18e^4+5e^3+3e^2+19e
+\]
+in $\mathbb F_{23}[e]$. Both $J-14$ and $J-20$ are coprime to $e^{23}-e$,
+so neither value occurs for a primitive candidate.
+\end{proof}
+
+\subsection{The near-edge family}
+
+The \emph{near-edge family} consists of $R(n,1,n-1)$ with $n\ge2$. Put
+$d=n-1$ and pass to the $\sigma$-partner. The relator $s_d$ has the required
+residues and gives $x_n=x_1^2$, yielding $A_{1,1}=x^{-1}yx^2y^{-2}$ as the
+new first relator.
 
 \begin{theorem}[Primitive targets at the near edge]\label{thm:near-edge}
 In the quotient $H=F(x,y)/\ncl{x^{-1}yx^2y^{-2}}$, let $d\ge0$.
@@ -1474,7 +1246,8 @@ word exactly for $d=0,1,2$. The images of $s_d$ for distinct $d\ge3$ are
 pairwise nonconjugate up to inversion.
 \end{theorem}
 \begin{proof}
-Put $t=x$ and $z=yx^{-1}$, with $z_i=t^izt^{-i}$.
+Put $t=x$ and $z=yx^{-1}$, with $z_i=t^izt^{-i}$ and degree given by
+$t$-exponent sum.
 Rewriting the relator gives $z_{-1}z_1^{-1}z_0^{-1}=1$, so
 $z_{i+1}=z_i^{-1}z_{i-1}$. The degree-zero kernel is free on $z=z_0$ and $w=z_1$
 by Remark~\ref{rem:fibre}. Write $\phi$ for conjugation by $t$, so
@@ -1588,76 +1361,6 @@ $-2j-1$, neither equal to $-1$ in the matching range $d\ge4$.
 This excludes every primitive target.
 \end{proof}
 
-The earlier finite trace certificate in \path{code/verify_question_quotients.py}
-independently checks $d=3,\ldots,9$ modulo $80$.
-The nine off-divisibility orbits still unsolved in the snapshot, and the
-existence of another solved $R(n,1,n-1)$ with $n\ge4$, remain unresolved here.
-
-\subsection{Higher \texorpdfstring{$x$}{x}-length and the diagonal family}
-
-We call $R((b+1)a,a,ba)$, $a,b\ge1$, the \emph{diagonal family}. For its $b=2$ subfamily
-$R(3a,a,2a)$ we call $(PQ,\ Z^{-1}QZx)$, obtained in Section~\ref{sec:other-quotients}, the
-\emph{common pair}.
-
-Theorem~\ref{thm:adjacent-powers} excludes the first-switch method through
-adjacent powers for every $k\ge5$. Proposition~\ref{prop:stable-dual} gives
-a stable reduction for a subfamily. We have no uniform ordinary
-trivialisation of a family of the unsolved $k\ge5$ classes.
-
-For the common quotient of $R(3a,a,2a)$ there is a further fixed-relator
-obstruction. Proposition~\ref{prop:diagonal-substitution} gives a second
-uniform reduction and excludes a primitive finish through one fixed
-relator with an independent parameter. For the common quotient, use the
-notation of its reduction, write $u=U$, and
-take the basis $w=(xu)(xu^2)^2$, $t=(xu^2)^{-1}$.
-Then $x=wt^3wt^2$, $u=t^{-2}w^{-1}t^{-1}$, $y^{-1}=ux^2$.
-The fixed relator is cyclically $x^2uxu^4$, of degree zero in $t$, and the
-other relator $y^{-(a-1)}u^2y^{a-1}x$ has degree $-1$.
-In the polynomial group above, use $\ell=23$, $\lambda=7$, $h=8$,
-and send $w$ to $(1,P)$ and $t$ to $\tau$, where
-\[
-P(T)=4+21T+19T^2+7T^3+T^5+T^6+10T^7+T^8.
-\]
-The fixed relator maps to $1$. The image of $w$ has order dividing $23$ and that
-of $y$ has order dividing $506$. The primitive candidates $w^e t^{-1}$ have
-$I_{-1}$ values in
-$\{0,1,2,3,4,5,6,7,8,9,11,12,15,17,19,22\}$, by checking $e\bmod 23$.
-The second relator has values $14,14,20$ for $a=4,5,8$, respectively.
-The common quotient therefore fails to give a primitive target with its
-relator fixed for those residues of $a$ modulo $506$, including $R(12,4,8)$.
-A uniform path with further changes of fixed relator remains open here.
-
-\subsection{Further switches and a bounded decision procedure}
-
-The five paths in \path{results/2026-11-27_solved-followup-paths.txt}
-exhibit changes of fixed relator that reach the common quotient $yxy^{-1}=x^2$.
-In that quotient the other relation is conjugate to $x^{-3}y^{-1}$, a
-primitive word. These paths give a bypass for those classes.
-
-For rank-two pairs with unimodular exponent-sum matrix, the axis argument of
-Proposition~\ref{prop:overlap} gives an exact decision procedure at any specified
-cap $L$ on total cyclic length. Form the finite graph on pairs of signed cyclic
-words. Enumerate rotation products for
-intersecting axes. For disjoint axes with current total length $l$, donor
-length $b$ and bridge length $j$, the successor length is $l+b+2j$, so only
-bridges with $2j\le L-l-b$ need be considered. If common basis changes are
-allowed, add the four right transvections and identify signed permutations.
-Peak reduction covers common automorphisms whose endpoints lie under the cap.
-A state with a generator can finish under the cap by deleting the occurrences
-of that generator from the other relator. Correcting the final order needs
-cyclic length at most $3$. This decides ordinary trivialisation at a cap
-$L\ge3$, and likewise in the model with common basis changes. Increasing
-$L$ gives a positive semidecision procedure.
-
-The implementation in \path{code/bounded_ac.py} exhausts $261$ states
-at cap $18$ from the shortened $n=4$ pair $(A_{1,1},s_3)$, allowing basis changes,
-without reaching a generator. At cap $17$ it reaches a generator from
-$(A_{1,1},s_4)$, recovering the solved $n=5$ case. For the common pair at $a=4$,
-that is for $R(12,4,8)$, it exhausts $14$ states at cap $26$ without reaching a generator.
-These bounds apply from the indicated intermediate pairs. A decision
-procedure for unbounded ordinary AC-triviality of the three-letter classes
-remains open here.
-
 \begin{thebibliography}{99}
 
 \bibitem{AK85} S.~Akbulut and R.~Kirby, \emph{A potential smooth counterexample in dimension 4
@@ -1666,21 +1369,6 @@ Topology \textbf{24} (1985), 375--390.
 
 \bibitem{AC65} J.~J.~Andrews and M.~L.~Curtis, \emph{Free groups and handlebodies},
 Proc. Amer. Math. Soc. \textbf{16} (1965), 192--195.
-
-\bibitem{Bri15} M.~R.~Bridson, \emph{The complexity of balanced presentations and the
-Andrews--Curtis conjecture}, arXiv:1504.04187.
-
-\bibitem{Car26} J.~Carreras, \emph{Machine-checkable equivalence certificates at the length-14
-Andrews--Curtis frontier}, arXiv:2607.23611.
-
-\bibitem{FTS26} L.~Fagan et al., \emph{The Two-Hump Problem: bridging the difficulty gap in
-mathematical reinforcement learning}, ICML 2026, arXiv:2606.21611.
-
-\bibitem{HR03} G.~Havas and C.~Ramsay, \emph{Breadth-first search and the Andrews--Curtis
-conjecture}, Internat. J. Algebra Comput. \textbf{13} (2003), 61--68.
-
-\bibitem{Lis17} B.~Lishak, \emph{Balanced finite presentations of the trivial group},
-arXiv:1504.00418.
 
 \bibitem{LS77} R.~C.~Lyndon and P.~E.~Schupp, \emph{Combinatorial Group Theory}, Springer, 1977.
 
@@ -1699,10 +1387,6 @@ Internat. J. Algebra Comput. \textbf{9} (1999), 671--686.
 
 \bibitem{PU16} D.~Panteleev and A.~Ushakov, \emph{Conjugacy search problem and the
 Andrews--Curtis conjecture}, arXiv:1609.00325.
-
-\bibitem{SAIR} SAIR Foundation, \emph{The Andrews--Curtis Conjecture (ACC) Challenge},
-\url{https://competition.sair.foundation/competitions/acc}; problems and verifier at
-\url{https://github.com/SAIRcompetition/Andrews-Curtis}.
 
 \bibitem{SMM24} A.~Shehper et al., \emph{What makes math problems hard for reinforcement
 learning: a case study}, arXiv:2408.15332.

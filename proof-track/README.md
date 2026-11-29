@@ -2,15 +2,19 @@
 
 `submission_description.md`: draft text for the required description field.
 
-`main.tex` / `main.pdf`: *Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the
-Akbulut–Kirby family* (draft).
+*Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the Akbulut–Kirby
+family* contains the definitions, theorems, and proofs. [PDF](main.pdf) · [LaTeX](main.tex)
 
 *An exact divisibility criterion for a Miller–Schupp reduction* is a standalone
 paper on the repeated-height reduction. It proves the infinite AC-trivial
 families and characterises exactly when this reduction reaches a primitive relator.
 [PDF](divisibility.pdf) · [LaTeX](divisibility.tex)
 
-Build (TeX Live with `amsart`, `booktabs`, `enumitem`, `hyperref`):
+The Lean project covers the fixed-relator lemma, the constructive divisibility
+theorem (4.6(i)), and the proof changes recorded in `7b7972c`.
+[Lean project and verification commands](../lean/README.md)
+
+Build with TeX Live.
 
 ```bash
 cd proof-track && latexmk -pdf main.tex divisibility.tex
@@ -18,18 +22,17 @@ cd proof-track && latexmk -pdf main.tex divisibility.tex
 
 ## Contents
 
-1. Introduction and summary of results (A)–(E)
-2. One-sided moves, automorphisms, primitive relators (Lemmas 2.1–2.3)
-3. Classification of one-sided classes via BS(n, n+1) (Theorem 3.3); x-length 1 (Theorem 3.5)
-4. Two-step reductions, three divisibility criteria, and an exact power-quotient test
-5. R(n,1,1) and AK(n) (Theorem 5.1, Corollary 5.2); the Akbulut–Kirby property (Proposition 5.4)
-6. Torus-knot reductions, sign patterns, adjacent powers, and a stable reduction to AK(b)
-7. Basis changes, overlap, and length bounds for two Baumslag–Solitar relators
-8. Frozen challenge data and solved-pool coverage
-9. Answers to the extent established, with finite conjugacy obstructions and exact bounded search
+1. Presentations and prior work
+2. One-sided moves, automorphisms, and primitive relators
+3. The exponent lattice, one-sided classes, and sign patterns
+4. Two-step and repeated-height reductions, divisibility, and the exact power-quotient test
+5. $R(n,1,1)$, $AK(n)$, and the Akbulut–Kirby property
+6. Torus-knot quotients, adjacent powers, stable reduction, and the diagonal family
+7. Basis changes, length barriers, and bounded AC-triviality
+8. Polynomial quotient and near-edge obstructions
 
-Run `python3 -I code/verify_question_quotients.py` to replay the finite quotient calculations
-in Section 9.
+Run `python3 -I code/verify_question_quotients.py` to check the finite quotient
+certificates. The dataset analyses and search reports are in [results](../results/README.md).
 
 `ac-paths.txt` records three representative paths used to check the reduction method.
 `acsearch-paths.txt` records three paths found by `code/acsearch.py`, which interleave AC-moves with

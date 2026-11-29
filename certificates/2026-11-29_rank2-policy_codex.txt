@@ -1,0 +1,4 @@
+# Codex, 2026-11-29. CPU PPO pilot and bounded beam search on three previously solved controls.
+ac-01586: [7, 0, 5, 11, 2, 7, 5, 0, 4, 4, 4, 4, 1, 0, 2, 5, 2, 8]
+ac-08495: [7, 4, 12, 12, 12, 12, 12, 12, 12, 1, 12, 11, 4, 2, 0]
+ac-08491: [7, 4, 1, 12, 6, 4, 2, 0, 0, 2, 5, 2, 8]

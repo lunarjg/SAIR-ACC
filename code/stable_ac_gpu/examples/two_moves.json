@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "start": [
+    [
+      1
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "limits": {
+    "max_rank": 3,
+    "max_word_length": 24,
+    "max_total_length": 64,
+    "min_rank": 1
+  },
+  "goal_rank": 1,
+  "moves": [
+    {
+      "kind": "multiply",
+      "i": 1,
+      "j": 0,
+      "sign": -1
+    },
+    {
+      "kind": "destabilize",
+      "i": 0,
+      "j": 0,
+      "sign": 1
+    }
+  ],
+  "final": [
+    [
+      1
+    ]
+  ],
+  "steps": 2
+}

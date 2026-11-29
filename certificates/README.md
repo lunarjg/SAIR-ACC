@@ -14,4 +14,4 @@ PYTHONPATH=data/official/competition/tools python3 -m verifier --manifest data/o
 Only commit files where every line returns `ok: true`, and record the file in the matching
 `results/` entry with status "passed verifier".
 
-No certificates yet.
+The [rank-two policy controls](2026-11-29_rank2-policy_codex.txt) contain three locally verified paths for previously solved problems.

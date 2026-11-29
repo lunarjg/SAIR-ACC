@@ -1,6 +1,7 @@
 # Analysis code
 
-Python 3 standard library only. Run from the repository root. Downloaded data goes to `data/`
+The analysis scripts use the Python 3 standard library. The optional GPU policy uses PyTorch.
+Run the analysis scripts from the repository root. Downloaded data goes to `data/`
 (git-ignored); treat it as untrusted input and run Python with `-I`.
 
 ## Pipeline
@@ -53,6 +54,7 @@ replace `data/snap_ac.json` with `results/data/snapshot_ac_2026-11-26T0705Z.json
 | `verify_solved_coverage.py` | replays the paths and checks that they cover the remaining solved other problems |
 | `cpp/acs2.cpp` | C++ best-first AC search modulo Aut(F2); terminal states: short pair, primitive, MS(1,w), or a BS(m,m+1) relator with the other relator in a proved class (`cpp/solved_classes.txt`), or the exact power-quotient test. Build: `g++ -O2 -std=c++17 -o code/cpp/acs2 code/cpp/acs2.cpp` |
 | `cpp/sweep_chunk.sh` | runs `acs2` on a range of `cpp/targets_unsolved.txt`, four at a time |
+| [stable_ac_gpu](stable_ac_gpu/README.md) | fixed-rank PPO and policy-guided beam search for ordinary SAIR IDs, with a single-RTX-4090 preset and ordered move export |
 | `barrier_stats.py` | counts blocked pairs (every Whitehead minimum needs a length increase) among solved and unsolved problems |
 
 ## Modules

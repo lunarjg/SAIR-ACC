@@ -10,3 +10,4 @@ __pycache__/
 *.fdb_latexmk
 *.fls
 code/cpp/acs2
+/code/stable_ac_gpu/runs/

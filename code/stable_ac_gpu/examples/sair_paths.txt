@@ -1,0 +1,5 @@
+# Ordered ac-r2-v1 paths from results/miller_schupp_result_ties.txt at
+# 3aa876dace1280084390320fd97d2ce1b3dc4f2d. Starts are in calibration_targets.txt.
+ac-02761: [10, 4, 1, 6, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+ac-05320: [7, 4, 12, 12, 6, 5, 0, 1, 3, 3, 3, 3, 3, 3, 3, 3]
+ac-06530: [5, 12, 12, 11, 12, 5, 8, 2, 5, 5, 0, 8, 8, 4]

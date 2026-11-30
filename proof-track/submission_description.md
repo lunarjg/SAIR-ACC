@@ -1,28 +1,15 @@
-# Proof Track submission draft
+# SAIR Proof Track submission
 
-**Conjecture** Andrews–Curtis. **Direction** Proof (partial results).
-**Paper** [Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the Akbulut–Kirby family](main.pdf).
+Use the 18-page paper *Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the Akbulut–Kirby family* by the SAIR-ACC team. The manuscript and its companion Lean project are pinned to commit `d7035c6abf9c199363e32b9390fcd19cff083ba6`. [Local PDF](main.pdf)
 
-We classify the Miller–Schupp presentations under AC moves that fix their first relator.
-Their one-sided classes are determined by an exponent lattice in BS(n, n + 1).
-At x-length three this gives the canonical representatives R(n, α, β).
+| Form field | Value |
+|---|---|
+| Conjecture | AC |
+| Direction | proof |
+| Description | Paste the entire [English description](submission_description.txt), including the paragraphs on prior work. |
+| arXiv or paper link | `https://raw.githubusercontent.com/lunarjg/SAIR-ACC/d7035c6abf9c199363e32b9390fcd19cff083ba6/proof-track/main.pdf` |
+| Sharing agreement | The submitting team member checks this box on SAIR to agree to public posting in the SAIR Contributor Network. |
 
-Changing the fixed relator yields three divisibility criteria for AC-triviality.
-For the repeated-height reduction through $s_d=x^{-2}y^dxy^{-d}$, with $d\ne0$,
-a primitive target exists exactly when $|d|$ divides $n$ or $n+1$. We also give
-a torus-knot test, an exact obstruction after the near-edge family's change of
-fixed relator, and a uniform common pair for $R(3a,a,2a)$.
+The optional **Public GitHub repository link** is for a publicly readable Lean 4 project. Leave the repository field empty unless the repository is public. If using it, enter `https://github.com/lunarjg/SAIR-ACC` and put the full hash `d7035c6abf9c199363e32b9390fcd19cff083ba6` in **Git commit hash**. The same hash identifies the GitHub-hosted paper above. The Lean files are under `lean/`.
 
-We relate R(n, 1, 1) to AK(n), establish the Akbulut–Kirby property on the
-boundary α = 1 or β = 1, and give obstructions to that property in the interior.
-The paper proves a stable reduction for commutator-power presentations, length
-barriers for pairs of Baumslag–Solitar relators, and decidability of
-AC-trivialisation at a fixed cyclic-length bound.
-
-Ordinary AC-triviality remains open for AK(n) with n ≥ 3 and for the unsolved
-cases of the near-edge and diagonal families. The [Lean project](../lean/README.md) formalizes the fixed-relator lemma,
-the constructive divisibility result, and selected reductions. The
-[references in the paper](main.pdf) identify the prior results used.
-
-Prepared with assistance from Claude and Codex. The draft awaits independent
-team review.
+The description identifies the partial result, the open question, and the work used. The published deadline is November 30, 2026 AoE, which ends immediately before December 1 at 21:00 in Seoul. [Official Proof Track instructions](https://github.com/SAIRcompetition/Andrews-Curtis/blob/a0fd6e6f52d82c93ccc06ab91d81e8fa3678256e/competition/rules/proof.md) · [Submit on SAIR](https://competition.sair.foundation/competitions/acc)

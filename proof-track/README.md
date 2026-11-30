@@ -1,6 +1,6 @@
 # Proof Track manuscripts
 
-`submission_description.md`: draft text for the required description field.
+The [submission guide](submission_description.md) lists the Proof Track field values and the pinned paper URL. The [plain-text description](submission_description.txt) is ready to paste into the required field.
 
 *Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the Akbulut–Kirby
 family* contains the definitions, theorems, and proofs. [PDF](main.pdf) · [LaTeX](main.tex)

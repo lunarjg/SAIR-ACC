@@ -1,0 +1,25 @@
+[1] S. Akbulut and R. Kirby. A potential smooth counterexample in dimension 4 to the Poincaré conjecture, the Schoenflies conjecture, and the Andrews–Curtis conjecture. Topology 24 (1985), 375–390.
+
+[2] J. J. Andrews and M. L. Curtis. Free groups and handlebodies. Proceedings of the American Mathematical Society 16 (1965), 192–195. https://doi.org/10.1090/S0002-9939-1965-0173241-8
+
+[3] R. C. Lyndon and P. E. Schupp. Combinatorial Group Theory. Springer, 1977. Chapter IV, §2 (HNN normal forms and Collins’ conjugacy lemma).
+
+[4] A. D. Miasnikov and A. G. Myasnikov. Balanced presentations of the trivial group on two generators and the Andrews–Curtis conjecture. arXiv:math/0304305 (2003). https://arxiv.org/abs/math/0304305
+
+[5] C. F. Miller III and P. E. Schupp. Some presentations of the trivial group. In Groups, Languages and Geometry, Contemporary Mathematics 250 (1999), 113–115. MR1732210. https://mathscinet.ams.org/mathscinet-getitem?mr=1732210
+
+[6] A. D. Myasnikov, A. G. Myasnikov and V. Shpilrain. On the Andrews–Curtis equivalence. Contemporary Mathematics 296 (2002), 183–198. https://arxiv.org/abs/math/0302080
+
+[7] A. D. Miasnikov. Genetic algorithms and the Andrews–Curtis conjecture. International Journal of Algebra and Computation 9 (1999), 671–686.
+
+[8] D. Panteleev and A. Ushakov. Conjugacy search problem and the Andrews–Curtis conjecture. arXiv:1609.00325 (2016). https://arxiv.org/abs/1609.00325
+
+[9] A. Shehper et al. What makes math problems hard for reinforcement learning: a case study. arXiv:2408.15332, version 2. https://arxiv.org/abs/2408.15332v2
+
+[10] R. Sneiderman. Explicit AC constructions for divisibility subfamilies of square presentations. SAIR Andrews–Curtis Challenge, Proof Track entry ACC-P000002 (2026). Companion manuscript: Explicit Andrews–Curtis Constructions for Square Presentations, v0.2.0-rc1. https://github.com/Robby955/ac-square-divisibility/blob/1a68927f3af8d60280171c78afe87599ff9521f1/paper/main.tex
+
+[11] suii00. sair-acc-proof. GitHub repository (2026). https://github.com/suii00/sair-acc-proof/tree/f2650c0ebe99441bdc7cebeebb856131d2465b9f
+
+Lean definitions used in the formalization
+
+SAIRcompetition. Andrews–Curtis Challenge, AC.lean. https://github.com/SAIRcompetition/Andrews-Curtis/blob/a0fd6e6f52d82c93ccc06ab91d81e8fa3678256e/competition/tools/lean/AC.lean

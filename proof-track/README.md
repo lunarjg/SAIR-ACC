@@ -1,9 +1,10 @@
 # Proof Track manuscripts
 
-The [submission guide](submission_description.md) lists the Proof Track field values and the pinned paper URL. The [plain-text description](submission_description.txt) is ready to paste into the required field.
+The [submission guide](submission_description.md) lists the Proof Track field values and the paper URL. The [description](submission_description.txt) and [references](submission_references.txt) are available as plain text.
 
-*Miller–Schupp presentations, Baumslag–Solitar conjugacy, and the Akbulut–Kirby
-family* contains the definitions, theorems, and proofs. [PDF](main.pdf) · [LaTeX](main.tex)
+*One-sided Andrews–Curtis classes and primitive targets for Miller–Schupp
+presentations*, by Jonggeun Kim, Seungwon Kim, Kyoungmin Shin, Minhyuk Lee and Yongwook Lee.
+[PDF](main.pdf) · [LaTeX](main.tex)
 
 *An exact divisibility criterion for a Miller–Schupp reduction* is a standalone
 paper on the repeated-height reduction. It proves the infinite AC-trivial
@@ -57,7 +58,7 @@ length-cap example and its path.
 - [x] Panteleev–Ushakov (arXiv:1609.00325) checked 2026-11-27: Lemma 2.1 is their ACM-move (credited);
       their result on automorphism moves for AK(n) is prior art for the Aut(F)-invariance in Cor. 5.2,
       which the paper derives from Myasnikov–Myasnikov–Shpilrain and Thm. 5.1.
-- [ ] Fill in author names (`\author`) and check the bibliography entries.
+- [ ] Check the bibliography entries.
 - [ ] Decide on Proof Track fields: conjecture **AC**, direction **proof** (partial results).
 
 Submission fields (official Proof Track rules): conjecture (AC or Stable AC), direction (proof or
